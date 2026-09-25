@@ -1,545 +1,568 @@
+/* =========================================================
+   HERO
+========================================================= */
+
 .hero {
   position: relative;
-  min-height: max(560px, calc(100svh - 300px));
-  overflow: hidden;
-  isolation: isolate;
 
-  background: #f7f7f3;
-  color: #111111;
+  width: 100%;
+  height: clamp(540px, 72vh, 720px);
+
+  overflow: hidden;
+
+  background: #1f241f;
+
+  color: #ffffff;
+
+  isolation: isolate;
 }
 
-/* --------------------------------------------------
-   BACKGROUND
--------------------------------------------------- */
 
-.grid {
+/* =========================================================
+   SLIDER
+========================================================= */
+
+.slides {
   position: absolute;
+
   inset: 0;
-  z-index: -1;
+
+  z-index: 0;
+
+  overflow: hidden;
+
+  background: #1f241f;
+}
+
+
+.slide {
+  position: absolute;
+
+  inset: 0;
+
+  opacity: 0;
+
+  transition: opacity 1s ease;
+
+  pointer-events: none;
+}
+
+
+.activeSlide {
+  opacity: 1;
+
+  z-index: 1;
+}
+
+
+/* =========================================================
+   IMAGE
+
+   IMPORTANT:
+   contain = entire image is visible
+   no zoom
+   no cropping
+========================================================= */
+
+.heroImage {
+  object-fit: cover;
+
+  object-position: center;
+
+  transform: none !important;
+
+  scale: 1 !important;
+}
+
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.imageShade {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 2;
+
   pointer-events: none;
 
   background:
-    radial-gradient(
-      circle at 76% 42%,
-      rgba(139, 197, 0, 0.055),
-      transparent 32%
-    ),
     linear-gradient(
       90deg,
-      rgba(17, 17, 17, 0.014) 1px,
-      transparent 1px
+      rgba(14, 19, 15, 0.86) 0%,
+      rgba(14, 19, 15, 0.68) 24%,
+      rgba(14, 19, 15, 0.35) 43%,
+      rgba(14, 19, 15, 0.08) 68%,
+      transparent 100%
     ),
     linear-gradient(
-      rgba(17, 17, 17, 0.014) 1px,
-      transparent 1px
+      0deg,
+      rgba(10, 14, 11, 0.2),
+      transparent 40%
     );
+}
 
-  background-size:
-    auto,
-    96px 96px,
-    96px 96px;
 
-  mask-image: linear-gradient(
-    to right,
-    black 0%,
-    rgba(0, 0, 0, 0.4) 48%,
-    transparent 88%
+.imageTint {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 3;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    rgba(81, 112, 45, 0.11),
+    transparent 50%
   );
 }
 
-/* --------------------------------------------------
-   MAIN CONTAINER
--------------------------------------------------- */
+
+/* =========================================================
+   CONTENT CONTAINER
+========================================================= */
 
 .container {
   position: relative;
 
+  z-index: 5;
+
   width: min(92%, 1400px);
-  min-height: inherit;
+  height: 100%;
 
   margin: 0 auto;
 
   display: flex;
   align-items: center;
-
-  padding:
-    clamp(64px, 7vh, 88px)
-    0
-    clamp(54px, 6vh, 72px);
 }
 
-/* --------------------------------------------------
+
+/* =========================================================
    CONTENT
--------------------------------------------------- */
+========================================================= */
 
 .content {
-  position: relative;
-  z-index: 5;
-
-  width: min(100%, 600px);
-
-  padding-left: clamp(0px, 1vw, 15px);
+  width: min(650px, 54%);
 }
 
-/* --------------------------------------------------
-   TITLE
--------------------------------------------------- */
+
+/* =========================================================
+   HEADING
+========================================================= */
 
 .content h1 {
   margin: 0;
 
-  color: #111111;
+  color: #ffffff;
 
   font-family: var(--font-display);
 
-  font-size: clamp(64px, 6vw, 104px);
+  font-size: clamp(62px, 6.3vw, 100px);
   font-weight: 500;
 
-  line-height: 0.88;
+  line-height: 0.9;
 
-  letter-spacing: -0.065em;
+  letter-spacing: -0.06em;
 }
+
 
 .content h1 em {
-  color: var(--green, #8bc500);
+  color: #b5db5c;
 
   font-weight: 500;
-  font-style: italic;
+  font-style: normal;
 }
 
-/* --------------------------------------------------
+
+/* =========================================================
    DESCRIPTION
--------------------------------------------------- */
+========================================================= */
 
-.descriptionRow {
-  max-width: 490px;
+.description {
+  max-width: 470px;
 
-  margin-top: 42px;
+  margin: 28px 0 0;
 
-  display: grid;
-  grid-template-columns: 35px 1fr;
+  color: rgba(255, 255, 255, 0.82);
 
-  gap: 20px;
+  font-size: 14px;
+
+  line-height: 1.7;
 }
 
-.descriptionRow > span {
-  position: relative;
 
-  display: block;
-
-  height: 1px;
-
-  margin-top: 10px;
-
-  background: var(--green, #8bc500);
-}
-
-.descriptionRow p {
-  margin: 0;
-
-  color: #586056;
-
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-/* --------------------------------------------------
-   ACTIONS
--------------------------------------------------- */
+/* =========================================================
+   BUTTONS
+========================================================= */
 
 .actions {
-  margin-top: 38px;
+  margin-top: 30px;
 
   display: flex;
   align-items: center;
 
-  gap: 32px;
+  gap: 12px;
 }
 
-/* --------------------------------------------------
+
+/* =========================================================
    PRIMARY BUTTON
--------------------------------------------------- */
+========================================================= */
 
 .primaryButton {
-  min-width: 165px;
-  height: 52px;
+  height: 48px;
 
-  padding: 0 8px 0 20px;
+  padding: 0 7px 0 21px;
 
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
 
   gap: 20px;
 
-  background: #111111;
-  color: #ffffff;
+  border-radius: 999px;
+
+  background: #ffffff;
+
+  color: #20251f;
 
   text-decoration: none;
 
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
 
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
 
   transition:
-    background 0.35s ease,
-    transform 0.35s ease;
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
 }
 
-.primaryButton > span {
-  width: 36px;
-  height: 36px;
+
+.primaryButton i {
+  width: 35px;
+  height: 35px;
 
   display: grid;
   place-items: center;
 
-  background: var(--green, #8bc500);
+  border-radius: 50%;
 
-  color: #111111;
+  background: #8bc500;
+
+  color: #ffffff;
 
   font-size: 15px;
+  font-style: normal;
 
-  transition: transform 0.35s ease;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
 }
 
+
 .primaryButton:hover {
-  background: #273025;
+  background: #8bc500;
+
+  color: #ffffff;
 
   transform: translateY(-2px);
 }
 
-.primaryButton:hover > span {
+
+.primaryButton:hover i {
+  background: #ffffff;
+
+  color: #4d6800;
+
   transform: rotate(45deg);
 }
 
-/* --------------------------------------------------
-   SECONDARY LINK
--------------------------------------------------- */
 
-.textLink {
-  display: flex;
+/* =========================================================
+   SECONDARY BUTTON
+========================================================= */
+
+.secondaryButton {
+  height: 48px;
+
+  padding: 0 22px;
+
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
 
-  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.48);
 
-  color: #485145;
+  border-radius: 999px;
+
+  background: rgba(15, 20, 16, 0.18);
+
+  color: #ffffff;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 
   text-decoration: none;
 
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
 
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
 }
 
-.textLink span {
-  color: var(--green, #8bc500);
 
-  font-size: 14px;
+.secondaryButton:hover {
+  border-color: #ffffff;
 
-  transition: transform 0.3s ease;
+  background: rgba(255, 255, 255, 0.14);
 }
 
-.textLink:hover span {
-  transform: translateX(5px);
-}
 
-/* --------------------------------------------------
-   HONEYCOMB VISUAL
+/* =========================================================
+   SLIDE PROGRESS
+========================================================= */
 
-   This is deliberately larger than the original.
-   The reference lets the pattern continue beyond
-   the viewport rather than looking like a contained
-   illustration.
--------------------------------------------------- */
-
-.visual {
+.progress {
   position: absolute;
 
-  z-index: 1;
+  z-index: 6;
 
-  top: 50%;
-
-  /*
-    Important:
-    push part of the pattern outside the screen just
-    like the reference.
-  */
-  right: clamp(-185px, -8vw, -55px);
-
-  width: clamp(720px, 61vw, 930px);
-
-  aspect-ratio: 1 / 1;
-
-  transform: translateY(-50%);
-
-  pointer-events: none;
-}
-
-/* --------------------------------------------------
-   SVG
--------------------------------------------------- */
-
-.honeycomb {
-  display: block;
-
-  width: 100%;
-  height: 100%;
-
-  overflow: visible;
-
-  /*
-    Keep shadow extremely subtle.
-    Heavy shadows make the cells look like cards,
-    while your reference is almost completely flat.
-  */
-  filter: drop-shadow(
-    0 14px 26px rgba(29, 45, 27, 0.07)
-  );
-}
-
-/* --------------------------------------------------
-   PROJECT IMAGES
--------------------------------------------------- */
-
-.projectImage {
-  /*
-    Keeps the photography cohesive with Planet
-    Dezign's green branding without destroying
-    the actual image.
-  */
-  filter:
-    saturate(0.68)
-    sepia(0.12)
-    hue-rotate(28deg)
-    contrast(1.04)
-    brightness(0.88);
-}
-
-/* --------------------------------------------------
-   BOTTOM LABELS
--------------------------------------------------- */
-
-.bottom {
-  position: absolute;
-
-  z-index: 5;
-
-  left: 50%;
-  bottom: 20px;
-
-  width: min(92%, 1400px);
-
-  transform: translateX(-50%);
+  right: 4%;
+  bottom: 28px;
 
   display: flex;
   align-items: center;
 
-  gap: 18px;
-
-  color: #7e867d;
-
-  font-size: 7px;
-  font-weight: 800;
-
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  gap: 6px;
 }
 
-.bottom i {
-  width: 3px;
-  height: 3px;
 
-  flex: 0 0 auto;
+.progress span {
+  width: 25px;
+  height: 2px;
 
-  border-radius: 50%;
+  display: block;
 
-  background: var(--green, #8bc500);
+  background: rgba(255, 255, 255, 0.35);
+
+  transition:
+    width 0.4s ease,
+    background 0.4s ease;
 }
 
-/* ==================================================
-   LAPTOP / SMALL DESKTOP
-================================================== */
 
-@media (max-width: 1280px) {
-  .visual {
-    right: -210px;
+.progress .activeProgress {
+  width: 50px;
 
-    width: 800px;
-  }
-
-  .content {
-    width: min(100%, 560px);
-  }
-
-  .content h1 {
-    font-size: clamp(62px, 7vw, 88px);
-  }
+  background: #a9d53d;
 }
 
-/* ==================================================
-   TABLET
-================================================== */
 
-@media (max-width: 1050px) {
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1500px) {
   .hero {
-    min-height: auto;
+    height: 720px;
   }
 
   .container {
-    min-height: auto;
-
-    padding:
-      105px
-      0
-      30px;
-
-    display: block;
-  }
-
-  .content {
-    max-width: 700px;
-  }
-
-  .content h1 {
-    font-size: clamp(60px, 10vw, 90px);
-  }
-
-  /*
-    On tablet the pattern moves below the content,
-    but we still keep it oversized/cropped.
-  */
-
-  .visual {
-    position: relative;
-
-    top: auto;
-    right: auto;
-
-    width: min(820px, 120vw);
-
-    margin:
-      15px
-      0
-      -60px
-      39%;
-
-    transform: translateX(-50%);
-  }
-
-  .bottom {
-    position: relative;
-
-    left: auto;
-    bottom: auto;
-
-    width: 92%;
-
-    margin:
-      12px
-      auto
-      32px;
-
-    transform: none;
+    width: min(90%, 1500px);
   }
 }
 
-/* ==================================================
-   MOBILE
-================================================== */
 
-@media (max-width: 700px) {
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+  .hero {
+    height: 620px;
+  }
+
+
   .container {
     width: 90%;
-
-    padding-top: 75px;
   }
+
+
+  .content {
+    width: min(620px, 70%);
+  }
+
 
   .content h1 {
-    font-size: clamp(52px, 15vw, 74px);
-
-    line-height: 0.92;
+    font-size: clamp(60px, 8vw, 82px);
   }
 
-  .descriptionRow {
-    margin-top: 30px;
 
-    grid-template-columns: 25px 1fr;
-
-    gap: 15px;
-  }
-
-  .actions {
-    align-items: flex-start;
-
-    flex-direction: column;
-
-    gap: 22px;
-  }
-
-  /*
-    Bigger than viewport intentionally.
-    This prevents the honeycomb becoming tiny.
-  */
-
-  .visual {
-    width: 760px;
-
-    margin:
-      15px
-      0
-      -80px
-      24%;
-
-    transform: translateX(-50%);
-  }
-
-  .bottom {
-    flex-wrap: wrap;
-
-    gap: 12px;
+  .imageShade {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(14, 19, 15, 0.87) 0%,
+        rgba(14, 19, 15, 0.68) 42%,
+        rgba(14, 19, 15, 0.16) 75%,
+        transparent 100%
+      );
   }
 }
 
-/* ==================================================
-   SMALL MOBILE
-================================================== */
 
-@media (max-width: 480px) {
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .hero {
+    height: 600px;
+  }
+
+
   .container {
     width: 88%;
-
-    padding-top: 65px;
   }
+
+
+  /*
+    Still shows the entire image.
+    We do NOT switch to cover here.
+  */
+
+  .heroImage {
+    object-fit: contain;
+
+    object-position: center;
+  }
+
+
+  .imageShade {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(12, 17, 13, 0.82),
+        rgba(12, 17, 13, 0.45)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(10, 14, 11, 0.35),
+        transparent 60%
+      );
+  }
+
+
+  .content {
+    width: 100%;
+  }
+
 
   .content h1 {
-    font-size: clamp(47px, 14.5vw, 64px);
+    max-width: 560px;
+
+    font-size: clamp(50px, 14vw, 72px);
+
+    line-height: 0.93;
   }
 
-  .descriptionRow p {
+
+  .description {
+    max-width: 390px;
+
+    margin-top: 22px;
+
+    font-size: 12px;
+  }
+
+
+  .actions {
+    margin-top: 25px;
+  }
+
+
+  .primaryButton,
+  .secondaryButton {
+    height: 44px;
+
+    font-size: 9px;
+  }
+
+
+  .primaryButton {
+    padding-left: 17px;
+
+    gap: 14px;
+  }
+
+
+  .primaryButton i {
+    width: 32px;
+    height: 32px;
+  }
+
+
+  .progress {
+    right: 6%;
+    bottom: 20px;
+  }
+
+
+  .progress span {
+    width: 18px;
+  }
+
+
+  .progress .activeProgress {
+    width: 36px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 430px) {
+  .hero {
+    height: 560px;
+  }
+
+
+  .content h1 {
+    font-size: clamp(44px, 13vw, 58px);
+  }
+
+
+  .description {
     font-size: 11px;
   }
 
-  .visual {
-    width: 680px;
 
-    margin-left: 18%;
-
-    margin-top: 5px;
+  .secondaryButton {
+    display: none;
   }
 }
 
-/* --------------------------------------------------
+
+/* =========================================================
    REDUCED MOTION
--------------------------------------------------- */
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+  .slide,
   .primaryButton,
-  .primaryButton span,
-  .textLink span {
+  .primaryButton i,
+  .secondaryButton,
+  .progress span {
     transition: none;
   }
 }
