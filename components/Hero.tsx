@@ -84,7 +84,7 @@ export default function Hero() {
           <div className={styles.actions}>
             <Link href="#work" className={styles.primaryButton}>
               <span>View our work</span>
-              <i>↗</i>
+              <i> </i>
             </Link>
 
             <Link href="/about" className={styles.secondaryButton}>

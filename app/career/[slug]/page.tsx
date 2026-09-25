@@ -180,7 +180,7 @@ export default async function JobDetailsPage({
                 className={styles.emailButton}
               >
                 <span>Send your resume</span>
-                <i>↗</i>
+                <i> </i>
               </a>
 
               <small>
@@ -259,7 +259,7 @@ export default async function JobDetailsPage({
 
               <a href="mailto:contact@planetdezign.com">
                 contact@planetdezign.com
-                <i>↗</i>
+                <i> </i>
               </a>
             </div>
           </div>

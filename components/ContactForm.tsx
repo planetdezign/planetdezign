@@ -53,7 +53,7 @@ export default function ContactForm() {
             setSelectedService("");
           }}
         >
-          Send another enquiry <i>↗</i>
+          Send another enquiry <i> </i>
         </button>
       </div>
     );

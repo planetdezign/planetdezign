@@ -238,7 +238,7 @@ export default function CareerPage() {
               className={styles.ctaButton}
             >
               <span>Send your resume</span>
-              <i>↗</i>
+              <i> </i>
             </a>
           </div>
         </div>

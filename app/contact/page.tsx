@@ -100,7 +100,7 @@ export default function ContactPage() {
                   </p>
                 </div>
 
-                <span className={styles.detailArrow}>↗</span>
+                <span className={styles.detailArrow}> </span>
               </div>
               
 
@@ -117,7 +117,7 @@ contact@planetdezign.com
                   </a>
                 </div>
 
-                <span className={styles.detailArrow}>↗</span>
+                <span className={styles.detailArrow}> </span>
               </div>
 
               <div className={styles.detail}>
@@ -131,7 +131,7 @@ contact@planetdezign.com
                   </a>
                 </div>
 
-                <span className={styles.detailArrow}>↗</span>
+                <span className={styles.detailArrow}> </span>
               </div>
             </div>
           </div>
@@ -289,7 +289,7 @@ contact@planetdezign.com
                   >
                     <span>Send enquiry</span>
 
-                    <i>↗</i>
+                    <i> </i>
                   </button>
                 </div>
               </form>
@@ -326,7 +326,7 @@ contact@planetdezign.com
                   }}
                 >
                   Send another enquiry
-                  <i>↗</i>
+                  <i> </i>
                 </button>
               </div>
             )}
@@ -376,7 +376,7 @@ contact@planetdezign.com
                 our work
               </span>
 
-              <i>↗</i>
+              <i> </i>
             </Link>
           </div>
 
@@ -399,7 +399,7 @@ contact@planetdezign.com
                 </div>
 
                 <span className={styles.itemArrow}>
-                  ↗
+                   
                 </span>
               </Link>
             ))}

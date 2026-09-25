@@ -92,7 +92,7 @@ export default function Navbar() {
 
                     <span>{service.title}</span>
 
-                    <i>↗</i>
+                    <i> </i>
                   </Link>
                 ))}
               </div>
@@ -117,7 +117,7 @@ export default function Navbar() {
         <Link href="/contact" className={styles.contactButton}>
           <span>Let&apos;s Talk</span>
 
-          <i>↗</i>
+          <i> </i>
         </Link>
 
         {/* MOBILE BUTTON */}
@@ -156,7 +156,7 @@ export default function Navbar() {
 
             <strong>Home</strong>
 
-            <span>↗</span>
+            <span> </span>
           </Link>
 
           <button
@@ -189,7 +189,7 @@ export default function Navbar() {
 
                 <span>{service.title}</span>
 
-                <i>↗</i>
+                <i> </i>
               </Link>
             ))}
           </div>
@@ -203,7 +203,7 @@ export default function Navbar() {
 
             <strong>About</strong>
 
-            <span>↗</span>
+            <span> </span>
           </Link>
 
           <Link
@@ -215,7 +215,7 @@ export default function Navbar() {
 
             <strong>Awards</strong>
 
-            <span>↗</span>
+            <span> </span>
           </Link>
 
           <Link
@@ -227,7 +227,7 @@ export default function Navbar() {
 
             <strong>Career</strong>
 
-            <span>↗</span>
+            <span> </span>
           </Link>
 
           <Link
