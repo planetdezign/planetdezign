@@ -152,3 +152,18 @@
     animation-play-state: paused;
   }
 }
+
+/* Compact the transition between home sections without shrinking the message. */
+.track > div {
+  padding: 14px 0;
+}
+
+@media (max-width: 650px) {
+  .track > div {
+    padding: 12px 0;
+  }
+
+  .track span {
+    font-size: 13px;
+  }
+}

@@ -306,3 +306,47 @@
     transition: none;
   }
 }
+
+/* ========================================
+   COMPACT, READABLE RESPONSIVE RHYTHM
+======================================== */
+
+.stats {
+  padding: 26px 0;
+}
+
+.stat {
+  min-height: 220px;
+
+  padding: 22px 24px;
+}
+
+.stat p {
+  font-size: 12px;
+  line-height: 1.4;
+
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 900px) {
+  .stat {
+    min-height: 205px;
+  }
+}
+
+@media (max-width: 550px) {
+  .stats {
+    padding: 20px 0;
+  }
+
+  .stat {
+    min-height: 170px;
+
+    padding: 18px 16px;
+  }
+
+  .stat p {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+}

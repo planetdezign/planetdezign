@@ -1370,3 +1370,103 @@
     transition: none;
   }
 }
+
+/* =========================================================
+   COMPACT, READABLE RESPONSIVE RHYTHM
+========================================================= */
+
+.services {
+  padding: 42px 0 40px;
+}
+
+.top {
+  padding: 24px 0 28px;
+
+  gap: clamp(32px, 5vw, 64px);
+}
+
+.intro > span {
+  font-size: 11px;
+}
+
+.intro p {
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: 1.6;
+}
+
+.card {
+  min-height: 250px;
+
+  padding: 20px 22px;
+}
+
+.card p {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.tags > span {
+  font-size: 10px;
+}
+
+.explore {
+  font-size: 11px;
+}
+
+@media (max-width: 950px) {
+  .services {
+    padding: 34px 0;
+  }
+
+  .top {
+    padding: 20px 0 26px;
+
+    gap: 24px;
+  }
+
+  .card {
+    min-height: 235px;
+  }
+}
+
+@media (max-width: 650px) {
+  .services {
+    padding: 28px 0;
+  }
+
+  .top {
+    padding: 18px 0 22px;
+
+    gap: 18px;
+  }
+
+  .intro > span {
+    font-size: 10px;
+  }
+
+  .intro p,
+  .card p {
+    font-size: 15px;
+  }
+
+  .card {
+    min-height: 220px;
+
+    padding: 19px;
+  }
+
+  .tags > span,
+  .explore {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .services {
+    padding: 24px 0 26px;
+  }
+
+  .card {
+    min-height: 210px;
+  }
+}

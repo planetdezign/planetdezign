@@ -1593,3 +1593,26 @@
     padding: 21px;
   }
 }
+
+/* =========================================================
+   COMPACT RESPONSIVE RHYTHM
+
+   Keeps the established alternating award rows unchanged.
+========================================================= */
+
+.gallery {
+  padding: clamp(48px, 5vw, 60px) 0;
+}
+
+.galleryHeader {
+  margin-bottom: clamp(28px, 3vw, 34px);
+}
+
+.galleryHeader > p {
+  font-size: clamp(15px, 1.1vw, 16px);
+}
+
+.textCard p {
+  font-size: clamp(14px, 1vw, 15px);
+  line-height: 1.7;
+}

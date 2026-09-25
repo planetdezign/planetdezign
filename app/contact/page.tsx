@@ -110,8 +110,10 @@ export default function ContactPage() {
                 <div>
                   <span className={styles.detailLabel}>Write</span>
 
-                  <a href="mailto:info@planetdezign.com">
-                    info@planetdezign.com
+                  <a href="mailto:i
+contact@planetdezign.com">
+              
+contact@planetdezign.com
                   </a>
                 </div>
 

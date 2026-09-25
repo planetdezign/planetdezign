@@ -613,3 +613,73 @@
     min-width: 0;
   }
 }
+
+/* =========================================================
+   COMPACT RESPONSIVE RHYTHM
+========================================================= */
+
+.hero {
+  padding: clamp(76px, 6vw, 92px) 0 clamp(42px, 4vw, 56px);
+}
+
+.heroContent {
+  margin-top: clamp(40px, 4vw, 52px);
+}
+
+.meta {
+  margin-top: clamp(32px, 3vw, 42px);
+  padding-top: 18px;
+  gap: clamp(20px, 2.5vw, 26px);
+}
+
+.meta strong {
+  font-size: 14px;
+}
+
+.details {
+  padding: clamp(56px, 6vw, 75px) 0;
+}
+
+.detailsGrid {
+  gap: clamp(36px, 6vw, 80px);
+}
+
+.introduction {
+  padding-bottom: clamp(38px, 4vw, 50px);
+}
+
+.introduction p {
+  font-size: clamp(15px, 1.1vw, 16px);
+}
+
+.contentSection {
+  padding: clamp(32px, 3vw, 40px) 0;
+}
+
+.contentSection li {
+  padding: 10px 0;
+  font-size: clamp(14px, 1vw, 15px);
+}
+
+.sidebar small,
+.applyRight p {
+  font-size: 13px;
+}
+
+.apply {
+  padding: clamp(48px, 5vw, 62px) 0;
+}
+
+.applyContent {
+  gap: clamp(38px, 5vw, 56px);
+}
+
+@media (max-width: 700px) {
+  .detailsGrid {
+    gap: 36px;
+  }
+
+  .applyContent {
+    gap: 36px;
+  }
+}

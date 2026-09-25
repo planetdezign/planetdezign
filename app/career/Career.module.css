@@ -839,3 +839,63 @@
     font-size: 11px;
   }
 }
+
+/* ========================================
+   COMPACT RESPONSIVE RHYTHM
+======================================== */
+
+.positions,
+.culture {
+  padding: clamp(68px, 8vw, 105px) 0;
+}
+
+.sectionHeading {
+  gap: clamp(30px, 4vw, 45px);
+  margin-bottom: clamp(45px, 5vw, 60px);
+}
+
+.job {
+  min-height: 128px;
+  padding: 24px 10px;
+}
+
+.noVacancies {
+  min-height: 360px;
+  padding: 55px;
+}
+
+.resumeNote {
+  margin-top: 32px;
+  padding: 20px 0;
+}
+
+.cultureTitle {
+  margin-top: clamp(52px, 5vw, 68px);
+}
+
+.principles {
+  margin-top: clamp(56px, 6vw, 72px);
+  gap: clamp(28px, 4vw, 40px);
+}
+
+.sectionHeading p,
+.noVacancies p,
+.cultureTop p,
+.principles p,
+.resumeNote p {
+  font-size: clamp(14px, 1.05vw, 15px);
+}
+
+.jobDetails {
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .job {
+    padding: 24px 5px;
+  }
+
+  .noVacancies {
+    padding: 42px 24px;
+  }
+}

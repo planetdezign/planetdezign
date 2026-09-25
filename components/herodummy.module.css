@@ -1,0 +1,618 @@
+.hero {
+  position: relative;
+  min-height: max(560px, calc(100svh - 300px));
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #f7f7f3;
+  color: #111111;
+}
+
+/* --------------------------------------------------
+   BACKGROUND
+-------------------------------------------------- */
+
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 76% 42%,
+      rgba(139, 197, 0, 0.055),
+      transparent 32%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(17, 17, 17, 0.014) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      rgba(17, 17, 17, 0.014) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    auto,
+    96px 96px,
+    96px 96px;
+
+  mask-image: linear-gradient(
+    to right,
+    black 0%,
+    rgba(0, 0, 0, 0.4) 48%,
+    transparent 88%
+  );
+}
+
+/* --------------------------------------------------
+   MAIN CONTAINER
+-------------------------------------------------- */
+
+.container {
+  position: relative;
+
+  width: min(92%, 1400px);
+  min-height: inherit;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+
+  padding:
+    clamp(64px, 7vh, 88px)
+    0
+    clamp(54px, 6vh, 72px);
+}
+
+/* --------------------------------------------------
+   CONTENT
+-------------------------------------------------- */
+
+.content {
+  position: relative;
+  z-index: 5;
+
+  width: min(100%, 600px);
+
+  padding-left: clamp(0px, 1vw, 15px);
+}
+
+/* --------------------------------------------------
+   TITLE
+-------------------------------------------------- */
+
+.content h1 {
+  margin: 0;
+
+  color: #111111;
+
+  font-family: var(--font-display);
+
+  font-size: clamp(64px, 6vw, 104px);
+  font-weight: 500;
+
+  line-height: 0.88;
+
+  letter-spacing: -0.065em;
+}
+
+.content h1 em {
+  color: var(--green, #8bc500);
+
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* --------------------------------------------------
+   DESCRIPTION
+-------------------------------------------------- */
+
+.descriptionRow {
+  max-width: 490px;
+
+  margin-top: 42px;
+
+  display: grid;
+  grid-template-columns: 35px 1fr;
+
+  gap: 20px;
+}
+
+.descriptionRow > span {
+  position: relative;
+
+  display: block;
+
+  height: 1px;
+
+  margin-top: 10px;
+
+  background: var(--green, #8bc500);
+}
+
+.descriptionRow p {
+  margin: 0;
+
+  color: #586056;
+
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* --------------------------------------------------
+   ACTIONS
+-------------------------------------------------- */
+
+.actions {
+  margin-top: 38px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 32px;
+}
+
+/* --------------------------------------------------
+   PRIMARY BUTTON
+-------------------------------------------------- */
+
+.primaryButton {
+  min-width: 165px;
+  height: 52px;
+
+  padding: 0 8px 0 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  background: #111111;
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  transition:
+    background 0.35s ease,
+    transform 0.35s ease;
+}
+
+.primaryButton > span {
+  width: 36px;
+  height: 36px;
+
+  display: grid;
+  place-items: center;
+
+  background: var(--green, #8bc500);
+
+  color: #111111;
+
+  font-size: 15px;
+
+  transition: transform 0.35s ease;
+}
+
+.primaryButton:hover {
+  background: #273025;
+
+  transform: translateY(-2px);
+}
+
+.primaryButton:hover > span {
+  transform: rotate(45deg);
+}
+
+/* --------------------------------------------------
+   SECONDARY LINK
+-------------------------------------------------- */
+
+.textLink {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  color: #485145;
+
+  text-decoration: none;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.textLink span {
+  color: var(--green, #8bc500);
+
+  font-size: 14px;
+
+  transition: transform 0.3s ease;
+}
+
+.textLink:hover span {
+  transform: translateX(5px);
+}
+
+/* --------------------------------------------------
+   HONEYCOMB VISUAL
+
+   This is deliberately larger than the original.
+   The reference lets the pattern continue beyond
+   the viewport rather than looking like a contained
+   illustration.
+-------------------------------------------------- */
+
+.visual {
+  position: absolute;
+
+  z-index: 1;
+
+  top: 50%;
+
+  /*
+    Important:
+    push part of the pattern outside the screen just
+    like the reference.
+  */
+  right: clamp(-185px, -8vw, -55px);
+
+  width: clamp(720px, 61vw, 930px);
+
+  aspect-ratio: 1 / 1;
+
+  transform: translateY(-50%);
+
+  pointer-events: none;
+}
+
+/* --------------------------------------------------
+   SVG
+-------------------------------------------------- */
+
+.honeycomb {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+
+  /*
+    Keep shadow extremely subtle.
+    Heavy shadows make the cells look like cards,
+    while your reference is almost completely flat.
+  */
+  filter: drop-shadow(
+    0 14px 26px rgba(29, 45, 27, 0.07)
+  );
+}
+
+/* --------------------------------------------------
+   PROJECT IMAGES
+-------------------------------------------------- */
+
+.projectImage {
+  /*
+    Keeps the photography cohesive with Planet
+    Dezign's green branding without destroying
+    the actual image.
+  */
+  filter:
+    saturate(0.68)
+    sepia(0.12)
+    hue-rotate(28deg)
+    contrast(1.04)
+    brightness(0.88);
+}
+
+/* --------------------------------------------------
+   BOTTOM LABELS
+-------------------------------------------------- */
+
+.bottom {
+  position: absolute;
+
+  z-index: 5;
+
+  left: 50%;
+  bottom: 20px;
+
+  width: min(92%, 1400px);
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+
+  color: #7e867d;
+
+  font-size: 7px;
+  font-weight: 800;
+
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bottom i {
+  width: 3px;
+  height: 3px;
+
+  flex: 0 0 auto;
+
+  border-radius: 50%;
+
+  background: var(--green, #8bc500);
+}
+
+/* ==================================================
+   LAPTOP / SMALL DESKTOP
+================================================== */
+
+@media (max-width: 1280px) {
+  .visual {
+    right: -210px;
+
+    width: 800px;
+  }
+
+  .content {
+    width: min(100%, 560px);
+  }
+
+  .content h1 {
+    font-size: clamp(62px, 7vw, 88px);
+  }
+}
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media (max-width: 1050px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .container {
+    min-height: auto;
+
+    padding:
+      105px
+      0
+      30px;
+
+    display: block;
+  }
+
+  .content {
+    max-width: 700px;
+  }
+
+  .content h1 {
+    font-size: clamp(60px, 10vw, 90px);
+  }
+
+  /*
+    On tablet the pattern moves below the content,
+    but we still keep it oversized/cropped.
+  */
+
+  .visual {
+    position: relative;
+
+    top: auto;
+    right: auto;
+
+    width: min(820px, 120vw);
+
+    margin:
+      15px
+      0
+      -60px
+      39%;
+
+    transform: translateX(-50%);
+  }
+
+  .bottom {
+    position: relative;
+
+    left: auto;
+    bottom: auto;
+
+    width: 92%;
+
+    margin:
+      12px
+      auto
+      32px;
+
+    transform: none;
+  }
+}
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 700px) {
+  .container {
+    width: 90%;
+
+    padding-top: 75px;
+  }
+
+  .content h1 {
+    font-size: clamp(52px, 15vw, 74px);
+
+    line-height: 0.92;
+  }
+
+  .descriptionRow {
+    margin-top: 30px;
+
+    grid-template-columns: 25px 1fr;
+
+    gap: 15px;
+  }
+
+  .actions {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 22px;
+  }
+
+  /*
+    Bigger than viewport intentionally.
+    This prevents the honeycomb becoming tiny.
+  */
+
+  .visual {
+    width: 760px;
+
+    margin:
+      15px
+      0
+      -80px
+      24%;
+
+    transform: translateX(-50%);
+  }
+
+  .bottom {
+    flex-wrap: wrap;
+
+    gap: 12px;
+  }
+}
+
+/* ==================================================
+   SMALL MOBILE
+================================================== */
+
+@media (max-width: 480px) {
+  .container {
+    width: 88%;
+
+    padding-top: 65px;
+  }
+
+  .content h1 {
+    font-size: clamp(47px, 14.5vw, 64px);
+  }
+
+  .descriptionRow p {
+    font-size: 11px;
+  }
+
+  .visual {
+    width: 680px;
+
+    margin-left: 18%;
+
+    margin-top: 5px;
+  }
+}
+
+/* --------------------------------------------------
+   REDUCED MOTION
+-------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton,
+  .primaryButton span,
+  .textLink span {
+    transition: none;
+  }
+}
+
+/* ==================================================
+   COMPACT, READABLE RESPONSIVE RHYTHM
+================================================== */
+
+.hero {
+  min-height: clamp(460px, 56svh, 540px);
+}
+
+.container {
+  padding:
+    clamp(48px, 5.5vh, 64px)
+    0
+    clamp(36px, 4vh, 52px);
+}
+
+.descriptionRow {
+  margin-top: clamp(24px, 3vw, 32px);
+
+  grid-template-columns: 28px 1fr;
+
+  gap: 14px;
+}
+
+.descriptionRow p {
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: 1.65;
+}
+
+.actions {
+  margin-top: 28px;
+}
+
+.primaryButton,
+.textLink {
+  font-size: 11px;
+}
+
+.bottom {
+  font-size: 10px;
+}
+
+@media (max-width: 1050px) {
+  .container {
+    padding: 88px 0 28px;
+  }
+}
+
+@media (max-width: 700px) {
+  .container {
+    padding-top: 60px;
+    padding-bottom: 24px;
+  }
+
+  .descriptionRow p {
+    font-size: 15px;
+  }
+
+  .primaryButton,
+  .textLink {
+    font-size: 11px;
+  }
+
+  .bottom {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding-top: 56px;
+  }
+}

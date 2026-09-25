@@ -135,9 +135,9 @@ export default async function JobDetailsPage({
           </Link>
 
           <div className={styles.heroContent}>
-            <span className={styles.department}>
+            {/* <span className={styles.department}>
               {job.department}
-            </span>
+            </span> */}
 
             <h1>{job.title}</h1>
 
@@ -190,7 +190,7 @@ export default async function JobDetailsPage({
 
             <div className={styles.roleContent}>
               <div className={styles.introduction}>
-                <span>About the role</span>
+                {/* <span>About the role</span> */}
 
                 <h2>{job.intro}</h2>
 
@@ -198,7 +198,7 @@ export default async function JobDetailsPage({
               </div>
 
               <div className={styles.contentSection}>
-                <span className={styles.sectionNumber}>01</span>
+                <span className={styles.sectionNumber}></span>
 
                 <div>
                   <h3>What you&apos;ll do</h3>
@@ -215,7 +215,7 @@ export default async function JobDetailsPage({
               </div>
 
               <div className={styles.contentSection}>
-                <span className={styles.sectionNumber}>02</span>
+                <span className={styles.sectionNumber}></span>
 
                 <div>
                   <h3>What we&apos;re looking for</h3>
@@ -241,9 +241,9 @@ export default async function JobDetailsPage({
 
       <section className={styles.apply}>
         <div className={styles.container}>
-          <span className={styles.applyLabel}>
+          {/* <span className={styles.applyLabel}>
             Interested?
-          </span>
+          </span> */}
 
           <div className={styles.applyContent}>
             <h2>
