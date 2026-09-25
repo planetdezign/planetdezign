@@ -1,0 +1,308 @@
+/* ========================================
+   STATS
+======================================== */
+
+.stats {
+  position: relative;
+
+  padding: 35px 0;
+
+  overflow: hidden;
+
+  background: #f7f8f5;
+
+  border-top: 1px solid #dfe3dc;
+  border-bottom: 1px solid #dfe3dc;
+}
+
+/* ========================================
+   CONTAINER
+======================================== */
+
+.container {
+  width: min(94%, 1440px);
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  border: 1px solid #d8ddd5;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  background: #f0f2ed;
+
+  box-shadow:
+    0 18px 50px rgba(76, 84, 73, 0.05);
+}
+
+/* ========================================
+   STAT
+======================================== */
+
+.stat {
+  position: relative;
+
+  min-height: 260px;
+
+  padding: 28px 30px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  border-right: 1px solid #d8ddd5;
+
+  background: #f0f2ed;
+
+  transition:
+    background 0.4s ease,
+    transform 0.4s ease;
+}
+
+.stat:last-child {
+  border-right: 0;
+}
+
+/* ========================================
+   SMALL NUMBER
+======================================== */
+
+.stat > span {
+  position: relative;
+
+  z-index: 3;
+
+  color: #92978f;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+}
+
+/* ========================================
+   LARGE NUMBER
+======================================== */
+
+.stat strong {
+  position: relative;
+
+  z-index: 3;
+
+  margin-top: auto;
+
+  font-family: var(--font-display);
+
+  font-size: clamp(58px, 6vw, 96px);
+  font-weight: 600;
+
+  line-height: 0.9;
+
+  letter-spacing: -0.075em;
+
+  color: #82b700;
+
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.3s ease;
+}
+
+/* ========================================
+   LABEL
+======================================== */
+
+.stat p {
+  position: relative;
+
+  z-index: 3;
+
+  margin-top: 15px;
+
+  color: #6e746c;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+}
+
+/* ========================================
+   DECORATIVE GREEN GLOW
+======================================== */
+
+.stat::before {
+  content: "";
+
+  position: absolute;
+
+  z-index: 0;
+
+  left: 50%;
+  top: 55%;
+
+  width: 60px;
+  height: 60px;
+
+  border-radius:
+    57% 43% 62% 38% /
+    42% 61% 39% 58%;
+
+  background: #e2edca;
+
+  opacity: 0;
+
+  transform:
+    translate(-50%, -50%)
+    scale(0.2);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 0.6s ease;
+
+  pointer-events: none;
+}
+
+/* ========================================
+   SMALL DECORATIVE DOT
+======================================== */
+
+.stat::after {
+  content: "";
+
+  position: absolute;
+
+  right: 28px;
+  top: 28px;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--green);
+
+  opacity: 0.45;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s ease;
+}
+
+/* ========================================
+   HOVER
+======================================== */
+
+.stat:hover {
+  background: #f5f8ee;
+}
+
+.stat:hover::before {
+  opacity: 1;
+
+  transform:
+    translate(-50%, -50%)
+    scale(6.5);
+
+  border-radius:
+    43% 57% 35% 65% /
+    62% 38% 57% 43%;
+}
+
+.stat:hover::after {
+  opacity: 1;
+
+  transform: scale(1.6);
+}
+
+.stat:hover strong {
+  color: #65705e;
+
+  transform: translateY(-5px);
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat {
+    min-height: 230px;
+  }
+
+  .stat:nth-child(2) {
+    border-right: 0;
+  }
+
+  .stat:nth-child(1),
+  .stat:nth-child(2) {
+    border-bottom: 1px solid #d8ddd5;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 550px) {
+  .stats {
+    padding: 22px 0;
+  }
+
+  .container {
+    width: 92%;
+
+    border-radius: 14px;
+  }
+
+  .stat {
+    min-height: 190px;
+
+    padding: 22px 18px;
+  }
+
+  .stat strong {
+    font-size: clamp(48px, 15vw, 70px);
+  }
+
+  .stat p {
+    max-width: 120px;
+
+    font-size: 7px;
+
+    line-height: 1.5;
+  }
+
+  .stat::after {
+    right: 18px;
+    top: 20px;
+
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .stat,
+  .stat::before,
+  .stat::after,
+  .stat strong {
+    transition: none;
+  }
+}
