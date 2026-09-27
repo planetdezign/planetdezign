@@ -5,9 +5,9 @@ export default function About() {
   return (
     <section className={styles.about}>
       {/* BACKGROUND DECORATION */}
-      <div className={styles.backgroundWord} aria-hidden="true">
+      {/* <div className={styles.backgroundWord} aria-hidden="true">
         IMPACT
-      </div>
+      </div> */}
 
       <div className={styles.glow} aria-hidden="true" />
       <div className={styles.orbit} aria-hidden="true" />
@@ -39,10 +39,10 @@ export default function About() {
               <span>We create impact.</span>
             </h2>
 
-            <div className={styles.headingDecoration} aria-hidden="true">
+            {/* <div className={styles.headingDecoration} aria-hidden="true">
               <span />
               <i />
-            </div>
+            </div> */}
           </div>
 
           {/* RIGHT */}

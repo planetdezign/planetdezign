@@ -69,9 +69,9 @@ export default function Services() {
     <section className={styles.services} id="services">
       {/* BACKGROUND */}
       <div className={styles.glow} aria-hidden="true" />
-      <div className={styles.backgroundText} aria-hidden="true">
+      {/* <div className={styles.backgroundText} aria-hidden="true">
         CREATE
-      </div>
+      </div> */}
 
       <div className={styles.container}>
         {/* TOP LABEL */}

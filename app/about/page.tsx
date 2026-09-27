@@ -237,7 +237,7 @@ export default function AboutPage() {
           EXPERTISE
       ======================================== */}
 
-      <section className={styles.expertise}>
+      {/* <section className={styles.expertise}>
         <div className={styles.container}>
           <div className={styles.expertiseHeader}>
             <span >
@@ -283,7 +283,7 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* ========================================
           VALUES
