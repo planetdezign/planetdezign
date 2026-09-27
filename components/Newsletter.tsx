@@ -25,9 +25,9 @@ export default function Newsletter() {
         <div className={styles.newsletterCard}>
           {/* LEFT */}
           <div className={styles.content}>
-            <span className={styles.eyebrow}>
+            {/* <span className={styles.eyebrow}>
               Stay connected
-            </span>
+            </span> */}
 
             <h2>
               Good ideas are

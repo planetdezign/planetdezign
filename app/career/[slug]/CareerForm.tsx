@@ -62,7 +62,7 @@ export default function CareerForm({ jobTitle }: CareerFormProps) {
   return (
     <section className={styles.application}>
       <div className={styles.heading}>
-        <span>Apply for this position</span>
+        {/* <span>Apply for this position</span> */}
 
         <h2>
           Join our
