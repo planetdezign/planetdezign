@@ -1,7 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import {
+  ChangeEvent,
+  FocusEvent,
+  FormEvent,
+  useState,
+} from "react";
 import styles from "./Contact.module.css";
 
 const services = [
@@ -12,6 +17,83 @@ const services = [
   "Factory Spaces",
   "Signage & Facade",
 ];
+
+type FormField =
+  | "name"
+  | "email"
+  | "phone"
+  | "company"
+  | "message"
+  | "service";
+
+type FormErrors = Partial<Record<FormField, string>>;
+
+const textFields = [
+  "name",
+  "email",
+  "phone",
+  "company",
+  "message",
+] as const;
+
+const validationOrder: FormField[] = [
+  "name",
+  "email",
+  "phone",
+  "company",
+  "service",
+  "message",
+];
+
+function validateField(
+  field: (typeof textFields)[number],
+  value: string,
+) {
+  const trimmedValue = value.trim();
+
+  switch (field) {
+    case "name":
+      return trimmedValue.length >= 2
+        ? undefined
+        : "Please enter your name (at least 2 characters).";
+    case "email":
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedValue)
+        ? undefined
+        : "Enter a valid email address.";
+    case "phone": {
+      const digitCount = trimmedValue.replace(/\D/g, "").length;
+      const hasSupportedCharacters = /^[+()\d\s.-]+$/.test(trimmedValue);
+
+      return hasSupportedCharacters && digitCount >= 7 && digitCount <= 15
+        ? undefined
+        : "Enter a valid phone number with 7–15 digits.";
+    }
+    case "company":
+      return trimmedValue.length >= 2
+        ? undefined
+        : "Please enter your company or brand name.";
+    case "message":
+      return trimmedValue.length >= 10
+        ? undefined
+        : "Please share a little about your project (at least 10 characters).";
+  }
+}
+
+function updateError(
+  currentErrors: FormErrors,
+  field: FormField,
+  error?: string,
+) {
+  const nextErrors = { ...currentErrors };
+
+  if (error) {
+    nextErrors[field] = error;
+  } else {
+    delete nextErrors[field];
+  }
+
+  return nextErrors;
+}
 
 const exploreLinks = [
   {
@@ -37,9 +119,88 @@ const exploreLinks = [
 export default function ContactPage() {
   const [selectedService, setSelectedService] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState<FormErrors>({});
+
+  const handleFieldBlur = (
+    event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const field = event.currentTarget.name as (typeof textFields)[number];
+
+    setErrors((currentErrors) =>
+      updateError(
+        currentErrors,
+        field,
+        validateField(field, event.currentTarget.value),
+      ),
+    );
+  };
+
+  const handleFieldChange = (
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const field = event.currentTarget.name as (typeof textFields)[number];
+
+    setErrors((currentErrors) => {
+      if (!currentErrors[field]) {
+        return currentErrors;
+      }
+
+      return updateError(
+        currentErrors,
+        field,
+        validateField(field, event.currentTarget.value),
+      );
+    });
+  };
+
+  const chooseService = (service: string) => {
+    setSelectedService(service);
+    setErrors((currentErrors) =>
+      updateError(currentErrors, "service"),
+    );
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const nextErrors: FormErrors = {};
+
+    textFields.forEach((field) => {
+      const value = String(formData.get(field) ?? "");
+      const error = validateField(field, value);
+
+      if (error) {
+        nextErrors[field] = error;
+      }
+    });
+
+    if (!selectedService) {
+      nextErrors.service = "Please select a service.";
+    }
+
+    setErrors(nextErrors);
+
+    const firstInvalidField = validationOrder.find(
+      (field) => nextErrors[field],
+    );
+
+    if (firstInvalidField) {
+      if (firstInvalidField === "service") {
+        form
+          .querySelector<HTMLButtonElement>("[data-service-option]")
+          ?.focus();
+      } else {
+        const field = form.elements.namedItem(firstInvalidField);
+
+        if (field instanceof HTMLElement) {
+          field.focus();
+        }
+      }
+
+      return;
+    }
 
     // EmailJS / Hostinger integration will go here.
     setSubmitted(true);
@@ -100,7 +261,6 @@ export default function ContactPage() {
                   </p>
                 </div>
 
-                <span className={styles.detailArrow}> </span>
               </div>
               
 
@@ -110,14 +270,11 @@ export default function ContactPage() {
                 <div>
                   <span className={styles.detailLabel}>Write</span>
 
-                  <a href="mailto:i
-contact@planetdezign.com">
-              
-contact@planetdezign.com
+                  <a href="mailto:contact@planetdezign.com">
+                    contact@planetdezign.com
                   </a>
                 </div>
 
-                <span className={styles.detailArrow}> </span>
               </div>
 
               <div className={styles.detail}>
@@ -131,7 +288,6 @@ contact@planetdezign.com
                   </a>
                 </div>
 
-                <span className={styles.detailArrow}> </span>
               </div>
             </div>
           </div>
@@ -161,64 +317,187 @@ contact@planetdezign.com
               <form
                 className={styles.form}
                 onSubmit={handleSubmit}
+                noValidate
               >
+                {Object.keys(errors).length > 0 && (
+                  <p className={styles.formMessage} role="alert">
+                    Please correct the highlighted fields and try again.
+                  </p>
+                )}
+
                 {/* NAME / EMAIL */}
 
                 <div className={styles.twoColumns}>
-                  <div className={styles.field}>
-                    <label htmlFor="name">
+                  <div
+                    className={`${styles.field} ${
+                      errors.name ? styles.fieldError : ""
+                    }`}
+                  >
+                    <label htmlFor="contact-name">
                       Your name
                     </label>
 
                     <input
-                      id="name"
+                      id="contact-name"
                       name="name"
                       type="text"
                       placeholder="What should we call you?"
                       autoComplete="name"
+                      minLength={2}
                       required
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={
+                        errors.name ? "contact-name-error" : undefined
+                      }
+                      onBlur={handleFieldBlur}
+                      onChange={handleFieldChange}
                     />
+
+                    {errors.name && (
+                      <p
+                        id="contact-name-error"
+                        className={styles.errorMessage}
+                        role="alert"
+                      >
+                        {errors.name}
+                      </p>
+                    )}
                   </div>
 
-                  <div className={styles.field}>
-                    <label htmlFor="email">
+                  <div
+                    className={`${styles.field} ${
+                      errors.email ? styles.fieldError : ""
+                    }`}
+                  >
+                    <label htmlFor="contact-email">
                       Email address
                     </label>
 
                     <input
-                      id="email"
+                      id="contact-email"
                       name="email"
                       type="email"
                       placeholder="you@company.com"
                       autoComplete="email"
                       required
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={
+                        errors.email ? "contact-email-error" : undefined
+                      }
+                      onBlur={handleFieldBlur}
+                      onChange={handleFieldChange}
                     />
+
+                    {errors.email && (
+                      <p
+                        id="contact-email-error"
+                        className={styles.errorMessage}
+                        role="alert"
+                      >
+                        {errors.email}
+                      </p>
+                    )}
                   </div>
                 </div>
 
-                {/* COMPANY */}
+                {/* PHONE / COMPANY */}
 
-                <div className={styles.field}>
-                  <label htmlFor="company">
-                    Company / Brand
-                  </label>
+                <div className={styles.twoColumns}>
+                  <div
+                    className={`${styles.field} ${
+                      errors.phone ? styles.fieldError : ""
+                    }`}
+                  >
+                    <label htmlFor="contact-phone">
+                      Phone number
+                    </label>
 
-                  <input
-                    id="company"
-                    name="company"
-                    type="text"
-                    placeholder="Your company or brand name"
-                    autoComplete="organization"
-                  />
+                    <input
+                      id="contact-phone"
+                      name="phone"
+                      type="tel"
+                      placeholder="+91 98765 43210"
+                      autoComplete="tel"
+                      inputMode="tel"
+                      maxLength={24}
+                      required
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={
+                        errors.phone ? "contact-phone-error" : undefined
+                      }
+                      onBlur={handleFieldBlur}
+                      onChange={handleFieldChange}
+                    />
+
+                    {errors.phone && (
+                      <p
+                        id="contact-phone-error"
+                        className={styles.errorMessage}
+                        role="alert"
+                      >
+                        {errors.phone}
+                      </p>
+                    )}
+                  </div>
+
+                  <div
+                    className={`${styles.field} ${
+                      errors.company ? styles.fieldError : ""
+                    }`}
+                  >
+                    <label htmlFor="contact-company">
+                      Company / Brand
+                    </label>
+
+                    <input
+                      id="contact-company"
+                      name="company"
+                      type="text"
+                      placeholder="Your company or brand name"
+                      autoComplete="organization"
+                      minLength={2}
+                      required
+                      aria-invalid={Boolean(errors.company)}
+                      aria-describedby={
+                        errors.company
+                          ? "contact-company-error"
+                          : undefined
+                      }
+                      onBlur={handleFieldBlur}
+                      onChange={handleFieldChange}
+                    />
+
+                    {errors.company && (
+                      <p
+                        id="contact-company-error"
+                        className={styles.errorMessage}
+                        role="alert"
+                      >
+                        {errors.company}
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 {/* SERVICE */}
 
-                <div className={styles.serviceField}>
+                <div
+                  className={`${styles.serviceField} ${
+                    errors.service ? styles.serviceFieldError : ""
+                  }`}
+                  role="group"
+                  aria-labelledby="contact-service-label"
+                  aria-describedby={
+                    errors.service ? "contact-service-error" : undefined
+                  }
+                >
                   <div className={styles.fieldHeading}>
-                    <label>
+                    <span
+                      id="contact-service-label"
+                      className={styles.serviceLabel}
+                    >
                       What can we help you with?
-                    </label>
+                    </span>
 
                     <span>Select one</span>
                   </div>
@@ -232,15 +511,14 @@ contact@planetdezign.com
                         <button
                           type="button"
                           key={service}
-                          onClick={() =>
-                            setSelectedService(service)
-                          }
+                          onClick={() => chooseService(service)}
                           className={
                             active
                               ? styles.selectedService
                               : ""
                           }
                           aria-pressed={active}
+                          data-service-option
                         >
                           <span>{service}</span>
 
@@ -257,22 +535,53 @@ contact@planetdezign.com
                     name="service"
                     value={selectedService}
                   />
+
+                  {errors.service && (
+                    <p
+                      id="contact-service-error"
+                      className={styles.errorMessage}
+                      role="alert"
+                    >
+                      {errors.service}
+                    </p>
+                  )}
                 </div>
 
                 {/* MESSAGE */}
 
-                <div className={styles.field}>
-                  <label htmlFor="message">
+                <div
+                  className={`${styles.field} ${
+                    errors.message ? styles.fieldError : ""
+                  }`}
+                >
+                  <label htmlFor="contact-message">
                     Tell us about your project
                   </label>
 
                   <textarea
-                    id="message"
+                    id="contact-message"
                     name="message"
                     rows={4}
                     placeholder="A little context goes a long way..."
+                    minLength={10}
                     required
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={
+                      errors.message ? "contact-message-error" : undefined
+                    }
+                    onBlur={handleFieldBlur}
+                    onChange={handleFieldChange}
                   />
+
+                  {errors.message && (
+                    <p
+                      id="contact-message-error"
+                      className={styles.errorMessage}
+                      role="alert"
+                    >
+                      {errors.message}
+                    </p>
+                  )}
                 </div>
 
                 {/* SUBMIT */}
@@ -288,8 +597,6 @@ contact@planetdezign.com
                     className={styles.submit}
                   >
                     <span>Send enquiry</span>
-
-                    <i> </i>
                   </button>
                 </div>
               </form>
@@ -323,10 +630,10 @@ contact@planetdezign.com
                   onClick={() => {
                     setSubmitted(false);
                     setSelectedService("");
+                    setErrors({});
                   }}
                 >
                   Send another enquiry
-                  <i> </i>
                 </button>
               </div>
             )}
@@ -367,7 +674,7 @@ contact@planetdezign.com
             </p> */}
 
             <Link
-              href="/#work"
+              href="/#services"
               className={styles.bigExplore}
             >
               <span>
@@ -375,8 +682,6 @@ contact@planetdezign.com
                 <br />
                 our work
               </span>
-
-              <i> </i>
             </Link>
           </div>
 
@@ -397,10 +702,6 @@ contact@planetdezign.com
                   <h3>{item.title}</h3>
                   <p>{item.subtitle}</p>
                 </div>
-
-                <span className={styles.itemArrow}>
-                   
-                </span>
               </Link>
             ))}
           </div>

@@ -209,16 +209,6 @@
 .backTop {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-}
-
-.backTop::after {
-  content: "↑";
-
-  color: #6e9900;
-
-  font-size: 15px;
-  line-height: 1;
 }
 
 .legal a:hover,

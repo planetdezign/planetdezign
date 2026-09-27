@@ -1,0 +1,360 @@
+.application {
+  padding: 70px 0 20px;
+
+  border-top: 1px solid #d7dcd4;
+}
+
+/* ========================================
+   HEADING
+======================================== */
+
+.heading {
+  margin-bottom: 55px;
+}
+
+.heading > span {
+  display: block;
+
+  margin-bottom: 18px;
+
+  color: var(--green);
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.heading h2 {
+  margin: 0;
+
+  color: #555b54;
+
+  font-family: var(--font-display);
+
+  font-size: clamp(50px, 5vw, 76px);
+  font-weight: 600;
+
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+}
+
+.heading h2 em {
+  color: var(--green);
+
+  font-style: normal;
+}
+
+.heading p {
+  max-width: 540px;
+
+  margin: 25px 0 0;
+
+  color: #737a71;
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   CURRENT JOB
+======================================== */
+
+.jobField {
+  margin-bottom: 45px;
+
+  padding: 20px 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  border-top: 1px solid #d7dcd4;
+  border-bottom: 1px solid #d7dcd4;
+}
+
+.jobField span {
+  color: #8b9189;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.jobField strong {
+  color: #555b54;
+
+  font-family: var(--font-display);
+
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* ========================================
+   FORM
+======================================== */
+
+.row {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 35px;
+}
+
+.field {
+  margin-bottom: 35px;
+}
+
+.field > label:not(.uploadBox) {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: #858b83;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.field input:not(.fileInput),
+.field textarea {
+  width: 100%;
+
+  padding: 15px 0;
+
+  border: 0;
+  border-bottom: 1px solid #cfd5cc;
+  border-radius: 0;
+
+  outline: none;
+
+  background: transparent;
+
+  color: #555b54;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  transition: border-color 0.3s ease;
+}
+
+.field input:not(.fileInput):focus,
+.field textarea:focus {
+  border-color: var(--green);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #a0a69e;
+}
+
+.field textarea {
+  min-height: 120px;
+
+  resize: vertical;
+}
+
+/* ========================================
+   FILE UPLOAD
+======================================== */
+
+.fileInput {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  opacity: 0;
+  pointer-events: none;
+}
+
+.uploadBox {
+  min-height: 110px;
+
+  padding: 22px 25px;
+
+  display: grid;
+
+  grid-template-columns: 45px 1fr auto;
+
+  gap: 20px;
+
+  align-items: center;
+
+  border: 1px dashed #c4cbc1;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.uploadBox:hover {
+  border-color: var(--green);
+
+  background: #f0f3ed;
+}
+
+.uploadIcon {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #ccd2c9;
+  border-radius: 50%;
+
+  color: var(--green);
+
+  font-size: 20px;
+}
+
+.uploadText strong {
+  display: block;
+
+  color: #555b54;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.uploadText span {
+  display: block;
+
+  margin-top: 6px;
+
+  color: #969c94;
+
+  font-size: 10px;
+}
+
+.choose {
+  color: var(--green);
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ========================================
+   SUBMIT
+======================================== */
+
+.submitRow {
+  margin-top: 10px;
+
+  padding-top: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 40px;
+
+  border-top: 1px solid #d7dcd4;
+}
+
+.submitRow p {
+  max-width: 400px;
+
+  margin: 0;
+
+  color: #91978f;
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.submitButton {
+  min-width: 200px;
+
+  padding: 17px 25px;
+
+  border: 1px solid var(--green);
+
+  background: var(--green);
+
+  color: white;
+
+  cursor: pointer;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.submitButton:hover {
+  background: transparent;
+
+  color: var(--green);
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+  .application {
+    padding-top: 50px;
+  }
+
+  .heading {
+    margin-bottom: 40px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+
+    gap: 0;
+  }
+
+  .jobField {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 8px;
+  }
+
+  .uploadBox {
+    grid-template-columns: 40px 1fr;
+
+    padding: 20px;
+  }
+
+  .choose {
+    grid-column: 2;
+  }
+
+  .submitRow {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 25px;
+  }
+
+  .submitButton {
+    width: 100%;
+  }
+}

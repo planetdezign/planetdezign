@@ -89,7 +89,7 @@ export default function CareerPage() {
 
           {vacancyCount > 0 ? (
             <div className={styles.jobList}>
-              {vacancies.map((job, index) => (
+              {vacancies.map((job) => (
                 <Link
                   href={`/career/${job.slug}`}
                   className={styles.job}
@@ -112,7 +112,6 @@ export default function CareerPage() {
 
                   <div className={styles.applyButton}>
                     <span>View Role</span>
-                    <i></i>
                   </div>
                 </Link>
               ))}
@@ -137,7 +136,6 @@ export default function CareerPage() {
                 className={styles.generalApplication}
               >
                 <span>Send us your profile</span>
-                <i></i>
               </a>
             </div>
           )}
@@ -154,7 +152,6 @@ export default function CareerPage() {
 
             <a href="mailto:contact@planetdezign.com">
               contact@planetdezign.com
-              <i></i>
             </a>
           </div>
         </div>

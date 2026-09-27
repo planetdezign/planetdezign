@@ -167,3 +167,14 @@
     font-size: 13px;
   }
 }
+
+/* A little more space around the moving divider improves section rhythm. */
+.track > div {
+  padding: 16px 0;
+}
+
+@media (max-width: 650px) {
+  .track > div {
+    padding: 14px 0;
+  }
+}

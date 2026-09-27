@@ -216,12 +216,11 @@
 .primaryButton {
   height: 48px;
 
-  padding: 0 7px 0 21px;
+  padding: 0 21px;
 
   display: inline-flex;
   align-items: center;
-
-  gap: 20px;
+  justify-content: center;
 
   border-radius: 999px;
 
@@ -243,44 +242,12 @@
 }
 
 
-.primaryButton i {
-  width: 35px;
-  height: 35px;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 50%;
-
-  background: #8bc500;
-
-  color: #ffffff;
-
-  font-size: 15px;
-  font-style: normal;
-
-  transition:
-    transform 0.3s ease,
-    background 0.3s ease,
-    color 0.3s ease;
-}
-
-
 .primaryButton:hover {
   background: #8bc500;
 
   color: #ffffff;
 
   transform: translateY(-2px);
-}
-
-
-.primaryButton:hover i {
-  background: #ffffff;
-
-  color: #4d6800;
-
-  transform: rotate(45deg);
 }
 
 
@@ -498,15 +465,7 @@
 
 
   .primaryButton {
-    padding-left: 17px;
-
-    gap: 14px;
-  }
-
-
-  .primaryButton i {
-    width: 32px;
-    height: 32px;
+    padding: 0 17px;
   }
 
 
@@ -560,7 +519,6 @@
 @media (prefers-reduced-motion: reduce) {
   .slide,
   .primaryButton,
-  .primaryButton i,
   .secondaryButton,
   .progress span {
     transition: none;

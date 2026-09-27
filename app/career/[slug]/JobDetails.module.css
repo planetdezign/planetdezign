@@ -62,8 +62,6 @@
   display: inline-flex;
   align-items: center;
 
-  gap: 11px;
-
   color: #7d837b;
 
   text-decoration: none;
@@ -75,20 +73,6 @@
 
   text-transform: uppercase;
 }
-
-.back i {
-  color: var(--green);
-
-  font-size: 14px;
-  font-style: normal;
-
-  transition: transform 0.3s ease;
-}
-
-.back:hover i {
-  transform: translateX(-4px);
-}
-
 
 /* =========================================================
    HERO CONTENT
@@ -253,20 +237,6 @@
   letter-spacing: 0.1em;
 
   text-transform: uppercase;
-}
-
-.emailButton i {
-  color: var(--green);
-
-  font-size: 17px;
-  font-style: normal;
-
-  transition: transform 0.3s ease;
-}
-
-.emailButton:hover i {
-  transform:
-    translate(3px, -3px);
 }
 
 .sidebar small {
@@ -478,9 +448,6 @@
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
-
-  gap: 25px;
 
   border-bottom: 1px solid #bec6ba;
 
@@ -496,26 +463,11 @@
     border-color 0.3s ease;
 }
 
-.applyRight a i {
-  color: var(--green);
-
-  font-size: 17px;
-  font-style: normal;
-
-  transition: transform 0.3s ease;
-}
-
 .applyRight a:hover {
   border-color: var(--green);
 
   color: var(--green);
 }
-
-.applyRight a:hover i {
-  transform:
-    translate(3px, -3px);
-}
-
 
 /* =========================================================
    TABLET

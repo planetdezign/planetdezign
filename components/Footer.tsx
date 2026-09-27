@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import styles from "./Footer.module.css";
+import Newsletter from "./Newsletter";
 
 const services = [
   { label: "Retail Projects", href: "/retail-projects" },
@@ -30,6 +31,8 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
+    <>
+    <Newsletter/>
     <footer className={styles.footer}>
       <div className={styles.main}>
         <div className={styles.brand}>
@@ -118,5 +121,6 @@ export default function Footer() {
         </a>
       </div>
     </footer>
+    </>
   );
 }

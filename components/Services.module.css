@@ -969,8 +969,6 @@
   display: flex;
   align-items: center;
 
-  gap: 12px;
-
   color: #60665f;
 
   font-size: 8px;
@@ -981,43 +979,6 @@
   text-transform: uppercase;
 
   transition: color 0.35s ease;
-}
-
-
-.explore > div {
-  position: relative;
-
-  width: 42px;
-  height: 1px;
-
-  overflow: visible;
-
-  background: #c9cec6;
-
-  transition:
-    width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    background 0.35s ease;
-}
-
-
-.explore i {
-  position: absolute;
-
-  right: -1px;
-  top: 50%;
-
-  width: 6px;
-  height: 6px;
-
-  border-radius: 50%;
-
-  background: #8bc500;
-
-  transform: translateY(-50%);
-
-  transition:
-    background 0.35s ease,
-    transform 0.35s ease;
 }
 
 
@@ -1053,22 +1014,6 @@
   background: rgba(255, 255, 255, 0.18);
 
   color: #28311e;
-}
-
-
-.card:hover .explore > div {
-  width: 56px;
-
-  background: rgba(24, 32, 15, 0.4);
-}
-
-
-.card:hover .explore i {
-  background: #18200f;
-
-  transform:
-    translateY(-50%)
-    scale(1.25);
 }
 
 
@@ -1365,8 +1310,7 @@
   .ghostNumber,
   .card h3,
   .status i,
-  .explore > div,
-  .explore i {
+  .explore {
     transition: none;
   }
 }
@@ -1468,5 +1412,48 @@
 
   .card {
     min-height: 210px;
+  }
+}
+
+/* A small amount of separation makes the home sequence easier to scan. */
+.services {
+  padding: 50px 0 48px;
+}
+
+.top {
+  padding: 28px 0 32px;
+}
+
+.grid {
+  gap: 16px;
+}
+
+@media (max-width: 950px) {
+  .services {
+    padding: 42px 0;
+  }
+
+  .grid {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 650px) {
+  .services {
+    padding: 34px 0 36px;
+  }
+
+  .top {
+    padding: 20px 0 26px;
+  }
+
+  .grid {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .services {
+    padding: 30px 0 32px;
   }
 }

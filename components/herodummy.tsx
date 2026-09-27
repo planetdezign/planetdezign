@@ -54,7 +54,7 @@ const hexagons: Hexagon[] = [
 
   // ==================================================
   // FIRST ROW
-  // Green → Image → Green
+  // Green, image, green
   // ==================================================
 
   {
@@ -96,7 +96,7 @@ const hexagons: Hexagon[] = [
 
   // ==================================================
   // SECOND ROW
-  // Image → Green → Image → Green
+  // Image, green, image, green
   // ==================================================
 
   {
@@ -137,7 +137,7 @@ const hexagons: Hexagon[] = [
 
   // ==================================================
   // THIRD ROW
-  // Green → Image → Green → Image
+  // Green, image, green, image
   // ==================================================
 
   {
@@ -191,7 +191,7 @@ const hexagons: Hexagon[] = [
 
   // ==================================================
   // FOURTH ROW
-  // Image → Green → Image
+  // Image, green, image
   // ==================================================
 
   {
@@ -246,7 +246,7 @@ const hexagons: Hexagon[] = [
 
   // ==================================================
   // BOTTOM
-  // Image → Green
+  // Image, green
   // ==================================================
 
   {

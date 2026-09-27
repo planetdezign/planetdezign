@@ -794,9 +794,7 @@
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
-
-  gap: 25px;
+  justify-content: center;
 
   border-bottom: 1px solid #bfc7ba;
 
@@ -817,26 +815,10 @@
 }
 
 
-.ctaLink i {
-  color: var(--green);
-
-  font-size: 16px;
-  font-style: normal;
-
-  transition: transform 0.3s ease;
-}
-
-
 .ctaLink:hover {
   border-color: var(--green);
 
   color: var(--green);
-}
-
-
-.ctaLink:hover i {
-  transform:
-    translate(3px, -3px);
 }
 
 
@@ -993,65 +975,6 @@
 
 .lightboxImage img {
   object-fit: contain;
-}
-
-
-/* =========================================================
-   LIGHTBOX ARROWS
-========================================================= */
-
-.lightboxArrow {
-  position: absolute;
-
-  top: 50%;
-
-  width: 50px;
-  height: 50px;
-
-  display: grid;
-  place-items: center;
-
-  border: 1px solid #ccd2c9;
-  border-radius: 50%;
-
-  background: #f7f8f5;
-
-  color: #626960;
-
-  font-size: 18px;
-
-  cursor: pointer;
-
-  transform: translateY(-50%);
-
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    color 0.3s ease,
-    transform 0.3s ease;
-}
-
-
-.previous {
-  left: 4%;
-}
-
-
-.next {
-  right: 4%;
-}
-
-
-.lightboxArrow:hover {
-  border-color: var(--green);
-
-  background: var(--green);
-
-  color: #ffffff;
-
-  transform:
-    translateY(-50%)
-    scale(1.08);
 }
 
 
@@ -1308,32 +1231,6 @@
   }
 
 
-  .lightboxArrow {
-    top: auto;
-    bottom: 60px;
-
-    width: 43px;
-    height: 43px;
-
-    transform: none;
-  }
-
-
-  .previous {
-    left: 20px;
-  }
-
-
-  .next {
-    right: 20px;
-  }
-
-
-  .lightboxArrow:hover {
-    transform: scale(1.05);
-  }
-
-
   .lightboxCaption {
     bottom: 22px;
   }
@@ -1422,19 +1319,18 @@
 @media (prefers-reduced-motion: reduce) {
   .award img,
   .view,
-  .close i,
-  .lightboxArrow,
-  .ctaLink i {
+  .close i {
     transition: none;
   }
 }
 
 
 /* =========================================================
-   UNIFORM AWARD GALLERY
+   IMAGE-LED AWARD GALLERY
 
    Alternating rows:
-   image / image / text, then text / image / image.
+   large image / supporting image / compact text, then
+   compact text / supporting image / large image.
 ========================================================= */
 
 .galleryGrid {
@@ -1445,13 +1341,14 @@
 
 
 .galleryRow {
-  min-height: 315px;
+  min-height: 0;
 
   display: grid;
   grid-template-columns:
-    minmax(0, 0.82fr)
-    minmax(0, 0.82fr)
-    minmax(0, 1.36fr);
+    minmax(0, 1.28fr)
+    minmax(0, 0.96fr)
+    minmax(220px, 0.76fr);
+  grid-template-rows: clamp(300px, 26vw, 390px);
 
   gap: 12px;
 }
@@ -1460,12 +1357,20 @@
 .award,
 .textCard {
   height: auto;
-  min-height: 315px;
+  min-height: 0;
+}
+
+
+.award {
+  align-self: stretch;
 }
 
 
 .textCard {
-  padding: 28px;
+  height: clamp(255px, 20vw, 292px);
+  align-self: end;
+
+  padding: clamp(20px, 1.7vw, 26px);
 }
 
 
@@ -1477,9 +1382,9 @@
 @media (min-width: 1001px) {
   .galleryRow:nth-child(even) {
     grid-template-columns:
-      minmax(0, 1.36fr)
-      minmax(0, 0.82fr)
-      minmax(0, 0.82fr);
+      minmax(220px, 0.76fr)
+      minmax(0, 0.96fr)
+      minmax(0, 1.28fr);
   }
 
 
@@ -1509,11 +1414,16 @@
 
 .textCard h3 {
   max-width: 380px;
+
+  font-size: clamp(26px, 2.25vw, 36px);
+  line-height: 0.98;
 }
 
 
 .textCard p {
   max-width: 390px;
+
+  margin-top: 12px;
 }
 
 
@@ -1543,18 +1453,22 @@
   .galleryRow {
     min-height: 0;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
   }
 
 
   .award {
-    min-height: 270px;
+    min-height: 0;
+    height: clamp(280px, 37vw, 350px);
   }
 
 
   .textCard {
     grid-column: 1 / -1;
 
-    min-height: 230px;
+    min-height: 205px;
+    height: auto;
+    align-self: stretch;
   }
 }
 
@@ -1567,15 +1481,16 @@
 
 
   .award {
-    min-height: 260px;
-    height: 260px;
+    min-height: 0;
+    height: clamp(235px, 66vw, 310px);
   }
 
 
   .textCard {
     grid-column: auto;
 
-    min-height: 245px;
+    min-height: 205px;
+    height: auto;
     padding: 24px;
   }
 }
@@ -1583,13 +1498,14 @@
 
 @media (max-width: 450px) {
   .award {
-    min-height: 225px;
-    height: 225px;
+    min-height: 0;
+    height: 235px;
   }
 
 
   .textCard {
-    min-height: 225px;
+    min-height: 200px;
+    height: auto;
     padding: 21px;
   }
 }

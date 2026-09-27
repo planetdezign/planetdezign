@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "./JobDetails.module.css";
+import CareerForm from "./CareerForm";
 
 const jobs = {
   "senior-interior-designer": {
@@ -130,7 +131,6 @@ export default async function JobDetailsPage({
 
         <div className={styles.container}>
           <Link href="/career" className={styles.back}>
-            <i>←</i>
             <span>Back to careers</span>
           </Link>
 
@@ -180,7 +180,6 @@ export default async function JobDetailsPage({
                 className={styles.emailButton}
               >
                 <span>Send your resume</span>
-                <i> </i>
               </a>
 
               <small>
@@ -213,6 +212,7 @@ export default async function JobDetailsPage({
                   </ul>
                 </div>
               </div>
+              
 
               <div className={styles.contentSection}>
                 <span className={styles.sectionNumber}></span>
@@ -230,6 +230,7 @@ export default async function JobDetailsPage({
                   </ul>
                 </div>
               </div>
+              <CareerForm jobTitle={job.title} />
             </div>
           </div>
         </div>
@@ -259,7 +260,6 @@ export default async function JobDetailsPage({
 
               <a href="mailto:contact@planetdezign.com">
                 contact@planetdezign.com
-                <i> </i>
               </a>
             </div>
           </div>

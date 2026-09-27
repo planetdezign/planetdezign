@@ -169,13 +169,8 @@ export default function Services() {
                   ))}
                 </div>
 
-                {/* NO ARROW */}
                 <div className={styles.explore}>
                   <span>Explore service</span>
-
-                  <div>
-                    <i />
-                  </div>
                 </div>
               </div>
             </Link>

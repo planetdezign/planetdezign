@@ -64,7 +64,6 @@ export default function About() {
 
               <Link href="/about" className={styles.aboutLink}>
                 <span>Meet Planet Dezign</span>
-                <i />
               </Link>
             </div>
           </div>

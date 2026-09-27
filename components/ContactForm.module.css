@@ -124,7 +124,8 @@
 }
 
 .field label,
-.serviceHeading label {
+.serviceHeading label,
+.serviceHeading .serviceLabel {
   margin-bottom: 10px;
 
   color: #626960;
@@ -336,8 +337,6 @@
   display: flex;
   align-items: center;
 
-  gap: 14px;
-
   border: 0;
 
   background: transparent;
@@ -354,37 +353,6 @@
   letter-spacing: 0.11em;
 
   text-transform: uppercase;
-}
-
-.submit i {
-  width: 51px;
-  height: 51px;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 50%;
-
-  background: var(--green);
-
-  color: #ffffff;
-
-  font-size: 18px;
-  font-style: normal;
-
-  box-shadow: 0 12px 30px rgba(116, 154, 32, 0.18);
-
-  transition:
-    background 0.35s ease,
-    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.submit:hover i {
-  background: #4b514a;
-
-  transform:
-    rotate(45deg)
-    scale(1.06);
 }
 
 /* ========================================
@@ -489,12 +457,6 @@
   letter-spacing: 0.1em;
 
   text-transform: uppercase;
-}
-
-.success button i {
-  margin-left: 5px;
-
-  font-style: normal;
 }
 
 /* ========================================
@@ -684,4 +646,49 @@
 
     padding: 30px 22px;
   }
+}
+
+/* ========================================
+   FORM VALIDATION
+======================================== */
+
+.formMessage {
+  margin: -4px 0 -2px;
+  padding: 10px 12px;
+
+  border-left: 3px solid #a54c42;
+
+  background: rgba(165, 76, 66, 0.08);
+
+  color: #8a3b33;
+
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.fieldError input,
+.fieldError textarea {
+  border-color: #a54c42;
+}
+
+.serviceFieldError .services button:not(.activeService) {
+  border-color: rgba(165, 76, 66, 0.65);
+}
+
+.errorMessage {
+  margin: 8px 0 0;
+
+  color: #9a4037;
+
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible,
+.services button:focus-visible,
+.submit:focus-visible,
+.success button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
 }

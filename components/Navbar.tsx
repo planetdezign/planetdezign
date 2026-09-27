@@ -11,9 +11,18 @@ const services = [
     title: "Retail Projects",
     href: "/retail-projects",
   },
-  
-  
- 
+  {
+    title: "Retail Displays",
+    href: "/retail-displays",
+  },
+  {
+    title: "Custom Kiosks",
+    href: "/kiosks",
+  },
+  {
+    title: "Commercial Spaces",
+    href: "/commercial-spaces",
+  },
   {
     title: "Factory Spaces",
     href: "/factory-spaces",
@@ -21,18 +30,6 @@ const services = [
   {
     title: "Signage & Facade",
     href: "/signage-facade",
-  },
-  {
-    title: "Custom Kiosks",
-    href: "/kiosks",
-  },
-   {
-    title: "Commercial Interiors",
-    href: "/commercial-interiors",
-  },
-  {
-    title: "Retail Displays",
-    href: "/retail-displays",
   },
 ];
 
@@ -74,8 +71,6 @@ export default function Navbar() {
               aria-haspopup="true"
             >
               What We Do
-
-              <span className={styles.chevron}>⌄</span>
             </button>
 
             <div className={styles.dropdownMenu}>
@@ -86,13 +81,11 @@ export default function Navbar() {
               </div> */}
 
               <div className={styles.dropdownLinks}>
-                {services.map((service, index) => (
+                {services.map((service) => (
                   <Link href={service.href} key={service.title}>
                     {/* <small>0{index + 1}</small> */}
 
                     <span>{service.title}</span>
-
-                    <i> </i>
                   </Link>
                 ))}
               </div>
@@ -116,8 +109,6 @@ export default function Navbar() {
 
         <Link href="/contact" className={styles.contactButton}>
           <span>Let&apos;s Talk</span>
-
-          <i> </i>
         </Link>
 
         {/* MOBILE BUTTON */}
@@ -155,8 +146,6 @@ export default function Navbar() {
             <small>01</small>
 
             <strong>Home</strong>
-
-            <span> </span>
           </Link>
 
           <button
@@ -188,8 +177,6 @@ export default function Navbar() {
                 <small>0{index + 1}</small>
 
                 <span>{service.title}</span>
-
-                <i> </i>
               </Link>
             ))}
           </div>
@@ -202,8 +189,6 @@ export default function Navbar() {
             <small>03</small>
 
             <strong>About</strong>
-
-            <span> </span>
           </Link>
 
           <Link
@@ -214,8 +199,6 @@ export default function Navbar() {
             <small>04</small>
 
             <strong>Awards</strong>
-
-            <span> </span>
           </Link>
 
           <Link
@@ -226,8 +209,6 @@ export default function Navbar() {
             <small>05</small>
 
             <strong>Career</strong>
-
-            <span> </span>
           </Link>
 
           <Link

@@ -130,22 +130,6 @@
 .dropdownButton {
   display: flex;
   align-items: center;
-
-  gap: 6px;
-}
-
-.chevron {
-  color: var(--green);
-
-  font-size: 17px;
-  line-height: 1;
-
-  transition: transform 0.3s ease;
-}
-
-.dropdown:hover .chevron,
-.dropdown:focus-within .chevron {
-  transform: rotate(180deg);
 }
 
 /* ========================================
@@ -309,23 +293,6 @@
   font-weight: 650;
 }
 
-.dropdownLinks a > i {
-  margin-left: auto;
-
-  color: #719f00;
-
-  font-size: 13px;
-  font-style: normal;
-
-  opacity: 0;
-
-  transform: translate(-4px, 4px);
-
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
-}
-
 /* PLAYFUL BUT CLEAN HOVER */
 
 .dropdownLinks a:hover {
@@ -336,26 +303,18 @@
   color: #4a4d49;
 }
 
-.dropdownLinks a:hover > i {
-  opacity: 1;
-
-  transform: translate(0, 0);
-}
-
 /* ========================================
    LET'S TALK
 ======================================== */
 
 .contactButton {
-  min-width: 142px;
+  min-width: 0;
 
-  padding: 6px 6px 6px 19px;
+  padding: 12px 19px;
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
-
-  gap: 15px;
+  justify-content: center;
 
   border: 1px solid #d7dbd4;
 
@@ -373,38 +332,12 @@
     transform 0.3s ease;
 }
 
-.contactButton > i {
-  width: 37px;
-  height: 37px;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 50%;
-
-  background: var(--green);
-  color: #4b4e4a;
-
-  font-size: 17px;
-  font-style: normal;
-
-  transition:
-    background 0.3s ease,
-    transform 0.3s ease;
-}
-
 .contactButton:hover {
   background: #dfe9c8;
 
   border-color: #cbd9aa;
 
   transform: translateY(-2px);
-}
-
-.contactButton:hover > i {
-  background: white;
-
-  transform: rotate(45deg);
 }
 
 /* ========================================
@@ -553,7 +486,6 @@
   letter-spacing: -0.035em;
 }
 
-.mobileMainLink > span,
 .mobileServicesButton > span {
   margin-left: auto;
 
@@ -629,14 +561,6 @@
 
   font-size: 7px;
   font-weight: 800;
-}
-
-.mobileServices a i {
-  margin-left: auto;
-
-  color: #81b700;
-
-  font-style: normal;
 }
 
 .mobileServices a:hover {

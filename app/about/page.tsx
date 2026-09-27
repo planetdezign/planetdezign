@@ -174,7 +174,6 @@ export default function AboutPage() {
 
               <Link href="/contact" className={styles.textLink}>
                 <span>Work with us</span>
-                <i></i>
               </Link>
             </div>
           </div>
@@ -262,15 +261,13 @@ export default function AboutPage() {
           </div>
 
           <div className={styles.expertiseGrid}>
-            {expertise.map((item, index) => (
+            {expertise.map((item) => (
               <div className={styles.expertiseItem} key={item}>
                 <span>
                  
                 </span>
 
                 <h3>{item}</h3>
-
-                <i></i>
               </div>
             ))}
           </div>
@@ -283,45 +280,6 @@ export default function AboutPage() {
               emerging design trends, new materials and evolving technologies
               to create retail environments that stay relevant in a changing
               world.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================
-          PEOPLE
-      ======================================== */}
-
-      <section className={styles.people}>
-        <Image
-          src="/images/abouthero2.jpg"
-          alt="Planet Dezign team and studio"
-          fill
-          className={styles.peopleBackground}
-          sizes="100vw"
-        />
-
-        <div className={styles.peopleOverlay} />
-
-        <div className={styles.container}>
-          <div className={styles.peopleContent}>
-            {/* <span className={styles.peopleKicker}>
-              People Behind The Work
-            </span> */}
-
-            <h2>
-              Good design
-              <br />
-              starts with
-              <br />
-              <span>good people.</span>
-            </h2>
-
-            <p>
-              Different perspectives, shared curiosity and a commitment to
-              making ideas better. Our designers, architects, strategists and
-              execution teams work together to turn ambitious concepts into
-              spaces people can experience.
             </p>
           </div>
         </div>

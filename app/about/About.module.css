@@ -46,8 +46,7 @@
 }
 
 .heroEyebrow,
-.sectionKicker,
-.peopleKicker {
+.sectionKicker {
   display: block;
   margin-bottom: 35px;
 
@@ -61,8 +60,7 @@
 }
 
 .heroEyebrow::before,
-.sectionKicker::before,
-.peopleKicker::before {
+.sectionKicker::before {
   content: "";
 
   width: 25px;
@@ -382,8 +380,6 @@
   display: flex;
   align-items: center;
 
-  gap: 15px;
-
   color: #555b54;
 
   font-size: 9px;
@@ -391,41 +387,6 @@
 
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-.textLink i {
-  width: 42px;
-  height: 42px;
-
-  display: grid;
-  place-items: center;
-
-  border: 1px solid #d0d6cc;
-
-  border-radius: 50%;
-
-  background: #fff;
-
-  color: #82b700;
-
-  font-size: 16px;
-  font-style: normal;
-
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    color 0.3s ease,
-    transform 0.3s ease;
-}
-
-.textLink:hover i {
-  border-color: var(--green);
-
-  background: var(--green);
-
-  color: #fff;
-
-  transform: rotate(45deg);
 }
 
 /* ========================================
@@ -609,7 +570,7 @@
   padding: 25px 22px;
 
   display: grid;
-  grid-template-columns: 55px 1fr 40px;
+  grid-template-columns: 55px 1fr;
 
   gap: 20px;
 
@@ -646,38 +607,10 @@
   letter-spacing: -0.045em;
 }
 
-.expertiseItem i {
-  width: 37px;
-  height: 37px;
-
-  display: grid;
-  place-items: center;
-
-  border: 1px solid #d2d8ce;
-
-  border-radius: 50%;
-
-  color: var(--green);
-
-  font-style: normal;
-
-  transition:
-    transform 0.35s ease,
-    background 0.35s ease,
-    color 0.35s ease;
-}
-
 .expertiseItem:hover {
   padding-left: 30px;
 
   background: #edf2e5;
-}
-
-.expertiseItem:hover i {
-  background: var(--green);
-  color: #fff;
-
-  transform: rotate(45deg);
 }
 
 .expertiseStatement {
@@ -709,99 +642,6 @@
 
   line-height: 1.15;
   letter-spacing: -0.035em;
-}
-
-/* ========================================
-   PEOPLE
-======================================== */
-
-.people {
-  position: relative;
-
-  width: 100%;
-  min-height: 760px;
-
-  display: flex;
-  align-items: center;
-
-  overflow: hidden;
-
-  background: #e6eae3;
-}
-
-.peopleBackground {
-  position: absolute !important;
-
-  inset: 0;
-
-  z-index: 1;
-
-  width: 100% !important;
-  height: 100% !important;
-
-  object-fit: cover;
-  object-position: center;
-}
-
-.peopleOverlay {
-  position: absolute;
-
-  inset: 0;
-
-  z-index: 2;
-
-  pointer-events: none;
-
-  background: linear-gradient(
-    90deg,
-    rgba(241, 244, 237, 0.96) 0%,
-    rgba(241, 244, 237, 0.82) 30%,
-    rgba(241, 244, 237, 0.48) 50%,
-    rgba(241, 244, 237, 0.14) 70%,
-    rgba(241, 244, 237, 0) 88%
-  );
-}
-
-.people .container {
-  position: relative;
-  z-index: 3;
-}
-
-.peopleContent {
-  width: min(640px, 55%);
-}
-
-.peopleKicker {
-  margin-bottom: 35px;
-}
-
-.peopleContent h2 {
-  margin: 0;
-
-  color: #4f554e;
-
-  font-family: var(--font-display);
-
-  font-size: clamp(60px, 7vw, 110px);
-  font-weight: 600;
-
-  line-height: 0.82;
-  letter-spacing: -0.075em;
-}
-
-.peopleContent h2 span {
-  color: var(--green);
-}
-
-.peopleContent > p {
-  max-width: 470px;
-
-  margin: 40px 0 0;
-
-  color: #626960;
-
-  font-size: 13px;
-  line-height: 1.85;
 }
 
 /* ========================================
@@ -1064,10 +904,6 @@
     border-bottom: 1px solid #cbd2c7;
   }
 
-  .peopleContent {
-    width: 65%;
-  }
-
   .finalStatement {
     grid-template-columns: 0.35fr 1fr;
   }
@@ -1226,7 +1062,7 @@
 
     padding: 20px 5px;
 
-    grid-template-columns: 35px 1fr 35px;
+    grid-template-columns: 35px 1fr;
 
     gap: 15px;
   }
@@ -1245,34 +1081,6 @@
 
   .expertiseStatement p {
     font-size: 26px;
-  }
-
-  /* PEOPLE */
-
-  .people {
-    min-height: 650px;
-  }
-
-  .peopleBackground {
-    object-position: center;
-  }
-
-  .peopleOverlay {
-    background: linear-gradient(
-      90deg,
-      rgba(241, 244, 237, 0.94) 0%,
-      rgba(241, 244, 237, 0.8) 45%,
-      rgba(241, 244, 237, 0.4) 75%,
-      rgba(241, 244, 237, 0.2) 100%
-    );
-  }
-
-  .peopleContent {
-    width: 100%;
-  }
-
-  .peopleContent h2 {
-    font-size: clamp(55px, 16vw, 82px);
   }
 
   /* VALUES */
@@ -1355,9 +1163,6 @@
     min-height: 145px;
   }
 
-  .peopleContent h2 {
-    font-size: 15vw;
-  }
 }
 
 /* ========================================
@@ -1367,9 +1172,7 @@
 @media (prefers-reduced-motion: reduce) {
   .heroImage img,
   .storyImage img,
-  .textLink i,
   .expertiseItem,
-  .expertiseItem i,
   .valueBackground,
   .value h3,
   .value > i,
@@ -1426,10 +1229,6 @@
   margin-top: clamp(42px, 4vw, 58px);
 }
 
-.peopleContent > p {
-  margin-top: clamp(28px, 3vw, 34px);
-}
-
 .finalStatement {
   margin-top: clamp(50px, 5vw, 75px);
   padding-top: clamp(32px, 3.5vw, 48px);
@@ -1440,7 +1239,6 @@
 .impactHeader > p,
 .impactBottom p,
 .expertiseHeader > div > p,
-.peopleContent > p,
 .valuesTop > div > p {
   font-size: clamp(15px, 1.1vw, 16px);
 }
