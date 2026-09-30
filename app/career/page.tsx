@@ -31,6 +31,10 @@ const vacancies = [
   },
 ];
 
+const careerEmail = "contact@planetdezign.com";
+const generalCareerEmailHref =
+  `mailto:${careerEmail}?subject=${encodeURIComponent("Career application")}`;
+
 export default function CareerPage() {
   const vacancyCount = vacancies.length;
 
@@ -132,7 +136,7 @@ export default function CareerPage() {
               </p>
 
               <a
-                href="mailto:contact@planetdezign.com"
+                href={generalCareerEmailHref}
                 className={styles.generalApplication}
               >
                 <span>Send us your profile</span>
@@ -150,8 +154,8 @@ export default function CareerPage() {
               </p>
             </div>
 
-            <a href="mailto:contact@planetdezign.com">
-              contact@planetdezign.com
+            <a href={generalCareerEmailHref}>
+              {careerEmail}
             </a>
           </div>
         </div>

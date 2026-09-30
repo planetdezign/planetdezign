@@ -18,6 +18,8 @@ const services = [
   "Signage & Facade",
 ];
 
+const contactEmail = "contact@planetdezign.com";
+
 type FormField =
   | "name"
   | "email"
@@ -95,6 +97,30 @@ function updateError(
   return nextErrors;
 }
 
+function createEmailDraftUrl(formData: FormData) {
+  const getValue = (field: FormField) =>
+    String(formData.get(field) ?? "").trim();
+  const name = getValue("name");
+
+  const subject = `Project enquiry from ${name}`;
+  const body = [
+    "Hello Planet Dezign,",
+    "",
+    "I would like to discuss a project.",
+    "",
+    `Name: ${name}`,
+    `Email: ${getValue("email")}`,
+    `Phone: ${getValue("phone")}`,
+    `Company / Brand: ${getValue("company")}`,
+    `Service: ${getValue("service")}`,
+    "",
+    "Project details:",
+    getValue("message"),
+  ].join("\n");
+
+  return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 const exploreLinks = [
   {
     number: "01",
@@ -118,19 +144,22 @@ const exploreLinks = [
 
 export default function ContactPage() {
   const [selectedService, setSelectedService] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [emailDraftReady, setEmailDraftReady] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
+  const [emailDraftUrl, setEmailDraftUrl] = useState("");
 
   const handleFieldBlur = (
     event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
-    const field = event.currentTarget.name as (typeof textFields)[number];
+    const { name, value } = event.currentTarget;
+    const field = name as (typeof textFields)[number];
+    const error = validateField(field, value);
 
     setErrors((currentErrors) =>
       updateError(
         currentErrors,
         field,
-        validateField(field, event.currentTarget.value),
+        error,
       ),
     );
   };
@@ -138,7 +167,8 @@ export default function ContactPage() {
   const handleFieldChange = (
     event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
-    const field = event.currentTarget.name as (typeof textFields)[number];
+    const { name, value } = event.currentTarget;
+    const field = name as (typeof textFields)[number];
 
     setErrors((currentErrors) => {
       if (!currentErrors[field]) {
@@ -148,7 +178,7 @@ export default function ContactPage() {
       return updateError(
         currentErrors,
         field,
-        validateField(field, event.currentTarget.value),
+        validateField(field, value),
       );
     });
   };
@@ -202,8 +232,15 @@ export default function ContactPage() {
       return;
     }
 
-    // EmailJS / Hostinger integration will go here.
-    setSubmitted(true);
+    const draftUrl = createEmailDraftUrl(formData);
+
+    form.reset();
+    setSelectedService("");
+    setErrors({});
+    setEmailDraftUrl(draftUrl);
+    setEmailDraftReady(true);
+
+    window.location.assign(draftUrl);
   };
 
   return (
@@ -270,8 +307,8 @@ export default function ContactPage() {
                 <div>
                   <span className={styles.detailLabel}>Write</span>
 
-                  <a href="mailto:contact@planetdezign.com">
-                    contact@planetdezign.com
+                  <a href={`mailto:${contactEmail}`}>
+                    {contactEmail}
                   </a>
                 </div>
 
@@ -313,7 +350,7 @@ export default function ContactPage() {
               <span className={styles.star}>✦</span>
             </div>
 
-            {!submitted ? (
+            {!emailDraftReady ? (
               <form
                 className={styles.form}
                 onSubmit={handleSubmit}
@@ -344,6 +381,7 @@ export default function ContactPage() {
                       placeholder="What should we call you?"
                       autoComplete="name"
                       minLength={2}
+                      maxLength={100}
                       required
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={
@@ -379,6 +417,7 @@ export default function ContactPage() {
                       type="email"
                       placeholder="you@company.com"
                       autoComplete="email"
+                      maxLength={254}
                       required
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={
@@ -456,6 +495,7 @@ export default function ContactPage() {
                       placeholder="Your company or brand name"
                       autoComplete="organization"
                       minLength={2}
+                      maxLength={100}
                       required
                       aria-invalid={Boolean(errors.company)}
                       aria-describedby={
@@ -564,6 +604,7 @@ export default function ContactPage() {
                     rows={4}
                     placeholder="A little context goes a long way..."
                     minLength={10}
+                    maxLength={1000}
                     required
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={
@@ -588,52 +629,60 @@ export default function ContactPage() {
 
                 <div className={styles.submitRow}>
                   <p>
-                    Share the basics. We&apos;ll take
-                    the conversation from there.
+                    Complete the form and we&apos;ll open an email ready to send.
                   </p>
 
                   <button
                     type="submit"
                     className={styles.submit}
+                    aria-label="Open a prefilled email draft to send your enquiry"
                   >
                     <span>Send enquiry</span>
+                    <span aria-hidden="true">↗</span>
                   </button>
                 </div>
               </form>
             ) : (
-              /* SUCCESS */
+              /* EMAIL DRAFT READY */
 
-              <div className={styles.success}>
+              <div className={styles.success} aria-live="polite">
                 <span className={styles.successIcon}>
                   ✓
                 </span>
 
                 <span className={styles.successSmall}>
-                  Message received
+                  Email draft ready
                 </span>
 
                 <h2>
-                  Nice.
+                  Almost
                   <br />
-                  Let&apos;s make
-                  <br />
-                  it happen.
+                  there.
                 </h2>
 
                 <p>
-                  Thanks for reaching out. Our team
-                  will get back to you shortly.
+                  We&apos;ve prepared an email with your project details. Review
+                  it in your email app, then press Send to reach our team.
                 </p>
+
+                <a
+                  href={emailDraftUrl}
+                  className={styles.emailDraftLink}
+                >
+                  <span>Open email to send</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
 
                 <button
                   type="button"
                   onClick={() => {
-                    setSubmitted(false);
+                    setEmailDraftReady(false);
                     setSelectedService("");
                     setErrors({});
+                    setEmailDraftUrl("");
                   }}
                 >
-                  Send another enquiry
+                  Start another enquiry
                 </button>
               </div>
             )}

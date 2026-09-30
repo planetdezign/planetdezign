@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "./JobDetails.module.css";
-import CareerForm from "./CareerForm";
+
+const careerEmail = "contact@planetdezign.com";
+
+function careerEmailHref(jobTitle: string) {
+  return `mailto:${careerEmail}?subject=${encodeURIComponent(`Career application: ${jobTitle}`)}`;
+}
 
 const jobs = {
   "senior-interior-designer": {
@@ -176,14 +181,14 @@ export default async function JobDetailsPage({
               </p>
 
               <a
-                href="mailto:contact@planetdezign.com"
+                href={careerEmailHref(job.title)}
                 className={styles.emailButton}
               >
-                <span>Send your resume</span>
+                <span>Apply by email</span>
               </a>
 
               <small>
-                contact@planetdezign.com
+                Email your resume and portfolio to {careerEmail}
               </small>
             </aside>
 
@@ -230,7 +235,25 @@ export default async function JobDetailsPage({
                   </ul>
                 </div>
               </div>
-              <CareerForm jobTitle={job.title} />
+              <section
+                className={styles.emailApplication}
+                aria-labelledby="apply-by-email-heading"
+              >
+
+
+                <h2 id="apply-by-email-heading">
+                  Send us your details.
+                </h2>
+
+                <p>
+                  To apply for this role, email your resume, portfolio and a
+                  short introduction directly to our team.
+                </p>
+
+                <a href={careerEmailHref(job.title)}>
+                  {careerEmail}
+                </a>
+              </section>
             </div>
           </div>
         </div>
@@ -240,31 +263,7 @@ export default async function JobDetailsPage({
           APPLY
       ======================================== */}
 
-      <section className={styles.apply}>
-        <div className={styles.container}>
-          {/* <span className={styles.applyLabel}>
-            Interested?
-          </span> */}
 
-          <div className={styles.applyContent}>
-            <h2>
-              Think this role
-              <br />
-              feels <span>right?</span>
-            </h2>
-
-            <div className={styles.applyRight}>
-              <p>
-                Send your resume and portfolio to
-              </p>
-
-              <a href="mailto:contact@planetdezign.com">
-                contact@planetdezign.com
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
   );
 }

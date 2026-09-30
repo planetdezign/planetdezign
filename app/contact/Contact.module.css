@@ -647,27 +647,45 @@
 }
 
 .submit {
-  padding: 0;
+  min-width: 180px;
+  min-height: 48px;
+  padding: 0 20px;
 
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
 
-  border: 0;
+  gap: 14px;
 
-  background: transparent;
+  border: 1px solid var(--green);
 
-  color: #4c534b;
+  background: var(--green);
+
+  color: white;
 
   cursor: pointer;
 
   font-family: inherit;
 
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
 
   letter-spacing: 0.11em;
 
   text-transform: uppercase;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.submit:hover {
+  background: transparent;
+
+  color: var(--green);
+
+  transform: translateY(-2px);
 }
 
 /* ========================================
@@ -742,6 +760,44 @@
   font-size: 12px;
 
   line-height: 1.7;
+}
+
+.emailDraftLink {
+  min-width: 205px;
+  min-height: 48px;
+  margin-top: 28px;
+  padding: 0 20px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  border: 1px solid var(--green);
+
+  background: var(--green);
+
+  color: white;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.emailDraftLink:hover {
+  background: transparent;
+
+  color: var(--green);
+
+  transform: translateY(-2px);
 }
 
 .success button {
@@ -1204,6 +1260,12 @@
     justify-content: space-between;
   }
 
+  .emailDraftLink {
+    width: 100%;
+
+    justify-content: space-between;
+  }
+
   /* EXPLORE */
 
   .exploreSection {
@@ -1414,6 +1476,7 @@
 .field textarea:focus-visible,
 .services button:focus-visible,
 .submit:focus-visible,
+.emailDraftLink:focus-visible,
 .success button:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 3px;

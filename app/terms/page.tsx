@@ -154,8 +154,8 @@ export default function TermsPage() {
                   <h2>Career Applications</h2>
 
                   <p>
-                    Users may submit employment applications for positions
-                    advertised through our website.
+                    Users may submit employment applications by email for
+                    positions advertised through our website.
                   </p>
 
                   <p>

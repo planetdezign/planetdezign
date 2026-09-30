@@ -67,31 +67,29 @@ export default function Hero() {
           CONTENT
       ======================================== */}
 
-      <div className={styles.container}>
-        <div className={styles.content}>
-          <h1>
-            We design spaces
-            <br />
-            people <em>remember.</em>
-          </h1>
+   <div className={styles.container}>
+  <div className={styles.content}>
+    <h1>
+      Space. Story. <em>Experience.</em>
+    </h1>
 
-          <p className={styles.description}>
-            From retail environments to signage and facades, we transform
-            brands into physical experiences built to be seen, felt and
-            remembered.
-          </p>
+    <p className={styles.description}>
+      From retail environments to signage and facades, we transform
+      brands into physical experiences built to be seen, felt and
+      remembered.
+    </p>
 
-          <div className={styles.actions}>
-            <Link href="#services" className={styles.primaryButton}>
-              <span>View our work</span>
-            </Link>
+    <div className={styles.actions}>
+      <Link href="#services" className={styles.primaryButton}>
+        <span>View our work</span>
+      </Link>
 
-            <Link href="/about" className={styles.secondaryButton}>
-              About us
-            </Link>
-          </div>
-        </div>
-      </div>
+      <Link href="/about" className={styles.secondaryButton}>
+        About us
+      </Link>
+    </div>
+  </div>
+</div>
     </section>
   );
 }

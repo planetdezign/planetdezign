@@ -59,7 +59,7 @@ export default function PrivacyPolicyPage() {
                     handling personal information responsibly. This Privacy
                     Policy explains what information we may collect when you
                     visit our website, contact us, submit an enquiry or apply
-                    for a career opportunity.
+                    by email for a career opportunity.
                   </p>
 
                   <p>
@@ -78,7 +78,7 @@ export default function PrivacyPolicyPage() {
 
                   <p>
                     We may collect information that you voluntarily provide
-                    through forms or other interactions on our website.
+                    through website forms, email or other interactions with us.
                   </p>
 
                   <ul>
@@ -138,9 +138,10 @@ export default function PrivacyPolicyPage() {
                   <h2>Career Applications</h2>
 
                   <p>
-                    When you apply for a position through our website, we may
-                    collect information such as your name, contact details,
-                    résumé, portfolio, work experience and any additional
+                    When you apply by email for a position advertised on our
+                    website, we may collect information such as your name,
+                    contact details, résumé, portfolio, work experience and
+                    any additional
                     information you choose to provide.
                   </p>
 

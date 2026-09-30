@@ -376,6 +376,77 @@
   background: var(--green);
 }
 
+/* =========================================================
+   EMAIL APPLICATION
+========================================================= */
+
+.emailApplication {
+  padding: clamp(38px, 4vw, 56px) 0 0;
+
+  border-top: 1px solid #d7dcd4;
+}
+
+.emailApplication > span {
+  display: block;
+
+  margin-bottom: 16px;
+
+  color: var(--green);
+
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.emailApplication h2 {
+  margin: 0;
+
+  color: #555b54;
+
+  font-family: var(--font-display);
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+
+.emailApplication p {
+  max-width: 540px;
+
+  margin: 22px 0 0;
+
+  color: #737a71;
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.emailApplication a {
+  margin-top: 26px;
+  padding-bottom: 9px;
+
+  display: inline-flex;
+
+  border-bottom: 1px solid #bec6ba;
+
+  color: #555c54;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.emailApplication a:hover {
+  border-color: var(--green);
+
+  color: var(--green);
+}
+
 
 /* =========================================================
    APPLY
