@@ -265,7 +265,7 @@ export default function AboutPage() {
               }
             >
               <Image
-                src="/images/abouthero2.jpg"
+                src="/images/abouthero3.png"
                 alt="Planet Dezign design and execution"
                 fill
                 sizes="(max-width: 800px) 100vw, 50vw"
