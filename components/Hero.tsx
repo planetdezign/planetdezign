@@ -8,7 +8,7 @@ import styles from "./Hero.module.css";
 
 const slides = [
   {
-    image: "/images/calcuttaclub.png",
+    image: "/images/BS.png",
     alt: "Planet Dezign Calcutta Club project",
   },
   {

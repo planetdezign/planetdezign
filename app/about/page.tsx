@@ -1,33 +1,38 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import {
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
 import styles from "./About.module.css";
 
-const expertise = [
-  "Retail Store Design",
-  "Shop-in-Shops",
-  "Custom Kiosks",
-  "POP Displays",
-  "Visual Merchandising",
-  "Experiential Installations",
-  "Brand Activation Spaces",
-  "Signage & Facades",
-];
+/* ========================================
+   DATA
+======================================== */
 
 const stats = [
   {
-    number: "25+",
+    number: 25,
+    suffix: "+",
     label: "Years of Experience",
   },
   {
-    number: "3000+",
+    number: 3000,
+    suffix: "+",
     label: "Retail Projects",
   },
   {
-    number: "100+",
+    number: 100,
+    suffix: "+",
     label: "Cities & Towns",
   },
   {
-    number: "23+",
+    number: 23,
+    suffix: "+",
     label: "POPAI Awards",
   },
 ];
@@ -55,7 +60,118 @@ const values = [
   },
 ];
 
+/* ========================================
+   ANIMATED COUNTER
+======================================== */
+
+type CounterProps = {
+  target: number;
+  suffix?: string;
+  duration?: number;
+  start: boolean;
+};
+
+function AnimatedCounter({
+  target,
+  suffix = "",
+  duration = 2000,
+  start,
+}: CounterProps) {
+  const [count, setCount] = useState(0);
+  const hasAnimated = useRef(false);
+
+  useEffect(() => {
+    if (!start || hasAnimated.current) return;
+
+    hasAnimated.current = true;
+
+    let animationFrame: number;
+    const startTime = performance.now();
+
+    const animate = (currentTime: number) => {
+      const elapsed = currentTime - startTime;
+
+      const progress = Math.min(
+        elapsed / duration,
+        1
+      );
+
+      // Smooth ease-out
+      const easedProgress =
+        1 - Math.pow(1 - progress, 4);
+
+      const currentValue = Math.floor(
+        easedProgress * target
+      );
+
+      setCount(currentValue);
+
+      if (progress < 1) {
+        animationFrame =
+          requestAnimationFrame(animate);
+      } else {
+        setCount(target);
+      }
+    };
+
+    animationFrame =
+      requestAnimationFrame(animate);
+
+    return () => {
+      cancelAnimationFrame(animationFrame);
+    };
+  }, [start, target, duration]);
+
+  return (
+    <>
+      {count.toLocaleString("en-IN")}
+      {suffix}
+    </>
+  );
+}
+
+/* ========================================
+   PAGE
+======================================== */
+
 export default function AboutPage() {
+  const statsRef =
+    useRef<HTMLDivElement>(null);
+
+  const [statsVisible, setStatsVisible] =
+    useState(false);
+
+  /* ========================================
+     WATCH STATS SECTION
+  ======================================== */
+
+  useEffect(() => {
+    const element = statsRef.current;
+
+    if (!element) return;
+
+    const observer =
+      new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setStatsVisible(true);
+            observer.disconnect();
+          }
+        },
+        {
+          threshold: 0.25,
+          rootMargin:
+            "0px 0px -60px 0px",
+        }
+      );
+
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <main className={styles.page}>
       {/* ========================================
@@ -74,8 +190,6 @@ export default function AboutPage() {
 
         <div className={styles.container}>
           <div className={styles.heroContent}>
-           
-
             <h1>
               We don&apos;t just
               <br />
@@ -83,15 +197,28 @@ export default function AboutPage() {
             </h1>
 
             <div className={styles.heroBottom}>
-              <div className={styles.heroStatement}>
-                <span>We design what</span>
-                <strong>people remember.</strong>
+              <div
+                className={
+                  styles.heroStatement
+                }
+              >
+                <span>
+                  We design what
+                </span>
+
+                <strong>
+                  people remember.
+                </strong>
               </div>
 
               <p>
-                Planet Dezign is a pioneering retail and experiential design
-                company transforming commercial spaces into powerful,
-                meaningful brand experiences.
+                Planet Dezign is a
+                pioneering retail and
+                experiential design company
+                transforming commercial
+                spaces into powerful,
+                meaningful brand
+                experiences.
               </p>
             </div>
           </div>
@@ -114,18 +241,29 @@ export default function AboutPage() {
 
       <section className={styles.story}>
         <div className={styles.container}>
-          <div className={styles.sectionIntro}>
-            
-
+          <div
+            className={
+              styles.sectionIntro
+            }
+          >
             <h2>
               Built on ideas.
               <br />
-              Shaped by <span>experience.</span>
+              Shaped by{" "}
+              <span>experience.</span>
             </h2>
           </div>
 
-          <div className={styles.storyLayout}>
-            <div className={styles.storyImage}>
+          <div
+            className={
+              styles.storyLayout
+            }
+          >
+            <div
+              className={
+                styles.storyImage
+              }
+            >
               <Image
                 src="/images/abouthero2.jpg"
                 alt="Planet Dezign design and execution"
@@ -133,47 +271,104 @@ export default function AboutPage() {
                 sizes="(max-width: 800px) 100vw, 50vw"
               />
 
-              <span className={styles.imageNumber}>25+</span>
+              <span
+                className={
+                  styles.imageNumber
+                }
+              >
+                25+
+              </span>
             </div>
 
-            <div className={styles.storyContent}>
-              <span className={styles.storyStar}>✦</span>
+            <div
+              className={
+                styles.storyContent
+              }
+            >
+              <span
+                className={
+                  styles.storyStar
+                }
+              >
+                ✦
+              </span>
 
-              <p className={styles.largeCopy}>
-                For more than two decades, we&apos;ve been transforming ideas
-                into physical spaces that connect brands with people.
+              <p
+                className={
+                  styles.largeCopy
+                }
+              >
+                For more than two
+                decades, we&apos;ve been
+                transforming ideas into
+                physical spaces that
+                connect brands with
+                people.
               </p>
 
-              <div className={styles.storyText}>
+              <div
+                className={
+                  styles.storyText
+                }
+              >
                 <p>
-                  Planet Dezign was founded with a vision to bridge the gap
-                  between global design innovation and the evolving Indian
-                  retail landscape. Since then, we have been shaping how
-                  brands engage with consumers in physical environments.
+                  Planet Dezign was
+                  founded with a vision
+                  to bridge the gap
+                  between global design
+                  innovation and the
+                  evolving Indian retail
+                  landscape. Since then,
+                  we have been shaping
+                  how brands engage with
+                  consumers in physical
+                  environments.
                 </p>
 
                 <p>
-                  Under the leadership of Directors Sukanya Bose and Amit
-                  Kumar Dey, Planet Dezign has grown into a trusted design
-                  partner for leading national and international brands.
+                  Under the leadership of
+                  Directors Sukanya Bose
+                  and Amit Kumar Dey,
+                  Planet Dezign has grown
+                  into a trusted design
+                  partner for leading
+                  national and
+                  international brands.
                 </p>
 
                 <p>
-                  Our multidisciplinary team of designers, architects and
-                  strategists creates bespoke retail environments that bring
-                  together creativity, functionality and strategic brand
+                  Our multidisciplinary
+                  team of designers,
+                  architects and
+                  strategists creates
+                  bespoke retail
+                  environments that bring
+                  together creativity,
+                  functionality and
+                  strategic brand
                   storytelling.
                 </p>
 
                 <p>
-                  From the first idea to final execution, every project is
-                  approached as an opportunity to create something
-                  distinctive, relevant and memorable.
+                  From the first idea to
+                  final execution, every
+                  project is approached
+                  as an opportunity to
+                  create something
+                  distinctive, relevant
+                  and memorable.
                 </p>
               </div>
 
-              <Link href="/contact" className={styles.textLink}>
-                <span>Work with us</span>
+              <Link
+                href="/contact"
+                className={
+                  styles.textLink
+                }
+              >
+                <span>
+                  Work with us
+                </span>
               </Link>
             </div>
           </div>
@@ -185,48 +380,112 @@ export default function AboutPage() {
       ======================================== */}
 
       <section className={styles.impact}>
-        <div className={styles.impactShape} />
+        <div
+          className={
+            styles.impactShape
+          }
+        />
 
         <div className={styles.container}>
-          <div className={styles.impactHeader}>
+          <div
+            className={
+              styles.impactHeader
+            }
+          >
             <div>
-              
-
               <h2>
                 Experience built
                 <br />
-                across <span>markets.</span>
+                across{" "}
+                <span>markets.</span>
               </h2>
             </div>
 
             <p>
-              With more than 3,000 successfully executed retail projects
-              across 100+ cities and towns in India, along with projects in
-              Nepal, Bangladesh and Dubai, our work has evolved across
-              markets, formats and brand categories.
+              With more than 3,000
+              successfully executed
+              retail projects across
+              100+ cities and towns in
+              India, along with projects
+              in Nepal, Bangladesh and
+              Dubai, our work has evolved
+              across markets, formats and
+              brand categories.
             </p>
           </div>
 
-          <div className={styles.statsGrid}>
-            {stats.map((stat) => (
-              <div className={styles.stat} key={stat.label}>
-                <strong>{stat.number}</strong>
-                <span>{stat.label}</span>
-              </div>
-            ))}
+          {/* ========================================
+              ANIMATED STATS
+          ======================================== */}
+
+          <div
+            ref={statsRef}
+            className={`${styles.statsGrid} ${
+              statsVisible
+                ? styles.statsVisible
+                : ""
+            }`}
+          >
+            {stats.map(
+              (stat, index) => (
+                <div
+                  className={
+                    styles.stat
+                  }
+                  key={stat.label}
+                  style={{
+                    transitionDelay: `${
+                      index * 110
+                    }ms`,
+                  }}
+                >
+                  <strong>
+                    <AnimatedCounter
+                      target={
+                        stat.number
+                      }
+                      suffix={
+                        stat.suffix
+                      }
+                      duration={2200}
+                      start={
+                        statsVisible
+                      }
+                    />
+                  </strong>
+
+                  <span>
+                    {stat.label}
+                  </span>
+                </div>
+              )
+            )}
           </div>
 
-          <div className={styles.impactBottom}>
+          <div
+            className={
+              styles.impactBottom
+            }
+          >
             <p>
-              Our commitment to design and execution has been recognised with
-              more than 23 POPAI Outstanding Merchandising Awards, including
-              Gold, Silver and Display of the Year trophies.
+              Our commitment to design
+              and execution has been
+              recognised with more than
+              23 POPAI Outstanding
+              Merchandising Awards,
+              including Gold, Silver and
+              Display of the Year
+              trophies.
             </p>
 
             <p>
-              Planet Dezign has also received multiple Retail Excellence
-              Awards and the WOW Event & Experiential Marketing Trophy,
-              reflecting our work across retail, merchandising and
+              Planet Dezign has also
+              received multiple Retail
+              Excellence Awards and the
+              WOW Event & Experiential
+              Marketing Trophy,
+              reflecting our work across
+              retail, merchandising and
               experiential design.
             </p>
           </div>
@@ -234,111 +493,92 @@ export default function AboutPage() {
       </section>
 
       {/* ========================================
-          EXPERTISE
-      ======================================== */}
-
-      {/* <section className={styles.expertise}>
-        <div className={styles.container}>
-          <div className={styles.expertiseHeader}>
-            <span >
-             
-            </span>
-
-            <div>
-              <h2>
-                From strategy
-                <br />
-                to <span>execution.</span>
-              </h2>
-
-              <p>
-                We work across the complete retail environment — combining
-                strategy, design, material understanding and execution to
-                build spaces that are functional, distinctive and aligned
-                with the brand.
-              </p>
-            </div>
-          </div>
-
-          <div className={styles.expertiseGrid}>
-            {expertise.map((item) => (
-              <div className={styles.expertiseItem} key={item}>
-                <span>
-                 
-                </span>
-
-                <h3>{item}</h3>
-              </div>
-            ))}
-          </div>
-
-          <div className={styles.expertiseStatement}>
-            <span>✦</span>
-
-            <p>
-              Driven by a forward-thinking approach, we continuously explore
-              emerging design trends, new materials and evolving technologies
-              to create retail environments that stay relevant in a changing
-              world.
-            </p>
-          </div>
-        </div>
-      </section> */}
-
-      {/* ========================================
           VALUES
       ======================================== */}
 
       <section className={styles.values}>
         <div className={styles.container}>
-          <div className={styles.valuesTop}>
-            <span >
-              
-            </span>
+          <div
+            className={
+              styles.valuesTop
+            }
+          >
+            <span />
 
             <div>
               <h2>
                 The way we
                 <br />
-                <span>think & make.</span>
+                <span>
+                  think &amp; make.
+                </span>
               </h2>
 
               <p>
-                Creativity is only one part of good design. Curiosity,
-                collaboration, craftsmanship and a clear understanding of
-                the brand shape everything we create.
+                Creativity is only one
+                part of good design.
+                Curiosity, collaboration,
+                craftsmanship and a clear
+                understanding of the
+                brand shape everything we
+                create.
               </p>
             </div>
           </div>
 
-          <div className={styles.valuesList}>
+          <div
+            className={
+              styles.valuesList
+            }
+          >
             {values.map((value) => (
-              <div className={styles.value} key={value.number}>
-                <div className={styles.valueBackground} />
+              <div
+                className={
+                  styles.value
+                }
+                key={value.number}
+              >
+                <div
+                  className={
+                    styles.valueBackground
+                  }
+                />
 
-                <span className={styles.valueNumber}>
+                <span
                   
+                >
+                 
                 </span>
 
-                <h3>{value.title}</h3>
+                <h3>
+                  {value.title}
+                </h3>
 
-                <p>{value.text}</p>
+                <p>
+                  {value.text}
+                </p>
 
                 <i>✦</i>
               </div>
             ))}
           </div>
 
-          <div className={styles.finalStatement}>
-            <span></span>
+          <div
+            className={
+              styles.finalStatement
+            }
+          >
+            <span />
 
             <p>
-              To reshape the retail landscape by creating meaningful brand
-              experiences that connect with consumers, strengthen brand
-              identity and deliver lasting business impact.
+              To reshape the retail
+              landscape by creating
+              meaningful brand
+              experiences that connect
+              with consumers, strengthen
+              brand identity and deliver
+              lasting business impact.
             </p>
-
-           
           </div>
         </div>
       </section>

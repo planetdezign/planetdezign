@@ -13,7 +13,7 @@ export default function TermsPage() {
       <section className={styles.hero}>
         <div className={styles.container}>
           <Link href="/" className={styles.back}>
-            ← Back to home
+            Back to home
           </Link>
 
           {/* <span className={styles.eyebrow}>Legal</span> */}
@@ -49,7 +49,7 @@ export default function TermsPage() {
 
             <div className={styles.article}>
               <section>
-                <span className={styles.number}>01</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Acceptance of Terms</h2>
@@ -68,7 +68,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <span className={styles.number}>02</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Website Purpose</h2>
@@ -87,7 +87,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <span className={styles.number}>03</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Intellectual Property</h2>
@@ -109,7 +109,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <span className={styles.number}>04</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Project Images & Client Work</h2>
@@ -129,7 +129,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <span className={styles.number}>05</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Enquiries & Project Discussions</h2>
@@ -148,7 +148,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <span className={styles.number}>06</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Career Applications</h2>
@@ -174,7 +174,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <span className={styles.number}>07</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Acceptable Use</h2>
@@ -210,7 +210,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <span className={styles.number}>08</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>External Websites</h2>
@@ -229,7 +229,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <span className={styles.number}>09</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Website Availability</h2>
@@ -248,7 +248,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <span className={styles.number}>10</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Limitation of Liability</h2>
@@ -268,7 +268,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <span className={styles.number}>11</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Privacy</h2>
@@ -282,13 +282,13 @@ export default function TermsPage() {
                     href="/privacy-policy"
                     className={styles.contactLink}
                   >
-                    Read our Privacy Policy →
+                    Read our Privacy Policy
                   </Link>
                 </div>
               </section>
 
               <section>
-                <span className={styles.number}>12</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Changes to These Terms</h2>
@@ -302,7 +302,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <span className={styles.number}>13</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Contact</h2>

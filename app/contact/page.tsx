@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 import styles from "./Contact.module.css";
+import emailjs from "@emailjs/browser";
 
 const services = [
   "Retail Projects",
@@ -97,29 +98,29 @@ function updateError(
   return nextErrors;
 }
 
-function createEmailDraftUrl(formData: FormData) {
-  const getValue = (field: FormField) =>
-    String(formData.get(field) ?? "").trim();
-  const name = getValue("name");
+// function createEmailDraftUrl(formData: FormData) {
+//   const getValue = (field: FormField) =>
+//     String(formData.get(field) ?? "").trim();
+//   const name = getValue("name");
 
-  const subject = `Project enquiry from ${name}`;
-  const body = [
-    "Hello Planet Dezign,",
-    "",
-    "I would like to discuss a project.",
-    "",
-    `Name: ${name}`,
-    `Email: ${getValue("email")}`,
-    `Phone: ${getValue("phone")}`,
-    `Company / Brand: ${getValue("company")}`,
-    `Service: ${getValue("service")}`,
-    "",
-    "Project details:",
-    getValue("message"),
-  ].join("\n");
+//   const subject = `Project enquiry from ${name}`;
+//   const body = [
+//     "Hello Planet Dezign,",
+//     "",
+//     "I would like to discuss a project.",
+//     "",
+//     `Name: ${name}`,
+//     `Email: ${getValue("email")}`,
+//     `Phone: ${getValue("phone")}`,
+//     `Company / Brand: ${getValue("company")}`,
+//     `Service: ${getValue("service")}`,
+//     "",
+//     "Project details:",
+//     getValue("message"),
+//   ].join("\n");
 
-  return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
+//   return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+// }
 
 const exploreLinks = [
   {
@@ -144,9 +145,12 @@ const exploreLinks = [
 
 export default function ContactPage() {
   const [selectedService, setSelectedService] = useState("");
-  const [emailDraftReady, setEmailDraftReady] = useState(false);
+  // const [emailDraftReady, setEmailDraftReady] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [emailDraftUrl, setEmailDraftUrl] = useState("");
+  // const [emailDraftUrl, setEmailDraftUrl] = useState("");
+  const [isSending, setIsSending] = useState(false);
+const [isSuccess, setIsSuccess] = useState(false);
+const [sendError, setSendError] = useState("");
 
   const handleFieldBlur = (
     event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -190,58 +194,96 @@ export default function ContactPage() {
     );
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  event.preventDefault();
 
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-    const nextErrors: FormErrors = {};
+  const form = event.currentTarget;
+  const formData = new FormData(form);
+  const nextErrors: FormErrors = {};
 
-    textFields.forEach((field) => {
-      const value = String(formData.get(field) ?? "");
-      const error = validateField(field, value);
+  textFields.forEach((field) => {
+    const value = String(formData.get(field) ?? "");
+    const error = validateField(field, value);
 
-      if (error) {
-        nextErrors[field] = error;
+    if (error) {
+      nextErrors[field] = error;
+    }
+  });
+
+  if (!selectedService) {
+    nextErrors.service = "Please select a service.";
+  }
+
+  setErrors(nextErrors);
+
+  const firstInvalidField = validationOrder.find(
+    (field) => nextErrors[field],
+  );
+
+  if (firstInvalidField) {
+    if (firstInvalidField === "service") {
+      form
+        .querySelector<HTMLButtonElement>("[data-service-option]")
+        ?.focus();
+    } else {
+      const field = form.elements.namedItem(firstInvalidField);
+
+      if (field instanceof HTMLElement) {
+        field.focus();
       }
-    });
-
-    if (!selectedService) {
-      nextErrors.service = "Please select a service.";
     }
 
-    setErrors(nextErrors);
+    return;
+  }
 
-    const firstInvalidField = validationOrder.find(
-      (field) => nextErrors[field],
+  setIsSending(true);
+  setSendError("");
+
+  const templateParams = {
+    name: String(formData.get("name") ?? "").trim(),
+    email: String(formData.get("email") ?? "").trim(),
+    phone: String(formData.get("phone") ?? "").trim(),
+    company: String(formData.get("company") ?? "").trim(),
+    service: selectedService,
+    message: String(formData.get("message") ?? "").trim(),
+  };
+
+  try {
+    // Send enquiry to Planet Dezign
+    await emailjs.send(
+      "service_q1imn4k",
+      "template_amumk0m",
+      templateParams,
+      {
+        publicKey: "7hLSbAPJ_edyRxQLK",
+      },
     );
 
-    if (firstInvalidField) {
-      if (firstInvalidField === "service") {
-        form
-          .querySelector<HTMLButtonElement>("[data-service-option]")
-          ?.focus();
-      } else {
-        const field = form.elements.namedItem(firstInvalidField);
-
-        if (field instanceof HTMLElement) {
-          field.focus();
-        }
-      }
-
-      return;
-    }
-
-    const draftUrl = createEmailDraftUrl(formData);
+    // Send confirmation email to customer
+    await emailjs.send(
+      "service_q1imn4k",
+      "template_2dvncz3",
+      templateParams,
+      {
+        publicKey: "7hLSbAPJ_edyRxQLK",
+      },
+    );
 
     form.reset();
+
     setSelectedService("");
     setErrors({});
-    setEmailDraftUrl(draftUrl);
-    setEmailDraftReady(true);
+    setIsSuccess(true);
+  } catch (error) {
+    console.error("EmailJS error:", error);
 
-    window.location.assign(draftUrl);
-  };
+    setSendError(
+      "We couldn't send your enquiry. Please try again.",
+    );
+  } finally {
+    setIsSending(false);
+  }
+};
 
   return (
     <main className={styles.page}>
@@ -350,7 +392,7 @@ export default function ContactPage() {
               <span className={styles.star}>✦</span>
             </div>
 
-            {!emailDraftReady ? (
+           {!isSuccess ? (
               <form
                 className={styles.form}
                 onSubmit={handleSubmit}
@@ -361,6 +403,11 @@ export default function ContactPage() {
                     Please correct the highlighted fields and try again.
                   </p>
                 )}
+                {sendError && (
+  <p className={styles.formMessage} role="alert">
+    {sendError}
+  </p>
+)}
 
                 {/* NAME / EMAIL */}
 
@@ -629,62 +676,56 @@ export default function ContactPage() {
 
                 <div className={styles.submitRow}>
                   <p>
-                    Complete the form and we&apos;ll open an email ready to send.
-                  </p>
+  Complete the form and our team will get back to you soon.
+</p>
 
-                  <button
-                    type="submit"
-                    className={styles.submit}
-                    aria-label="Open a prefilled email draft to send your enquiry"
-                  >
-                    <span>Send enquiry</span>
-                    <span aria-hidden="true">↗</span>
-                  </button>
+                 <button
+  type="submit"
+  className={styles.submit}
+  disabled={isSending}
+>
+  <span>
+    {isSending ? "Sending..." : "Send enquiry"}
+  </span>
+</button>
                 </div>
               </form>
             ) : (
               /* EMAIL DRAFT READY */
 
-              <div className={styles.success} aria-live="polite">
-                <span className={styles.successIcon}>
-                  ✓
-                </span>
+             <div className={styles.success} aria-live="polite">
+  <span className={styles.successIcon}>
+    ✓
+  </span>
 
-                <span className={styles.successSmall}>
-                  Email draft ready
-                </span>
+  <span className={styles.successSmall}>
+    Enquiry sent
+  </span>
 
-                <h2>
-                  Almost
-                  <br />
-                  there.
-                </h2>
+  <h2>
+    Thank
+    <br />
+    you.
+  </h2>
 
-                <p>
-                  We&apos;ve prepared an email with your project details. Review
-                  it in your email app, then press Send to reach our team.
-                </p>
+  <p>
+    Your project enquiry has been sent successfully.
+    We&apos;ve also sent a confirmation to your email address.
+    Our team will get back to you soon.
+  </p>
 
-                <a
-                  href={emailDraftUrl}
-                  className={styles.emailDraftLink}
-                >
-                  <span>Open email to send</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmailDraftReady(false);
-                    setSelectedService("");
-                    setErrors({});
-                    setEmailDraftUrl("");
-                  }}
-                >
-                  Start another enquiry
-                </button>
-              </div>
+  <button
+    type="button"
+    onClick={() => {
+      setIsSuccess(false);
+      setSelectedService("");
+      setErrors({});
+      setSendError("");
+    }}
+  >
+    Send another enquiry
+  </button>
+</div>
             )}
           </div>
         </div>

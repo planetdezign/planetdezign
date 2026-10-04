@@ -655,8 +655,6 @@
   align-items: center;
   justify-content: center;
 
-  gap: 14px;
-
   border: 1px solid var(--green);
 
   background: var(--green);
@@ -1257,7 +1255,7 @@
   .submit {
     width: 100%;
 
-    justify-content: space-between;
+    justify-content: center;
   }
 
   .emailDraftLink {

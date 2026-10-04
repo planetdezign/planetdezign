@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
       <section className={styles.hero}>
         <div className={styles.container}>
           <Link href="/" className={styles.back}>
-            ← Back to home
+            Back to home
           </Link>
 
           {/* <span className={styles.eyebrow}>Legal</span> */}
@@ -49,7 +49,7 @@ export default function PrivacyPolicyPage() {
 
             <div className={styles.article}>
               <section>
-                <span className={styles.number}>01</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Introduction</h2>
@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
               </section>
 
               <section>
-                <span className={styles.number}>02</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Information We Collect</h2>
@@ -103,7 +103,7 @@ export default function PrivacyPolicyPage() {
               </section>
 
               <section>
-                <span className={styles.number}>03</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>How We Use Your Information</h2>
@@ -132,7 +132,7 @@ export default function PrivacyPolicyPage() {
               </section>
 
               <section>
-                <span className={styles.number}>04</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Career Applications</h2>
@@ -155,7 +155,7 @@ export default function PrivacyPolicyPage() {
               </section>
 
               <section>
-                <span className={styles.number}>05</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Data Storage & Security</h2>
@@ -180,7 +180,7 @@ export default function PrivacyPolicyPage() {
               </section>
 
               <section>
-                <span className={styles.number}>06</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Sharing of Information</h2>
@@ -205,7 +205,7 @@ export default function PrivacyPolicyPage() {
               </section>
 
               <section>
-                <span className={styles.number}>07</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Data Retention</h2>
@@ -226,7 +226,7 @@ export default function PrivacyPolicyPage() {
               </section>
 
               <section>
-                <span className={styles.number}>08</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Third-Party Links</h2>
@@ -245,7 +245,7 @@ export default function PrivacyPolicyPage() {
               </section>
 
               <section>
-                <span className={styles.number}>09</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Your Choices</h2>
@@ -264,7 +264,7 @@ export default function PrivacyPolicyPage() {
               </section>
 
               <section>
-                <span className={styles.number}>10</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Changes to This Policy</h2>
@@ -283,7 +283,7 @@ export default function PrivacyPolicyPage() {
               </section>
 
               <section>
-                <span className={styles.number}>11</span>
+                <span className={styles.number}></span>
 
                 <div>
                   <h2>Contact Us</h2>
