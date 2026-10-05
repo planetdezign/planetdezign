@@ -9,7 +9,7 @@ import styles from "./Hero.module.css";
 const slides = [
   {
     image: "/images/BS.png",
-    alt: "Planet Dezign Calcutta Club project",
+    alt: "Planet Dezign project",
   },
   {
     image: "/images/khadims.png",
@@ -34,10 +34,7 @@ export default function Hero() {
 
   return (
     <section className={styles.hero}>
-      {/* ========================================
-          BACKGROUND SLIDER
-      ======================================== */}
-
+      {/* Background Slider */}
       <div className={styles.slides}>
         {slides.map((slide, index) => (
           <div
@@ -59,37 +56,47 @@ export default function Hero() {
         ))}
       </div>
 
-      {/* OVERLAYS */}
+      {/* Overlays */}
       <div className={styles.imageShade} />
       <div className={styles.imageTint} />
 
-      {/* ========================================
-          CONTENT
-      ======================================== */}
+      {/* Content */}
+      <div className={styles.container}>
+        <div className={styles.content}>
+          <h1>
+            Space. Story. <em>Experience.</em>
+          </h1>
 
-   <div className={styles.container}>
-  <div className={styles.content}>
-    <h1>
-      Space. Story. <em>Experience.</em>
-    </h1>
+          <p className={styles.description}>
+            From retail environments to signage and facades, we transform
+            brands into physical experiences built to be seen, felt and
+            remembered.
+          </p>
 
-    <p className={styles.description}>
-      From retail environments to signage and facades, we transform
-      brands into physical experiences built to be seen, felt and
-      remembered.
-    </p>
+          <div className={styles.actions}>
+            <Link href="#services" className={styles.primaryButton}>
+              <span>View our work</span>
+            </Link>
 
-    <div className={styles.actions}>
-      <Link href="#services" className={styles.primaryButton}>
-        <span>View our work</span>
-      </Link>
+            <Link href="/about" className={styles.secondaryButton}>
+              About us
+            </Link>
+          </div>
+        </div>
+      </div>
 
-      <Link href="/about" className={styles.secondaryButton}>
-        About us
-      </Link>
-    </div>
-  </div>
-</div>
+      {/* Slide Progress */}
+      <div className={styles.progress}>
+        {slides.map((slide, index) => (
+          <button
+            key={slide.image}
+            type="button"
+            aria-label={`Go to slide ${index + 1}`}
+            className={index === activeSlide ? styles.activeProgress : ""}
+            onClick={() => setActiveSlide(index)}
+          />
+        ))}
+      </div>
     </section>
   );
 }

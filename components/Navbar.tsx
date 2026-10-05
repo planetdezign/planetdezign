@@ -46,7 +46,6 @@ export default function Navbar() {
     <header className={styles.header}>
       <div className={styles.navbar}>
         {/* LOGO */}
-
         <Link href="/" className={styles.logo} onClick={closeMenu}>
           <Image
             src="/logo/planet-dezign.png"
@@ -58,7 +57,6 @@ export default function Navbar() {
         </Link>
 
         {/* DESKTOP NAV */}
-
         <nav className={styles.desktopNav}>
           <Link href="/" className={styles.navLink}>
             Home
@@ -74,17 +72,9 @@ export default function Navbar() {
             </button>
 
             <div className={styles.dropdownMenu}>
-              {/* <div className={styles.dropdownLabel}>
-                <span>Our Expertise</span>
-
-                <i>✦</i>
-              </div> */}
-
               <div className={styles.dropdownLinks}>
                 {services.map((service) => (
                   <Link href={service.href} key={service.title}>
-                    {/* <small>0{index + 1}</small> */}
-
                     <span>{service.title}</span>
                   </Link>
                 ))}
@@ -106,13 +96,11 @@ export default function Navbar() {
         </nav>
 
         {/* CONTACT */}
-
         <Link href="/contact" className={styles.contactButton}>
           <span>Let&apos;s Talk</span>
         </Link>
 
         {/* MOBILE BUTTON */}
-
         <button
           type="button"
           className={styles.menuButton}
@@ -131,7 +119,6 @@ export default function Navbar() {
       </div>
 
       {/* MOBILE MENU */}
-
       <div
         className={`${styles.mobileMenu} ${
           menuOpen ? styles.mobileMenuOpen : ""
@@ -143,11 +130,10 @@ export default function Navbar() {
             onClick={closeMenu}
             className={styles.mobileMainLink}
           >
-            <small>01</small>
-
             <strong>Home</strong>
           </Link>
 
+          {/* WHAT WE DO */}
           <button
             type="button"
             className={styles.mobileServicesButton}
@@ -156,26 +142,23 @@ export default function Navbar() {
             }
             aria-expanded={mobileServicesOpen}
           >
-            <small>02</small>
-
             <strong>What We Do</strong>
 
             <span>{mobileServicesOpen ? "−" : "+"}</span>
           </button>
 
+          {/* SERVICES */}
           <div
             className={`${styles.mobileServices} ${
               mobileServicesOpen ? styles.mobileServicesOpen : ""
             }`}
           >
-            {services.map((service, index) => (
+            {services.map((service) => (
               <Link
                 href={service.href}
                 key={service.title}
                 onClick={closeMenu}
               >
-                <small>0{index + 1}</small>
-
                 <span>{service.title}</span>
               </Link>
             ))}
@@ -186,8 +169,6 @@ export default function Navbar() {
             onClick={closeMenu}
             className={styles.mobileMainLink}
           >
-            <small>03</small>
-
             <strong>About</strong>
           </Link>
 
@@ -196,8 +177,6 @@ export default function Navbar() {
             onClick={closeMenu}
             className={styles.mobileMainLink}
           >
-            <small>04</small>
-
             <strong>Awards</strong>
           </Link>
 
@@ -206,8 +185,6 @@ export default function Navbar() {
             onClick={closeMenu}
             className={styles.mobileMainLink}
           >
-            <small>05</small>
-
             <strong>Career</strong>
           </Link>
 
@@ -218,7 +195,7 @@ export default function Navbar() {
           >
             <strong>Let&apos;s Talk</strong>
 
-            <span>und</span>
+            <span>↗</span>
           </Link>
         </nav>
       </div>
