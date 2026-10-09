@@ -531,7 +531,7 @@ export const servicePortfolios: ServicePortfolio[] = [
       "CBdv.png",
       "CBnv.png",
       "CC.png",
-      "ChatGPT Image Sep 8, 2026 at 01_59_37 PM.png",
+      "chatgpt-image-sep-8-2026.png",
       "STdv.png",
       "STnv.png",
       "Triumph.png",
