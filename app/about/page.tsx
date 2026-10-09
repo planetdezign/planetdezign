@@ -21,19 +21,19 @@ const stats = [
     label: "Years of Experience",
   },
   {
-    number: 3000,
-    suffix: "+",
-    label: "Retail Projects",
+    number: 34,
+    suffix: "",
+    label: "Awards",
   },
   {
-    number: 100,
+    number: 3003,
     suffix: "+",
-    label: "Cities & Towns",
+    label: "Projects Completed",
   },
   {
-    number: 23,
-    suffix: "+",
-    label: "POPAI Awards",
+    number: 108,
+    suffix: "",
+    label: "Cities Reached",
   },
 ];
 
