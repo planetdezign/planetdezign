@@ -2,6 +2,13 @@ export type ServicePortfolio = {
   slug: string;
   label: string;
   images: string[];
+
+  imagePairs?: Array<{
+    preview: string;
+    day: string;
+    night: string;
+  }>;
+
   eyebrow: string;
   heading: string;
   headingAccent: string;
@@ -12,18 +19,22 @@ export type ServicePortfolio = {
   overview: [string, string];
   overviewImage: string;
   overviewImageAlt: string;
+
   capabilities: Array<{
     title: string;
     description: string;
   }>;
+
   gallery: Array<{
     src: string;
     alt: string;
   }>;
+
   process: Array<{
     title: string;
     description: string;
   }>;
+
   seoDescription: string;
 };
 
@@ -522,98 +533,126 @@ export const servicePortfolios: ServicePortfolio[] = [
     seoDescription:
       "Factory and operational space planning, interiors and environmental design by Planet Dezign.",
   },
+ {
+  slug: "signage-facade",
+  label: "Signage & Facade",
+
+  images: imagePaths("signagefacade", [
+    "BS.png",
+    "APCI.png",
+    "CBdv.png",
+    "CBnv.png",
+    "CC.png",
+    "chatgpt-image-sep-8-2026.png",
+    "STdv.png",
+    "STnv.png",
+    "Triumph.png",
+    "Usha.png",
+    "Vogue.jpg",
+    "Wrangler.png",
+  ]),
+
+  imagePairs: [
   {
-    slug: "signage-facade",
-    label: "Signage & Facade",
-    images: imagePaths("signagefacade", [
-      "BS.png",
-      "APCI.png",
-      "CBdv.png",
-      "CBnv.png",
-      "CC.png",
-      "chatgpt-image-sep-8-2026.png",
-      "STdv.png",
-      "STnv.png",
-      "Triumph.png",
-      "Usha.png",
-      "Vogue.jpg",
-      "Wrangler.png",
-    ]),
-    eyebrow: "Exterior brand presence",
-    heading: "A first impression",
-    headingAccent: "that stays with people.",
-    intro:
-      "We turn buildings and storefronts into clear brand signals, bringing together scale, materials, lighting and wayfinding to make a place easy to find and hard to forget.",
-    heroImage: "/signagefacade/BS.png",
-    heroImageAlt: "Exterior facade and signage project",
-    overviewTitle: "Make the outside work as hard as the inside.",
-    overview: [
-      "Your facade is often the first physical moment someone has with the brand. It needs to be visible, relevant to its surroundings and precise enough to hold up through weather, distance and time.",
-      "We create exterior identities from sign systems and illuminated letters to complete facade treatments, balancing visual impact with site conditions, regulations and build quality.",
-    ],
-    overviewImage: "/signagefacade/Triumph.png",
-    overviewImageAlt: "Illuminated facade signage",
-    capabilities: [
-      {
-        title: "Facade concepts",
-        description:
-          "Creating a visual identity for the building that feels strong from near and far.",
-      },
-      {
-        title: "Signage systems",
-        description:
-          "Designing legible, consistent sign families for arrival, navigation and recognition.",
-      },
-      {
-        title: "Lighting design",
-        description:
-          "Using illumination to extend visibility and atmosphere from daytime into night.",
-      },
-      {
-        title: "Technical delivery",
-        description:
-          "Resolving materials, mounting, site constraints and installation with disciplined care.",
-      },
-    ],
-    gallery: [
-      {
-        src: "/signagefacade/CBdv.png",
-        alt: "Branded exterior signage",
-      },
-      {
-        src: "/signagefacade/APCI.png",
-        alt: "Vertical facade design",
-      },
-      {
-        src: "/signagefacade/STnv.png",
-        alt: "Storefront signage at night",
-      },
-    ],
-    process: [
-      {
-        title: "Read the site",
-        description:
-          "We study the building, viewing distances, context and practical site constraints.",
-      },
-      {
-        title: "Set the signal",
-        description:
-          "A clear hierarchy defines what people see first and how the brand comes through.",
-      },
-      {
-        title: "Resolve the detail",
-        description:
-          "Materials, lighting, graphics and technical connections are developed for the site.",
-      },
-      {
-        title: "Bring it to life",
-        description:
-          "Fabrication and installation are closely coordinated for a finish that holds its presence.",
-      },
-    ],
-    seoDescription:
-      "Signage, facade design, exterior branding and installation by Planet Dezign.",
+    preview: "/signagefacade/CBdv.png",
+    day: "/signagefacade/CBdv.png",
+    night: "/signagefacade/CBnv.png",
   },
+  {
+    preview: "/signagefacade/STdv.png",
+    day: "/signagefacade/STdv.png",
+    night: "/signagefacade/STnv.png",
+  },
+],
+
+  eyebrow: "Exterior brand presence",
+
+  heading: "A first impression",
+
+  headingAccent: "that stays with people.",
+
+  intro:
+    "We turn buildings and storefronts into clear brand signals, bringing together scale, materials, lighting and wayfinding to make a place easy to find and hard to forget.",
+
+  heroImage: "/signagefacade/BS.png",
+
+  heroImageAlt: "Exterior facade and signage project",
+
+  overviewTitle: "Make the outside work as hard as the inside.",
+
+  overview: [
+    "Your facade is often the first physical moment someone has with the brand. It needs to be visible, relevant to its surroundings and precise enough to hold up through weather, distance and time.",
+    "We create exterior identities from sign systems and illuminated letters to complete facade treatments, balancing visual impact with site conditions, regulations and build quality.",
+  ],
+
+  overviewImage: "/signagefacade/Triumph.png",
+
+  overviewImageAlt: "Illuminated facade signage",
+
+  capabilities: [
+    {
+      title: "Facade concepts",
+      description:
+        "Creating a visual identity for the building that feels strong from near and far.",
+    },
+    {
+      title: "Signage systems",
+      description:
+        "Designing legible, consistent sign families for arrival, navigation and recognition.",
+    },
+    {
+      title: "Lighting design",
+      description:
+        "Using illumination to extend visibility and atmosphere from daytime into night.",
+    },
+    {
+      title: "Technical delivery",
+      description:
+        "Resolving materials, mounting, site constraints and installation with disciplined care.",
+    },
+  ],
+
+  gallery: [
+    {
+      src: "/signagefacade/CBdv.png",
+      alt: "Branded exterior signage",
+    },
+    {
+      src: "/signagefacade/APCI.png",
+      alt: "Vertical facade design",
+    },
+    {
+      src: "/signagefacade/STdv.png",
+      alt: "Storefront signage",
+    },
+  ],
+
+  process: [
+    {
+      title: "Read the site",
+      description:
+        "We study the building, viewing distances, context and practical site constraints.",
+    },
+    {
+      title: "Set the signal",
+      description:
+        "A clear hierarchy defines what people see first and how the brand comes through.",
+    },
+    {
+      title: "Resolve the detail",
+      description:
+        "Materials, lighting, graphics and technical connections are developed for the site.",
+    },
+    {
+      title: "Bring it to life",
+      description:
+        "Fabrication and installation are closely coordinated for a finish that holds its presence.",
+    },
+  ],
+
+  seoDescription:
+    "Signage, facade design, exterior branding and installation by Planet Dezign.",
+},
 ];
 
 export function getServicePortfolio(slug: string) {

@@ -11,10 +11,10 @@ const slides = [
     image: "/images/BS.png",
     alt: "Planet Dezign project",
   },
-  {
-    image: "/images/khadims.png",
-    alt: "Planet Dezign Khadims retail project",
-  },
+  // {
+  //   image: "/images/khadims.png",
+  //   alt: "Planet Dezign Khadims retail project",
+  // },
   {
     image: "/images/CBnv.png",
     alt: "Planet Dezign signage and facade project",

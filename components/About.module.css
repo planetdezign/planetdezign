@@ -577,37 +577,6 @@
 }
 
 
-.activeWord::before {
-  content: "";
-
-  position: absolute;
-
-  right: -40px;
-  top: -50px;
-
-  width: 115px;
-  height: 115px;
-
-  border: 1px solid rgba(139, 197, 0, 0.25);
-  border-radius: 50%;
-}
-
-
-.activeWord::after {
-  content: "";
-
-  position: absolute;
-
-  right: 17px;
-  top: 17px;
-
-  width: 7px;
-  height: 7px;
-
-  border-radius: 50%;
-
-  background: #8bc500;
-}
 
 
 .activeWord small {
@@ -624,9 +593,7 @@
 }
 
 
-.greenDot {
-  color: #8bc500;
-}
+
 
 
 .activeWord > i {

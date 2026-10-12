@@ -88,16 +88,6 @@ export default function Newsletter() {
             )}
           </div>
 
-          {/* DECORATION */}
-          <div
-            className={styles.decorativeCircle}
-            aria-hidden="true"
-          />
-
-          <span
-            className={styles.decorativeDot}
-            aria-hidden="true"
-          />
         </div>
       </div>
     </section>

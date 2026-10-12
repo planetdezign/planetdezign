@@ -353,55 +353,7 @@
 }
 
 
-/* =========================================================
-   DECORATION
-========================================================= */
 
-.decorativeCircle {
-  position: absolute;
-
-  right: -130px;
-  top: -180px;
-
-  width: 360px;
-  height: 360px;
-
-  border: 1px solid rgba(139, 197, 0, 0.2);
-
-  border-radius: 50%;
-
-  pointer-events: none;
-}
-
-
-.decorativeCircle::before {
-  content: "";
-
-  position: absolute;
-
-  inset: 45px;
-
-  border: 1px solid rgba(139, 197, 0, 0.12);
-
-  border-radius: 50%;
-}
-
-
-.decorativeDot {
-  position: absolute;
-
-  right: 75px;
-  top: 65px;
-
-  width: 9px;
-  height: 9px;
-
-  border-radius: 50%;
-
-  background: var(--green, #8bc500);
-
-  pointer-events: none;
-}
 
 
 /* =========================================================
@@ -527,16 +479,6 @@
   }
 
 
-  .decorativeCircle {
-    right: -220px;
-    top: -200px;
-  }
-
-
-  .decorativeDot {
-    right: 28px;
-    top: 30px;
-  }
 }
 
 

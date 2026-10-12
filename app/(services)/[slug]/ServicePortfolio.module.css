@@ -835,3 +835,91 @@
     transition: none;
   }
 }
+/* ========================================
+   DAY / NIGHT IMAGE PAIR LIGHTBOX
+======================================== */
+
+.pairLightboxPanel {
+  width: min(96vw, 90rem);
+}
+
+.dayNightGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  width: 100%;
+}
+
+.dayNightItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.dayNightMedia {
+  position: relative;
+  width: 100%;
+  height: min(72svh, 48rem);
+  overflow: hidden;
+  background: #161d16;
+}
+
+.dayNightMedia img {
+  object-fit: contain;
+}
+
+.dayNightLabel {
+  display: block;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Mobile: Day and Night one below another */
+@media (max-width: 760px) {
+  .pairLightboxPanel {
+    width: 100%;
+    max-height: 94svh;
+    overflow-y: auto;
+  }
+
+  .dayNightGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .dayNightMedia {
+    height: 40svh;
+  }
+}
+
+
+
+@media (max-width: 760px) {
+  .geoTagCorner {
+    right: 0.75rem;
+    bottom: 0.5rem;
+    width: 55px;
+  }
+}
+
+.geoTagLink:hover .geoTagIcon {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.geoTagLink:hover .locationMapLink {
+  color: #b8e94d;
+}
+
+@media (max-width: 600px) {
+  .geoTagIcon {
+    width: 32px;
+  }
+
+  .locationMapLink {
+    font-size: 0.78rem;
+  }
+}

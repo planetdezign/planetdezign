@@ -10,7 +10,7 @@ export default function About() {
       </div> */}
 
       <div className={styles.glow} aria-hidden="true" />
-      <div className={styles.orbit} aria-hidden="true" />
+      {/* <div className={styles.orbit} aria-hidden="true" /> */}
 
       <div className={styles.container}>
         {/* TOP INTRO */}
@@ -99,11 +99,7 @@ export default function About() {
 
             <div className={`${styles.word} ${styles.activeWord}`}>
               <small></small>
-
-              <span>
-                Repeat<span className={styles.greenDot}>.</span>
-              </span>
-
+<span>Repeat.</span>
               <i />
             </div>
           </div>
