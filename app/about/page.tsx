@@ -181,12 +181,7 @@ export default function AboutPage() {
       <section className={styles.hero}>
         <div className={styles.heroGrid} />
 
-        <div className={styles.heroSplash}>
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
+       
 
         <div className={styles.container}>
           <div className={styles.heroContent}>
@@ -379,19 +374,9 @@ export default function AboutPage() {
           EXPERIENCE / IMPACT
       ======================================== */}
 
-      <section className={styles.impact}>
-        <div
-          className={
-            styles.impactShape
-          }
-        />
-
-        <div className={styles.container}>
-          <div
-            className={
-              styles.impactHeader
-            }
-          >
+    <section className={styles.impact}>
+  <div className={styles.container}>
+    <div className={styles.impactHeader}>
             <div>
               <h2>
                 Experience built
@@ -531,36 +516,22 @@ export default function AboutPage() {
               styles.valuesList
             }
           >
-            {values.map((value) => (
-              <div
-                className={
-                  styles.value
-                }
-                key={value.number}
-              >
-                <div
-                  className={
-                    styles.valueBackground
-                  }
-                />
+           {values.map((value) => (
+  <div
+    className={styles.value}
+    key={value.number}
+  >
+    <span className={styles.valueNumber}>
+      {value.number}
+    </span>
 
-                <span
-                  
-                >
-                 
-                </span>
+    <h3>{value.title}</h3>
 
-                <h3>
-                  {value.title}
-                </h3>
+    <p>{value.text}</p>
 
-                <p>
-                  {value.text}
-                </p>
-
-                <i>✦</i>
-              </div>
-            ))}
+    <i>✦</i>
+  </div>
+))}
           </div>
 
           <div

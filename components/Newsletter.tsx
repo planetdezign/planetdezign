@@ -23,12 +23,9 @@ export default function Newsletter() {
     <section className={styles.newsletter}>
       <div className={styles.container}>
         <div className={styles.newsletterCard}>
-          {/* LEFT */}
-          <div className={styles.content}>
-            {/* <span className={styles.eyebrow}>
-              Stay connected
-            </span> */}
 
+          {/* LEFT CONTENT */}
+          <div className={styles.content}>
             <h2>
               Good ideas are
               <br />
@@ -41,7 +38,7 @@ export default function Newsletter() {
             </p>
           </div>
 
-          {/* RIGHT */}
+          {/* RIGHT FORM */}
           <div className={styles.formArea}>
             {!submitted ? (
               <form
