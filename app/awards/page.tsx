@@ -5,28 +5,29 @@ import { useEffect, useState } from "react";
 import styles from "./Awards.module.css";
 
 const awards = [
- "/awards/award3.JPG",
- "/awards/award4 (1).JPG",
+
  "/awards/award6.JPG",
  "/awards/award7.JPG",
  "/awards/award9.JPG",
  "/awards/award10.JPG",
+ "/awards/award13.JPG",
 "/awards/award11.JPG",
 "/awards/award12.JPG",
-"/awards/award13.JPG",
 "/awards/Awards_01.jpg",
 "/awards/Awards_02.jpg",
 "/awards/Awards_03.jpg",
 "/awards/Awards_05.jpg",
 "/awards/Awards_07.jpg",
 "/awards/first-line-pic-2-c.jpg",
-"/awards/planet-dezign-office-staff.jpg",
-"/awards/planet-dezign-office-staff4.jpg",
+
+
 "/awards/x2.jpg",
 "/awards/x4.jpg",
 "/awards/x10.JPG",
 "/awards/x12.JPG",
-"/awards/x15.jpg",
+ "/awards/award3.JPG",
+ "/awards/award4 (1).JPG",
+
 ];
 
 type AwardStory = {
