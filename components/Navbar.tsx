@@ -62,7 +62,14 @@ export default function Navbar() {
             Home
           </Link>
 
-          <div className={styles.dropdown}>
+         <div
+  className={styles.dropdown}
+  onMouseLeave={(event) => {
+    if (event.currentTarget.contains(document.activeElement)) {
+      (document.activeElement as HTMLElement).blur();
+    }
+  }}
+>
             <button
               type="button"
               className={styles.dropdownButton}
@@ -73,11 +80,17 @@ export default function Navbar() {
 
             <div className={styles.dropdownMenu}>
               <div className={styles.dropdownLinks}>
-                {services.map((service) => (
-                  <Link href={service.href} key={service.title}>
-                    <span>{service.title}</span>
-                  </Link>
-                ))}
+               {services.map((service) => (
+  <Link
+    href={service.href}
+    key={service.title}
+    onClick={(event) => {
+      event.currentTarget.blur();
+    }}
+  >
+    <span>{service.title}</span>
+  </Link>
+))}
               </div>
             </div>
           </div>

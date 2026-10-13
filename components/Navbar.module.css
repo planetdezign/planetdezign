@@ -215,9 +215,7 @@
 .dropdown:focus-within .dropdownMenu {
   opacity: 1;
   visibility: visible;
-
   pointer-events: auto;
-
   transform: translate(-50%, 0) scale(1);
 }
 
