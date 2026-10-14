@@ -25,8 +25,7 @@ type Project = {
 ======================================== */
 
 const projects: Project[] = [
-  
-    {
+  {
     id: "retail-displays",
     number: "01",
     title: "Retail Displays",
@@ -37,8 +36,7 @@ const projects: Project[] = [
     href: "/retail-displays",
     alt: "Retail display by Planet Dezign",
   },
-  
-    {
+  {
     id: "retail-projects",
     number: "03",
     title: "Retail Projects",
@@ -49,8 +47,6 @@ const projects: Project[] = [
     href: "/retail-projects",
     alt: "Retail environment by Planet Dezign",
   },
-
-  
   {
     id: "commercial-spaces",
     number: "04",
@@ -62,7 +58,7 @@ const projects: Project[] = [
     href: "/commercial-spaces",
     alt: "Commercial interior by Planet Dezign",
   },
-   {
+  {
     id: "signage-facade",
     number: "05",
     title: "Signage & Facade",
@@ -73,21 +69,18 @@ const projects: Project[] = [
     href: "/signage-facade",
     alt: "Signage project by Planet Dezign",
   },
-  
-{
-  id: "retail-projects-two",
-  number: "07",
-  title: "Retail Projects",
-  eyebrow: "Brand-led environments",
-  description:
-    "Spaces that transform brands into memorable experiences.",
-  src: "/retailproject/retail1.jpeg",
-  href: "/retail-projects",
-  alt: "Retail project by Planet Dezign",
-},
-  
+  {
+    id: "retail-projects-two",
+    number: "07",
+    title: "Retail Projects",
+    eyebrow: "Brand-led environments",
+    description:
+      "Spaces that transform brands into memorable experiences.",
+    src: "/retailproject/retail1.jpeg",
+    href: "/retail-projects",
+    alt: "Retail project by Planet Dezign",
+  },
 ];
-
 
 /* ========================================
    COMPONENT
@@ -136,7 +129,35 @@ export default function ImageGallery() {
     >
       <div className={styles.container}>
 
-        {/* IMAGE SLIDER */}
+        {/* ========================================
+            SECTION HEADER
+        ======================================== */}
+
+        <div className={styles.sectionHeader}>
+
+          <div className={styles.headerLeft}>
+           
+
+            <h2 className={styles.heading}>
+              Spaces that speak.
+              <br />
+              <span>Experiences that stay.</span>
+            </h2>
+          </div>
+
+          <div className={styles.headerRight}>
+            <p className={styles.description}>
+              From immersive retail environments to distinctive
+              brand spaces, explore how we bring ideas to life
+              through thoughtful design and execution.
+            </p>
+          </div>
+
+        </div>
+
+        {/* ========================================
+            IMAGE SLIDER
+        ======================================== */}
 
         <div className={styles.slider}>
           {projects.map((project, index) => {
@@ -154,6 +175,7 @@ export default function ImageGallery() {
                 aria-hidden={!isVisible}
               >
                 {isActive ? (
+
                   /* CENTER IMAGE - OPEN SERVICE PAGE */
 
                   <Link
@@ -170,7 +192,9 @@ export default function ImageGallery() {
                       priority={index === 0}
                     />
                   </Link>
+
                 ) : (
+
                   /* SIDE IMAGES - CHANGE SLIDE */
 
                   <button
@@ -192,13 +216,16 @@ export default function ImageGallery() {
                       className={styles.image}
                     />
                   </button>
+
                 )}
               </div>
             );
           })}
         </div>
 
-        {/* PROGRESS INDICATORS */}
+        {/* ========================================
+            PROGRESS INDICATORS
+        ======================================== */}
 
         <div className={styles.progress}>
           {projects.map((project, index) => (

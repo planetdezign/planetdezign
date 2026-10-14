@@ -46,25 +46,23 @@ export const servicePortfolios: ServicePortfolio[] = [
     slug: "retail-projects",
     label: "Retail Projects",
     images: imagePaths("retailproject", [
-      
-      "14oct2.jpeg",
-      "14oct3.jpeg",
-      "Retail Spaces 12.jpg",
+      "retail3.jpeg",
        "14oct1.jpeg",
+        "Retail Spaces 12.jpg",
+      "14oct2.jpeg",
       "Retail Spaces 04.jpg",
       "Retail Spaces 06.jpg",
       "Retail Spaces 08.jpg",
       "Retail Spaces 11.jpg",
-      "retail1.jpeg",
 "retail1.jpeg",
-"retail3.jpeg",
+
 "retailp1.jpeg",
 "retailp2.jpeg",
 "retailp3.jpeg",
 "retailp4.jpeg",
 "retailp5.jpeg",
 "retailp6.jpeg",
-"retail3.jpeg",
+
 "reatil2.jpeg"
       
      
@@ -148,11 +146,11 @@ export const servicePortfolios: ServicePortfolio[] = [
     slug: "retail-displays",
     label: "Retail Displays",
     images: imagePaths("retaildisplay", [
+       "Point of Purchase 05.jpg",
       "Point of Purchase 01.jpg",
       "Point of Purchase 02.jpg",
       "Point of Purchase 03.jpg",
       "Point of Purchase 04.jpg",
-      "Point of Purchase 05.jpg",
       "Point of Purchase 06.jpg",
       "Point of Purchase 07.jpg",
       "Point of Purchase 08.jpg",
@@ -263,27 +261,21 @@ export const servicePortfolios: ServicePortfolio[] = [
     slug: "kiosks",
     label: "Custom Kiosks",
     images: imagePaths("customkisok", [
-      "7f69619e-3189-430c-a8cc-45eb20d71ab3.jpg",
-    "14oct.png",
-
+       "7f69619e-3189-430c-a8cc-45eb20d71ab3.jpg",
+      "14oct.png",
       "Sony.jpg",
       "Sony (1).jpg",
       "Chandu.jpg",
-     
       "Crista (3).jpg",
-     
       "Tama.jpg",
-
       "Joy me.jpg",
-      
      "customk1.jpeg",
 "customk2.jpeg",
 "customk3.jpeg",
-
 "14oc.png",
 "customk1.jpeg",
 "customk2.jpeg",
-"customk3.jpeg",
+
 "customk.jpeg",
  "Pan Story (1).jpeg",
     ]),

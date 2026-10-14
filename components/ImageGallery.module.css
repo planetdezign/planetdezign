@@ -4,7 +4,7 @@
 
 .gallery {
   width: 100%;
-  padding: 55px 0 60px;
+  padding: 90px 0 70px;
   overflow: hidden;
   background: #f6f7f4;
 }
@@ -13,6 +13,83 @@
   position: relative;
   width: min(94%, 1400px);
   margin: 0 auto;
+}
+
+/* ========================================
+   SECTION HEADER
+======================================== */
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 60px;
+  margin-bottom: 65px;
+}
+
+/* ========================================
+   LEFT CONTENT
+======================================== */
+
+.headerLeft {
+  flex: 1;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-block;
+
+  margin-bottom: 22px;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+
+  color: #8bc500;
+}
+
+/* ========================================
+   HEADING
+======================================== */
+
+.heading {
+  margin: 0;
+
+  font-size: clamp(36px, 4.5vw, 64px);
+  font-weight: 500;
+
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+
+  color: #252c24;
+}
+
+.heading span {
+  color: #8a9486;
+  font-weight: 400;
+}
+
+/* ========================================
+   RIGHT CONTENT
+======================================== */
+
+.headerRight {
+  max-width: 350px;
+  flex-shrink: 0;
+
+  padding-bottom: 8px;
+}
+
+.description {
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 400;
+
+  line-height: 1.9;
+
+  color: #747d71;
 }
 
 /* ========================================
@@ -201,8 +278,26 @@
 ======================================== */
 
 @media (max-width: 1000px) {
+
   .gallery {
-    padding: 45px 0;
+    padding: 70px 0 55px;
+  }
+
+  .sectionHeader {
+    gap: 35px;
+    margin-bottom: 50px;
+  }
+
+  .heading {
+    font-size: clamp(34px, 4vw, 50px);
+  }
+
+  .headerRight {
+    max-width: 300px;
+  }
+
+  .description {
+    font-size: 14px;
   }
 
   .slider {
@@ -227,13 +322,48 @@
 ======================================== */
 
 @media (max-width: 700px) {
+
   .gallery {
-    padding: 35px 0 40px;
+    padding: 55px 0 45px;
   }
 
   .container {
     width: 94%;
   }
+
+  /* HEADER */
+
+  .sectionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 22px;
+    margin-bottom: 40px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    margin-bottom: 16px;
+  }
+
+  .heading {
+    font-size: clamp(32px, 8vw, 44px);
+
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+  }
+
+  .headerRight {
+    max-width: 100%;
+    padding-bottom: 0;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* SLIDER */
 
   .slider {
     height: 78vw;
@@ -257,6 +387,8 @@
     transform: translate(-145%, -50%) scale(0.88);
   }
 
+  /* PROGRESS */
+
   .progress {
     margin-top: 20px;
   }
@@ -271,12 +403,18 @@
 ======================================== */
 
 @media (max-width: 420px) {
+
   .gallery {
-    padding: 30px 0 35px;
+    padding: 45px 0 35px;
   }
 
   .slider {
     height: 78vw;
+  }
+
+  .heading {
+    font-size: 32px;
+    letter-spacing: -1px;
   }
 }
 
@@ -291,7 +429,12 @@
   outline-offset: 3px;
 }
 
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
 @media (prefers-reduced-motion: reduce) {
+
   .slide,
   .image,
   .progressItem span {
