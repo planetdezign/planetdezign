@@ -183,8 +183,6 @@ export const servicePortfolios: ServicePortfolio[] = [
       "Point of Purchase 33.jpg",
       "Point of Purchase 34.jpg",
       "Point of Purchase 35.jpg",
-       "Castrol.jpg",
-      
     ]),
     eyebrow: "Point-of-purchase design",
     heading: "Displays that make",
