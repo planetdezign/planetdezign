@@ -806,52 +806,146 @@
 }
 
 /* ========================================
-   FINAL STATEMENT
+   LIFE AT PLANET DEZIGN
 ======================================== */
 
 .finalStatement {
-  margin-top: clamp(
-    50px,
-    5vw,
-    75px
-  );
-
-  padding-top: clamp(
-    32px,
-    3.5vw,
-    48px
-  );
+  margin-top: clamp(55px, 6vw, 90px);
+  padding-top: clamp(45px, 5vw, 70px);
 
   display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(40px, 6vw, 90px);
 
-  grid-template-columns:
-    0.4fr 1.2fr 0.4fr;
+  align-items: center;
 
-  gap: 50px;
-
-  align-items: start;
-
-  border-top:
-    1px solid #d7dcd4;
+  border-top: 1px solid #d7dcd4;
 }
 
-.finalStatement > p {
-  max-width: 650px;
+/* CONTENT */
 
+.lifeContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.lifeLabel {
+  margin-bottom: 25px;
+
+  color: #7ca900;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.lifeContent h3 {
   margin: 0;
 
-  color: #515750;
+  color: #50554f;
 
   font-family: var(--font-display);
+  font-size: clamp(40px, 4.5vw, 68px);
+  font-weight: 550;
+  letter-spacing: -0.065em;
+  line-height: 0.95;
+}
 
-  font-size: clamp(
-    25px,
-    3vw,
-    42px
-  );
+.lifeContent h3 em {
+  color: var(--green);
+  font-style: normal;
+}
 
-  line-height: 1.12;
-  letter-spacing: -0.04em;
+.lifeContent p {
+  max-width: 470px;
+  margin: 28px 0 0;
+
+  color: #737a71;
+
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.85;
+}
+
+/* IMAGE */
+
+.lifeImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+
+  overflow: hidden;
+  background: #e4e8e1;
+}
+
+.lifeImage img {
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.8s ease;
+}
+
+.lifeImage:hover img {
+  transform: scale(1.04);
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1000px) {
+  .finalStatement {
+    gap: 35px;
+  }
+
+  .lifeContent h3 {
+    font-size: clamp(38px, 5vw, 55px);
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+  .finalStatement {
+    grid-template-columns: 1fr;
+    gap: 30px;
+
+    margin-top: 55px;
+    padding-top: 40px;
+  }
+
+  .lifeLabel {
+    margin-bottom: 18px;
+  }
+
+  .lifeContent h3 {
+    font-size: clamp(42px, 10vw, 58px);
+  }
+
+  .lifeContent p {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+
+  .lifeImage {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 450px) {
+  .lifeContent h3 {
+    font-size: 42px;
+  }
+
+  .lifeImage {
+    aspect-ratio: 1 / 1;
+  }
 }
 
 /* ========================================

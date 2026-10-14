@@ -1,615 +1,266 @@
-/* =========================================================
+/* ========================================
    HERO
-========================================================= */
+======================================== */
 
 .hero {
+  width: 100%;
+  background: #f2f4ed;
+}
+
+/* ========================================
+   FULL HERO IMAGE
+======================================== */
+
+.heroVisual {
   position: relative;
   width: 100%;
-  height: clamp(540px, 72vh, 720px);
-  min-height: 540px;
-
+  height: clamp(420px, 65vh, 720px);
   overflow: hidden;
-
-  background: #1f241f;
-  color: #ffffff;
-
-  isolation: isolate;
-}
-
-
-/* =========================================================
-   BACKGROUND SLIDER
-========================================================= */
-
-.slides {
-  position: absolute;
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  z-index: 0;
-
-  overflow: hidden;
-
   background: #1f241f;
 }
 
-
+.slides,
 .slide {
   position: absolute;
   inset: 0;
-
   width: 100%;
   height: 100%;
-
-  opacity: 0;
-
-  pointer-events: none;
-
-  transition: opacity 1s ease;
 }
 
+.slide {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
 
 .activeSlide {
   opacity: 1;
   z-index: 1;
 }
 
-
-/* =========================================================
-   BACKGROUND IMAGE
-
-   cover = image always fills entire hero
-========================================================= */
-
 .heroImage {
-  width: 100% !important;
-  height: 100% !important;
-
-  object-fit: cover !important;
-  object-position: center center;
-
-  transform: none !important;
+  object-fit: cover;
+  object-position: center;
 }
 
+/* ========================================
+   SLIDER PROGRESS
+======================================== */
 
-/* =========================================================
-   OVERLAYS
-========================================================= */
-
-.imageShade {
+.progress {
   position: absolute;
-  inset: 0;
+  z-index: 5;
+  right: 4%;
+  bottom: 25px;
 
-  z-index: 2;
-
-  pointer-events: none;
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(14, 19, 15, 0.86) 0%,
-      rgba(14, 19, 15, 0.68) 24%,
-      rgba(14, 19, 15, 0.35) 43%,
-      rgba(14, 19, 15, 0.08) 68%,
-      transparent 100%
-    ),
-    linear-gradient(
-      0deg,
-      rgba(10, 14, 11, 0.2) 0%,
-      transparent 40%
-    );
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-
-.imageTint {
-  position: absolute;
-  inset: 0;
-
-  z-index: 3;
-
-  pointer-events: none;
-
-  background: linear-gradient(
-    90deg,
-    rgba(81, 112, 45, 0.11),
-    transparent 50%
-  );
+.progress button {
+  width: 25px;
+  height: 3px;
+  padding: 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
 }
 
+.progress .activeProgress {
+  width: 50px;
+  background: #a9d53d;
+}
 
-/* =========================================================
-   CONTENT CONTAINER
-========================================================= */
+/* ========================================
+   CONTENT BAND
+======================================== */
+
+.contentBand {
+  width: 100%;
+  background: #E5E4E2;
+  color: #ffffff;
+}
 
 .container {
-  position: relative;
-
-  z-index: 5;
-
   width: min(92%, 1400px);
-  height: 100%;
-
   margin: 0 auto;
 
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+
+  padding: 32px 0;
 }
 
+/* LEFT CONTENT */
 
-/* =========================================================
-   CONTENT
-========================================================= */
-
-.content {
-  width: min(650px, 54%);
+.textContent {
+  flex: 1;
+  min-width: 0;
 }
 
-
-/* =========================================================
-   HEADING
-========================================================= */
-
-.content h1 {
+.textContent h1 {
   margin: 0;
-
-  color: #ffffff;
-
+  color: #343a35;
   font-family: var(--font-display);
-
-  font-size: clamp(62px, 6.3vw, 100px);
+  font-size: clamp(30px, 3.2vw, 48px);
   font-weight: 500;
-
-  line-height: 0.9;
-
-  letter-spacing: -0.06em;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
 }
 
-
-.content h1 em {
-  color: #b5db5c;
-
-  font-weight: 500;
+.textContent h1 em {
+  color: #7ca900;
   font-style: normal;
+  font-weight: 500;
 }
-
-
-/* =========================================================
-   DESCRIPTION
-========================================================= */
 
 .description {
-  max-width: 470px;
-
-  margin: 28px 0 0;
-
-  color: rgba(255, 255, 255, 0.82);
-
-  font-size: 14px;
-
-  line-height: 1.7;
+  max-width: 650px;
+  margin: 10px 0 0;
+  color: #707570;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
-
-/* =========================================================
-   BUTTONS
-========================================================= */
+/* RIGHT BUTTONS */
 
 .actions {
-  margin-top: 30px;
-
   display: flex;
   align-items: center;
-
   gap: 12px;
+  flex-shrink: 0;
 }
 
-
-/* =========================================================
-   PRIMARY BUTTON
-========================================================= */
-
-.primaryButton {
-  height: 48px;
-
-  padding: 0 21px;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 999px;
-
-  background: #ffffff;
-
-  color: #20251f;
-
-  text-decoration: none;
-
-  font-size: 10px;
-  font-weight: 700;
-
-  letter-spacing: 0.04em;
-
-  transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    transform 0.3s ease;
-}
-
-
-.primaryButton:hover {
-  background: #8bc500;
-
-  color: #ffffff;
-
-  transform: translateY(-2px);
-}
-
-
-/* =========================================================
-   SECONDARY BUTTON
-========================================================= */
-
+.primaryButton,
 .secondaryButton {
-  height: 48px;
-
+  height: 44px;
   padding: 0 22px;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  border: 1px solid rgba(255, 255, 255, 0.48);
-
-  border-radius: 999px;
-
-  background: rgba(15, 20, 16, 0.18);
-
-  color: #ffffff;
-
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-
+  border-radius: 100px;
   text-decoration: none;
 
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
 
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.primaryButton {
+  background: #424b42;
+  color: #ffffff;
 }
 
+.primaryButton:hover {
+  background: #7ca900;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.secondaryButton {
+  background: transparent;
+  border: 1px solid #bfc5bd;
+  color: #424b42;
+}
 
 .secondaryButton:hover {
-  border-color: #ffffff;
-
-  background: rgba(255, 255, 255, 0.14);
+  background: #e4e6e1;
+  color: #343a35;
 }
 
-
-/* =========================================================
-   SLIDE PROGRESS
-========================================================= */
-
-.progress {
-  position: absolute;
-
-  z-index: 6;
-
-  right: 4%;
-  bottom: 28px;
-
-  display: flex;
-  align-items: center;
-
-  gap: 6px;
-}
-
-
-.progress button {
-  width: 25px;
-  height: 3px;
-
-  padding: 0;
-
-  display: block;
-
-  border: 0;
-
-  background: rgba(255, 255, 255, 0.35);
-
-  cursor: pointer;
-
-  transition:
-    width 0.4s ease,
-    background 0.4s ease;
-}
-
-
-.progress .activeProgress {
-  width: 50px;
-
-  background: #a9d53d;
-}
-
-
-/* =========================================================
-   LARGE DESKTOP
-========================================================= */
-
-@media (min-width: 1500px) {
-  .hero {
-    height: 720px;
-  }
-
-  .container {
-    width: min(90%, 1500px);
-  }
-}
-
-
-/* =========================================================
+/* ========================================
    TABLET
-========================================================= */
+======================================== */
 
 @media (max-width: 1000px) {
-  .hero {
-    height: 620px;
-    min-height: 620px;
+  .heroVisual {
+    height: 520px;
   }
-
 
   .container {
-    width: 90%;
+    gap: 25px;
   }
 
-
-  .content {
-    width: min(620px, 70%);
-  }
-
-
-  .content h1 {
-    font-size: clamp(60px, 8vw, 82px);
-  }
-
-
-  /*
-   * IMPORTANT:
-   * Keep cover so background fills full hero.
-   */
-  .heroImage {
-    object-fit: cover !important;
-    object-position: center center;
-  }
-
-
-  .imageShade {
-    background:
-      linear-gradient(
-        90deg,
-        rgba(14, 19, 15, 0.87) 0%,
-        rgba(14, 19, 15, 0.68) 42%,
-        rgba(14, 19, 15, 0.16) 75%,
-        transparent 100%
-      ),
-      linear-gradient(
-        0deg,
-        rgba(10, 14, 11, 0.22),
-        transparent 55%
-      );
+  .textContent h1 {
+    font-size: clamp(30px, 4vw, 42px);
   }
 }
 
-
-/* =========================================================
+/* ========================================
    MOBILE
-========================================================= */
+======================================== */
 
 @media (max-width: 700px) {
-  .hero {
-    height: 600px;
-    min-height: 600px;
+  .heroVisual {
+    height: 420px;
   }
-
-
-  .slides,
-  .slide {
-    width: 100%;
-    height: 100%;
-  }
-
-
-  /*
-   * THIS FIXES YOUR MAIN ISSUE.
-   *
-   * Do not use contain here.
-   * Cover fills the complete hero section.
-   */
-  .heroImage {
-    width: 100% !important;
-    height: 100% !important;
-
-    object-fit: cover !important;
-
-    /*
-     * Slightly right of center often works better
-     * for wide project photography on mobile.
-     */
-    object-position: 55% center;
-  }
-
 
   .container {
     width: 88%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 28px 0;
   }
 
-
-  .imageShade {
-    background:
-      linear-gradient(
-        90deg,
-        rgba(12, 17, 13, 0.78) 0%,
-        rgba(12, 17, 13, 0.56) 48%,
-        rgba(12, 17, 13, 0.3) 100%
-      ),
-      linear-gradient(
-        0deg,
-        rgba(10, 14, 11, 0.4) 0%,
-        transparent 65%
-      );
+  .textContent h1 {
+    font-size: clamp(28px, 7vw, 38px);
   }
-
-
-  .imageTint {
-    background: rgba(40, 58, 30, 0.08);
-  }
-
-
-  .content {
-    width: 100%;
-  }
-
-
-  .content h1 {
-    max-width: 560px;
-
-    font-size: clamp(50px, 14vw, 72px);
-
-    line-height: 0.93;
-  }
-
 
   .description {
-    max-width: 390px;
-
-    margin-top: 22px;
-
     font-size: 12px;
-
-    line-height: 1.65;
   }
-
 
   .actions {
-    margin-top: 25px;
+    width: 100%;
   }
-
 
   .primaryButton,
   .secondaryButton {
-    height: 44px;
-
-    font-size: 9px;
+    height: 42px;
+    font-size: 10px;
   }
-
-
-  .primaryButton {
-    padding: 0 17px;
-  }
-
-
-  .secondaryButton {
-    padding: 0 18px;
-  }
-
 
   .progress {
     right: 6%;
-    bottom: 20px;
-  }
-
-
-  .progress button {
-    width: 18px;
-  }
-
-
-  .progress .activeProgress {
-    width: 36px;
-  }
-}
-
-
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
-
-@media (max-width: 430px) {
-  .hero {
-    height: 560px;
-    min-height: 560px;
-  }
-
-
-  .heroImage {
-    object-fit: cover !important;
-    object-position: center center;
-  }
-
-
-  .container {
-    width: 88%;
-  }
-
-
-  .content h1 {
-    font-size: clamp(44px, 13vw, 58px);
-  }
-
-
-  .description {
-    max-width: 330px;
-
-    font-size: 11px;
-  }
-
-
-  .secondaryButton {
-    display: none;
-  }
-
-
-  .progress {
     bottom: 18px;
   }
 }
 
+/* ========================================
+   SMALL MOBILE
+======================================== */
 
-/* =========================================================
-   VERY SMALL MOBILE
-========================================================= */
-
-@media (max-width: 360px) {
-  .hero {
-    height: 540px;
-    min-height: 540px;
+@media (max-width: 430px) {
+  .heroVisual {
+    height: 350px;
   }
 
-
-  .content h1 {
-    font-size: 43px;
+  .container {
+    padding: 25px 0;
   }
 
+  .textContent h1 {
+    font-size: 28px;
+  }
 
-  .description {
-    max-width: 290px;
+  .actions {
+    flex-wrap: wrap;
   }
 }
-
-
-/* =========================================================
-   REDUCED MOTION
-========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .slide,
+  .progress button,
   .primaryButton,
-  .secondaryButton,
-  .progress button {
+  .secondaryButton {
     transition: none;
   }
 }
+

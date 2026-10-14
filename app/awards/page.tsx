@@ -5,88 +5,131 @@ import { useEffect, useState } from "react";
 import styles from "./Awards.module.css";
 
 const awards = [
-
- "/awards/award6.JPG",
- "/awards/award7.JPG",
- "/awards/award9.JPG",
- "/awards/award10.JPG",
- "/awards/award13.JPG",
-"/awards/award11.JPG",
-"/awards/award12.JPG",
-"/awards/Awards_01.jpg",
-"/awards/Awards_02.jpg",
-"/awards/Awards_03.jpg",
-"/awards/Awards_05.jpg",
-"/awards/Awards_07.jpg",
-"/awards/first-line-pic-2-c.jpg",
-
-
-"/awards/x2.jpg",
-"/awards/x4.jpg",
-"/awards/x10.JPG",
-"/awards/x12.JPG",
- "/awards/award3.JPG",
- "/awards/award4 (1).JPG",
+ "/awards/image1.JPG",
+ "/awards/image2.JPG",
+ "/awards/image3.jpg",
+ "/awards/image4.JPG",
+ "/awards/image5.JPG",
+ "/awards/image6.jpg",
+ "/awards/image7.jpeg",
+ "/awards/image8.jpeg",
+ "/awards/image9.jpeg",
+ "/awards/image10.jpeg",
+ "/awards/image11.JPG",
+ "/awards/image12.JPG",
+ "/awards/image13.jpg",
+ "/awards/image14.jpeg",
+ "/awards/image15.jpg",
+ "/awards/image16.JPG",
+ "/awards/image17.jpeg",
+ "/awards/image18.jpg",
+ "/awards/image19.jpg",
+ "/awards/image20.JPG",
+ "/awards/image21.JPG",
+ "/awards/image22.jpg",
+ "/awards/image23.JPG",
+ "/awards/image24.jpg",
+ "/awards/image25.JPG",
+ "/awards/image26.JPG",
+ "/awards/image27.jpeg",
+ "/awards/image28.jpg",
 
 ];
 
 type AwardStory = {
   title: string;
   text: string;
-  imageIndexes: [number, number];
+  imageIndexes: number[];
 };
 
-const awardStories: AwardStory[] = [
+const awardContent = [
   {
     title: "Ideas that earned recognition.",
     text:
       "Our work has been recognised across retail, experiential design and visual merchandising — celebrating the thinking, craft and collaboration behind every project.",
-    imageIndexes: [0, 1],
   },
   {
     title: "Designed to make an impact.",
     text:
       "From Gold and Silver honours to Display of the Year trophies, our work continues to be recognised for turning strong ideas into memorable physical experiences.",
-    imageIndexes: [2, 3],
   },
   {
     title: "Recognition built over time.",
     text:
       "For more than two decades, Planet Dezign has partnered with brands to create environments that connect with people and strengthen brand presence.",
-    imageIndexes: [4, 5],
   },
   {
     title: "The work always comes first.",
     text:
       "Awards are meaningful milestones, but what matters most is creating thoughtful spaces, displays and experiences that perform in the real world.",
-    imageIndexes: [6, 7],
   },
   {
     title: "Craft that stands out.",
     text:
       "Every recognition reflects a close attention to detail, from the first idea to the final material, finish and installation.",
-    imageIndexes: [8, 9],
   },
   {
     title: "Made to be experienced.",
     text:
       "The strongest work creates a feeling people can see, touch and remember long after they leave the space.",
-    imageIndexes: [10, 11],
   },
   {
     title: "Better work, together.",
     text:
       "Recognition is shared with the clients, collaborators and makers who bring every ambitious project to life.",
-    imageIndexes: [12, 13],
   },
   {
     title: "Momentum for what comes next.",
     text:
       "Each milestone keeps us focused on the next opportunity to create physical experiences that matter.",
-    imageIndexes: [14, 15],
+  },
+
+  // NEW CONTENT BLOCKS
+
+  {
+    title: "Celebrating creative excellence.",
+    text:
+      "Every achievement represents our commitment to creative thinking, innovative solutions and delivering experiences that leave a lasting impression.",
+  },
+  {
+    title: "Where vision meets execution.",
+    text:
+      "From concept development to final installation, our recognised projects demonstrate the power of combining creativity, precision and craftsmanship.",
+  },
+  {
+    title: "Pushing boundaries in design.",
+    text:
+      "We continue to explore new possibilities in retail environments, branded spaces and visual communication, creating work that challenges conventions.",
+  },
+  {
+    title: "A legacy of meaningful work.",
+    text:
+      "Our journey is shaped by years of collaboration, creative exploration and a shared passion for transforming ideas into exceptional physical experiences.",
+  },
+  {
+    title: "Inspired by what lies ahead.",
+    text:
+      "Every milestone strengthens our ambition to keep evolving, experimenting and creating distinctive experiences for the brands we work with.",
   },
 ];
 
+// Automatically create one content block for every 2 images
+
+const awardStories: AwardStory[] = Array.from(
+  { length: Math.ceil(awards.length / 2) },
+  (_, index) => ({
+    title:
+      awardContent[index % awardContent.length].title,
+
+    text:
+      awardContent[index % awardContent.length].text,
+
+    imageIndexes: [
+      index * 2,
+      index * 2 + 1,
+    ].filter((imageIndex) => imageIndex < awards.length),
+  })
+);
 export default function AwardsPage() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 

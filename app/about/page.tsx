@@ -260,7 +260,7 @@ export default function AboutPage() {
               }
             >
               <Image
-                src="/images/abouthero3.png"
+                src="/images/aboutteam.jpeg"
                 alt="Planet Dezign design and execution"
                 fill
                 sizes="(max-width: 800px) 100vw, 50vw"
@@ -534,23 +534,40 @@ export default function AboutPage() {
 ))}
           </div>
 
-          <div
-            className={
-              styles.finalStatement
-            }
-          >
-            <span />
+          {/* ========================================
+    LIFE AT PLANET DEZIGN
+======================================== */}
 
-            <p>
-              To reshape the retail
-              landscape by creating
-              meaningful brand
-              experiences that connect
-              with consumers, strengthen
-              brand identity and deliver
-              lasting business impact.
-            </p>
-          </div>
+<div className={styles.finalStatement}>
+  <div className={styles.lifeContent}>
+    
+
+    <h3>
+      Creativity doesn&apos;t
+      <br />
+      stop at <em>work.</em>
+    </h3>
+
+    <p>
+      At Planet Dezign, we believe great ideas grow
+      in a workplace filled with creativity, laughter
+      and shared experiences. From Halloween
+      celebrations and themed dress-ups to fun
+      activities and team moments, we love finding
+      reasons to come together, celebrate and make
+      memories beyond our projects.
+    </p>
+  </div>
+
+  <div className={styles.lifeImage}>
+    <Image
+      src="/images/abouthalloween.jpeg"
+      alt="Halloween celebrations and team activities at Planet Dezign"
+      fill
+      sizes="(max-width: 700px) 90vw, 50vw"
+    />
+  </div>
+</div>
         </div>
       </section>
     </main>
