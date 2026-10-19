@@ -22,7 +22,7 @@ const awards = [
  "/awards/image15.jpg",
  "/awards/image16.JPG",
  "/awards/image17.jpeg",
- "/awards/image18.jpg",
+ "/awards/image18.jpeg",
  "/awards/image19.jpg",
  "/awards/image20.JPG",
  "/awards/image21.JPG",
@@ -31,7 +31,7 @@ const awards = [
  "/awards/image24.jpg",
  "/awards/image25.JPG",
  "/awards/image26.JPG",
- "/awards/image27.jpeg",
+ "/awards/image27.jpg",
  "/awards/image28.jpg",
 
 ];

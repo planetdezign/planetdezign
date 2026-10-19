@@ -359,13 +359,13 @@ const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
               <div className={styles.detail}>
                 <span className={styles.detailNumber}></span>
 
-                <div>
+                {/* <div>
                   <span className={styles.detailLabel}>Call</span>
 
                   <a href="tel:+910000000000">
                     +91 00000 00000
                   </a>
-                </div>
+                </div> */}
 
               </div>
             </div>
