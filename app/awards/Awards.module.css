@@ -1,0 +1,1534 @@
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page {
+  overflow: hidden;
+
+  background: #f7f8f5;
+  color: #4c514b;
+}
+
+
+.container {
+  position: relative;
+
+  width: min(92%, 1400px);
+
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   HERO
+   COMPACT — NO HUGE EMPTY SPACE
+========================================================= */
+
+.hero {
+  position: relative;
+
+  min-height: 500px;
+
+  padding: 85px 0 55px;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  background: #f3f5f0;
+}
+
+
+/* =========================================================
+   HERO GRID
+========================================================= */
+
+.heroGrid {
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(82, 91, 79, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(82, 91, 79, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 72px 72px;
+
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent,
+      black 25%,
+      black 100%
+    );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HERO TOP
+========================================================= */
+
+.heroTop {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  top: -48px;
+
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  color: #747b72;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.17em;
+
+  text-transform: uppercase;
+}
+
+
+.eyebrow i {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--green);
+
+  box-shadow:
+    0 0 0 5px rgba(139, 197, 0, 0.1);
+}
+
+
+.pageNumber {
+  color: #969c94;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   HERO CONTENT
+========================================================= */
+
+.heroContent {
+  position: relative;
+
+  z-index: 5;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    minmax(280px, 0.6fr);
+
+  align-items: end;
+
+  gap: clamp(60px, 8vw, 130px);
+}
+
+
+.smallTitle {
+  display: block;
+
+  margin-bottom: 17px;
+
+  color: #858b83;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+}
+
+
+.heroContent h1 {
+  margin: 0;
+
+  color: #4d524c;
+
+  font-family: var(--font-display);
+
+  font-size: clamp(72px, 8.2vw, 125px);
+  font-weight: 600;
+
+  line-height: 0.8;
+
+  letter-spacing: -0.075em;
+}
+
+
+.heroContent h1 span {
+  color: var(--green);
+}
+
+
+/* =========================================================
+   HERO COPY
+========================================================= */
+
+.heroCopy {
+  padding-bottom: 3px;
+}
+
+
+.heroCopy > p {
+  max-width: 340px;
+
+  margin: 0;
+
+  color: #70766e;
+
+  font-size: 12px;
+
+  line-height: 1.75;
+}
+
+
+.heroMeta {
+  margin-top: 27px;
+  padding-top: 18px;
+
+  display: flex;
+  align-items: flex-end;
+
+  gap: 15px;
+
+  border-top: 1px solid #d7dcd4;
+}
+
+
+.heroMeta strong {
+  color: var(--green);
+
+  font-family: var(--font-display);
+
+  font-size: 48px;
+  font-weight: 600;
+
+  line-height: 0.75;
+
+  letter-spacing: -0.06em;
+}
+
+
+.heroMeta span {
+  color: #7d837b;
+
+  font-size: 7px;
+  font-weight: 800;
+
+  line-height: 1.45;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   HERO DECORATION
+========================================================= */
+
+.heroShape {
+  position: absolute;
+
+  right: 5%;
+  top: 7%;
+
+  width: 210px;
+  height: 210px;
+
+  pointer-events: none;
+}
+
+
+.heroShape > span {
+  position: absolute;
+
+  inset: 20px;
+
+  border-radius:
+    42% 58% 68% 32% /
+    62% 39% 61% 38%;
+
+  background: rgba(139, 197, 0, 0.07);
+
+  transform: rotate(18deg);
+}
+
+
+.heroShape > i {
+  position: absolute;
+
+  right: 5px;
+  top: 20px;
+
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+
+  background: var(--green);
+}
+
+
+/* =========================================================
+   GALLERY
+========================================================= */
+
+.gallery {
+  padding: 65px 0 75px;
+
+  background: #f8f9f6;
+}
+
+
+/* =========================================================
+   GALLERY HEADER
+========================================================= */
+
+.galleryHeader {
+  margin-bottom: 38px;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(260px, 0.5fr);
+
+  align-items: end;
+
+  gap: clamp(50px, 8vw, 120px);
+}
+
+
+.galleryHeader > div > span {
+  display: block;
+
+  margin-bottom: 15px;
+
+  color: #8a9088;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.16em;
+
+  text-transform: uppercase;
+}
+
+
+.galleryHeader h2 {
+  margin: 0;
+
+  color: #50554f;
+
+  font-family: var(--font-display);
+
+  font-size: clamp(50px, 5.5vw, 82px);
+  font-weight: 600;
+
+  line-height: 0.86;
+
+  letter-spacing: -0.065em;
+}
+
+
+.galleryHeader h2 em {
+  color: var(--green);
+
+  font-style: normal;
+}
+
+
+.galleryHeader > p {
+  max-width: 350px;
+
+  margin: 0;
+
+  color: #747a72;
+
+  font-size: 12px;
+
+  line-height: 1.75;
+}
+
+
+/* =========================================================
+   ZIG-ZAG GRID
+
+   Every row has 3 cells:
+   image + image + text
+   text + image + image
+========================================================= */
+
+.galleryGrid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  grid-auto-rows: 390px;
+
+  gap: 12px;
+}
+
+
+/* =========================================================
+   AWARD IMAGE
+========================================================= */
+
+.award {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  border: 0;
+  border-radius: 3px;
+
+  background: #e5e9e2;
+
+  cursor: pointer;
+}
+
+
+.award img {
+  object-fit: cover;
+
+  transition:
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.45s ease;
+}
+
+
+.imageShade {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(40, 48, 38, 0.26),
+      transparent 45%
+    );
+
+  opacity: 0.45;
+
+  transition: opacity 0.4s ease;
+}
+
+
+/* =========================================================
+   IMAGE NUMBER
+========================================================= */
+
+.imageNumber {
+  position: absolute;
+
+  z-index: 3;
+
+  left: 15px;
+  top: 15px;
+
+  width: 31px;
+  height: 31px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+
+  background: rgba(248, 249, 246, 0.82);
+
+  color: #686f66;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  font-size: 7px;
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   VIEW
+========================================================= */
+
+.view {
+  position: absolute;
+
+  z-index: 3;
+
+  left: 50%;
+  top: 50%;
+
+  width: 82px;
+  height: 82px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  border-radius: 50%;
+
+  background: var(--green);
+
+  color: #ffffff;
+
+  opacity: 0;
+
+  transform:
+    translate(-50%, -45%)
+    scale(0.7);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+.view span {
+  font-size: 7px;
+  font-weight: 800;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+}
+
+
+.view i {
+  font-size: 16px;
+  font-style: normal;
+}
+
+
+/* =========================================================
+   IMAGE HOVER
+========================================================= */
+
+.award:hover img {
+  transform: scale(1.045);
+}
+
+
+.award:hover .imageShade {
+  opacity: 0.15;
+}
+
+
+.award:hover .view {
+  opacity: 1;
+
+  transform:
+    translate(-50%, -50%)
+    scale(1);
+}
+
+
+/* =========================================================
+   TEXT CARD
+========================================================= */
+
+.textCard {
+  position: relative;
+
+  height: 100%;
+
+  padding: 27px 28px;
+
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #e9ede5;
+
+  border: 1px solid #d9ded5;
+}
+
+
+/* Organic background shape */
+
+.textCard::before {
+  content: "";
+
+  position: absolute;
+
+  right: -75px;
+  top: -90px;
+
+  width: 220px;
+  height: 220px;
+
+  border-radius:
+    59% 41% 66% 34% /
+    38% 62% 41% 59%;
+
+  background: rgba(139, 197, 0, 0.08);
+
+  transform: rotate(25deg);
+}
+
+
+.textCard:nth-child(6n + 4) {
+  background: #f0f3eb;
+}
+
+
+.textCardTop {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.textCardTop span {
+  color: #92988f;
+
+  font-size: 7px;
+  font-weight: 800;
+
+  letter-spacing: 0.13em;
+}
+
+
+.textCardTop i {
+  color: var(--green);
+
+  font-size: 11px;
+  font-style: normal;
+}
+
+
+/* =========================================================
+   TEXT CARD CONTENT
+========================================================= */
+
+.textCardContent {
+  position: relative;
+
+  z-index: 2;
+
+  margin-top: auto;
+}
+
+
+.stat {
+  margin-bottom: 20px;
+
+  display: flex;
+  align-items: flex-end;
+
+  gap: 12px;
+}
+
+
+.stat strong {
+  color: var(--green);
+
+  font-family: var(--font-display);
+
+  font-size: clamp(50px, 5vw, 75px);
+  font-weight: 600;
+
+  line-height: 0.7;
+
+  letter-spacing: -0.07em;
+}
+
+
+.stat span {
+  padding-bottom: 1px;
+
+  color: #858b83;
+
+  font-size: 7px;
+  font-weight: 800;
+
+  line-height: 1.35;
+
+  letter-spacing: 0.11em;
+
+  text-transform: uppercase;
+}
+
+
+.textCard h3 {
+  max-width: 330px;
+
+  margin: 0;
+
+  color: #555b54;
+
+  font-family: var(--font-display);
+
+  font-size: clamp(30px, 2.7vw, 42px);
+  font-weight: 600;
+
+  line-height: 0.95;
+
+  letter-spacing: -0.05em;
+}
+
+
+.textCard p {
+  max-width: 340px;
+
+  margin: 14px 0 0;
+
+  color: #7b8179;
+
+  font-size: 10px;
+
+  line-height: 1.65;
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.cta {
+  padding: 60px 0;
+
+  background: #e8ece5;
+
+  border-top: 1px solid #d6dbd3;
+}
+
+
+.cta .container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 60px;
+}
+
+
+.ctaContent > span {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: #838981;
+
+  font-size: 7px;
+  font-weight: 800;
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+}
+
+
+.ctaContent h2 {
+  margin: 0;
+
+  color: #535953;
+
+  font-family: var(--font-display);
+
+  font-size: clamp(46px, 5vw, 76px);
+  font-weight: 600;
+
+  line-height: 0.88;
+
+  letter-spacing: -0.06em;
+}
+
+
+/* =========================================================
+   CTA LINK
+========================================================= */
+
+.ctaLink {
+  min-width: 155px;
+
+  padding: 15px 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-bottom: 1px solid #bfc7ba;
+
+  color: #565d54;
+
+  text-decoration: none;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.11em;
+
+  text-transform: uppercase;
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+
+.ctaLink:hover {
+  border-color: var(--green);
+
+  color: var(--green);
+}
+
+
+/* =========================================================
+   LIGHTBOX
+========================================================= */
+
+.lightbox {
+  position: fixed;
+
+  z-index: 9999;
+
+  inset: 0;
+
+  padding: 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(235, 239, 231, 0.97);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  animation: lightboxIn 0.3s ease;
+}
+
+
+/* =========================================================
+   LIGHTBOX TOP
+========================================================= */
+
+.lightboxTop {
+  position: absolute;
+
+  left: 35px;
+  right: 35px;
+  top: 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.lightboxTop > div {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  color: #777d75;
+
+  font-size: 8px;
+  font-weight: 800;
+}
+
+
+.lightboxTop > div span:first-child {
+  color: #7eae00;
+}
+
+
+.lightboxTop > div i {
+  color: #b0b6ad;
+
+  font-style: normal;
+}
+
+
+/* =========================================================
+   CLOSE
+========================================================= */
+
+.close {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #686f66;
+
+  cursor: pointer;
+}
+
+
+.close > span {
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+}
+
+
+.close i {
+  width: 37px;
+  height: 37px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #cbd1c8;
+  border-radius: 50%;
+
+  background: #f7f8f5;
+
+  color: #646b62;
+
+  font-size: 22px;
+  font-style: normal;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+.close:hover i {
+  border-color: var(--green);
+
+  background: var(--green);
+
+  color: #ffffff;
+
+  transform: rotate(90deg);
+}
+
+
+/* =========================================================
+   LIGHTBOX IMAGE
+========================================================= */
+
+.lightboxImage {
+  position: relative;
+
+  width: min(78vw, 1100px);
+  height: min(76vh, 800px);
+
+  background: #e5e9e2;
+
+  box-shadow:
+    0 30px 90px rgba(73, 82, 69, 0.14);
+}
+
+
+.lightboxImage img {
+  object-fit: contain;
+}
+
+
+/* =========================================================
+   LIGHTBOX CAPTION
+========================================================= */
+
+.lightboxCaption {
+  position: absolute;
+
+  left: 50%;
+  bottom: 20px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  transform: translateX(-50%);
+
+  white-space: nowrap;
+}
+
+
+.lightboxCaption span {
+  color: #979d95;
+
+  font-size: 7px;
+  font-weight: 800;
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+}
+
+
+.lightboxCaption p {
+  margin: 0;
+
+  color: #60665e;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+
+.lightboxCaption i {
+  color: var(--green);
+
+  font-size: 7px;
+  font-style: normal;
+}
+
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes lightboxIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+  .hero {
+    min-height: 460px;
+
+    padding: 80px 0 50px;
+  }
+
+
+  .heroContent {
+    grid-template-columns: 1.2fr 0.8fr;
+
+    gap: 45px;
+  }
+
+
+  .gallery {
+    padding: 55px 0 65px;
+  }
+
+
+  .galleryHeader {
+    gap: 50px;
+  }
+
+
+  .galleryGrid {
+    grid-template-columns: repeat(2, 1fr);
+
+    grid-auto-rows: 350px;
+  }
+
+
+  .textCard {
+    padding: 24px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .hero {
+    min-height: auto;
+
+    padding: 90px 0 45px;
+  }
+
+
+  .heroTop {
+    top: -55px;
+  }
+
+
+  .pageNumber {
+    display: none;
+  }
+
+
+  .heroContent {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+  }
+
+
+  .heroContent h1 {
+    font-size: clamp(58px, 17vw, 85px);
+  }
+
+
+  .heroCopy > p {
+    max-width: 420px;
+  }
+
+
+  .heroMeta {
+    width: min(100%, 300px);
+  }
+
+
+  .heroShape {
+    right: -70px;
+    top: 20px;
+
+    width: 170px;
+    height: 170px;
+  }
+
+
+  /* GALLERY */
+
+  .gallery {
+    padding: 45px 0 50px;
+  }
+
+
+  .galleryHeader {
+    margin-bottom: 30px;
+
+    grid-template-columns: 1fr;
+
+    gap: 22px;
+  }
+
+
+  .galleryHeader h2 {
+    font-size: clamp(48px, 14vw, 70px);
+  }
+
+
+  .galleryHeader > p {
+    max-width: 450px;
+  }
+
+
+  .galleryGrid {
+    grid-template-columns: 1fr;
+
+    grid-auto-rows: auto;
+
+    gap: 10px;
+  }
+
+
+  .award {
+    height: 360px;
+  }
+
+
+  .textCard {
+    min-height: 320px;
+
+    padding: 24px;
+  }
+
+
+  .view {
+    display: none;
+  }
+
+
+  /* CTA */
+
+  .cta {
+    padding: 45px 0;
+  }
+
+
+  .cta .container {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 30px;
+  }
+
+
+  .ctaContent h2 {
+    font-size: clamp(45px, 13vw, 65px);
+  }
+
+
+  /* LIGHTBOX */
+
+  .lightbox {
+    padding: 15px;
+  }
+
+
+  .lightboxTop {
+    left: 18px;
+    right: 18px;
+    top: 18px;
+  }
+
+
+  .lightboxImage {
+    width: 90vw;
+    height: 72vh;
+  }
+
+
+  .lightboxCaption {
+    bottom: 22px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 450px) {
+  .container {
+    width: 89%;
+  }
+
+
+  .hero {
+    padding: 85px 0 40px;
+  }
+
+
+  .heroContent h1 {
+    font-size: 16vw;
+  }
+
+
+  .gallery {
+    padding: 40px 0 45px;
+  }
+
+
+  .award {
+    height: 320px;
+  }
+
+
+  .textCard {
+    min-height: 300px;
+
+    padding: 21px;
+  }
+
+
+  .stat strong {
+    font-size: 55px;
+  }
+
+
+  .textCard h3 {
+    font-size: 34px;
+  }
+
+
+  .cta {
+    padding: 40px 0;
+  }
+
+
+  .lightboxImage {
+    width: 92vw;
+    height: 68vh;
+  }
+
+
+  .lightboxCaption span,
+  .lightboxCaption i {
+    display: none;
+  }
+
+
+  .lightboxCaption p {
+    font-size: 8px;
+  }
+
+
+  .close > span {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .award img,
+  .view,
+  .close i {
+    transition: none;
+  }
+}
+
+
+/* =========================================================
+   IMAGE-LED AWARD GALLERY
+
+   Alternating rows:
+   large image / supporting image / compact text, then
+   compact text / supporting image / large image.
+========================================================= */
+
+.galleryGrid {
+  grid-template-columns: 1fr;
+  grid-auto-rows: auto;
+  gap: 12px;
+}
+
+
+.galleryRow {
+  min-height: 0;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.28fr)
+    minmax(0, 0.96fr)
+    minmax(220px, 0.76fr);
+  grid-template-rows: clamp(300px, 26vw, 390px);
+
+  gap: 12px;
+}
+
+
+.award,
+.textCard {
+  height: auto;
+  min-height: 0;
+}
+
+
+.award {
+  align-self: stretch;
+}
+
+
+.textCard {
+  height: clamp(255px, 20vw, 292px);
+  align-self: end;
+
+  padding: clamp(20px, 1.7vw, 26px);
+}
+
+
+.galleryRow:nth-child(even) .textCard {
+  background: #f0f3eb;
+}
+
+
+@media (min-width: 1001px) {
+  .galleryRow:nth-child(even) {
+    grid-template-columns:
+      minmax(220px, 0.76fr)
+      minmax(0, 0.96fr)
+      minmax(0, 1.28fr);
+  }
+
+
+  .galleryRow:nth-child(even) > .textCard {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+
+  .galleryRow:nth-child(even) > .award:nth-child(1) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+
+  .galleryRow:nth-child(even) > .award:nth-child(2) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+
+.textCardContent {
+  margin-top: auto;
+}
+
+
+.textCard h3 {
+  max-width: 380px;
+
+  font-size: clamp(26px, 2.25vw, 36px);
+  line-height: 0.98;
+}
+
+
+.textCard p {
+  max-width: 390px;
+
+  margin-top: 12px;
+}
+
+
+.award:focus-visible {
+  outline: 3px solid rgba(139, 197, 0, 0.75);
+  outline-offset: 3px;
+}
+
+
+.ctaLink {
+  justify-content: flex-start;
+}
+
+
+.lightboxTop {
+  justify-content: flex-end;
+}
+
+
+@media (max-width: 1000px) {
+  .galleryGrid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+
+  .galleryRow {
+    min-height: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+  }
+
+
+  .award {
+    min-height: 0;
+    height: clamp(280px, 37vw, 350px);
+  }
+
+
+  .textCard {
+    grid-column: 1 / -1;
+
+    min-height: 205px;
+    height: auto;
+    align-self: stretch;
+  }
+}
+
+
+@media (max-width: 700px) {
+  .galleryRow {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+
+  .award {
+    min-height: 0;
+    height: clamp(235px, 66vw, 310px);
+  }
+
+
+  .textCard {
+    grid-column: auto;
+
+    min-height: 205px;
+    height: auto;
+    padding: 24px;
+  }
+}
+
+
+@media (max-width: 450px) {
+  .award {
+    min-height: 0;
+    height: 235px;
+  }
+
+
+  .textCard {
+    min-height: 200px;
+    height: auto;
+    padding: 21px;
+  }
+}
+
+/* =========================================================
+   COMPACT RESPONSIVE RHYTHM
+
+   Keeps the established alternating award rows unchanged.
+========================================================= */
+
+.gallery {
+  padding: clamp(48px, 5vw, 60px) 0;
+}
+
+.galleryHeader {
+  margin-bottom: clamp(28px, 3vw, 34px);
+}
+
+.galleryHeader > p {
+  font-size: clamp(15px, 1.1vw, 16px);
+}
+
+.textCard p {
+  font-size: clamp(14px, 1vw, 15px);
+  line-height: 1.7;
+}

@@ -1,0 +1,266 @@
+/* ========================================
+   HERO
+======================================== */
+
+.hero {
+  width: 100%;
+  background: #f2f4ed;
+}
+
+/* ========================================
+   FULL HERO IMAGE
+======================================== */
+
+.heroVisual {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 65vh, 720px);
+  overflow: hidden;
+  background: #1f241f;
+}
+
+.slides,
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+.activeSlide {
+  opacity: 1;
+  z-index: 1;
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ========================================
+   SLIDER PROGRESS
+======================================== */
+
+.progress {
+  position: absolute;
+  z-index: 5;
+  right: 4%;
+  bottom: 25px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.progress button {
+  width: 25px;
+  height: 3px;
+  padding: 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.progress .activeProgress {
+  width: 50px;
+  background: #a9d53d;
+}
+
+/* ========================================
+   CONTENT BAND
+======================================== */
+
+.contentBand {
+  width: 100%;
+  background: #E5E4E2;
+  color: #ffffff;
+}
+
+.container {
+  width: min(92%, 1400px);
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+
+  padding: 32px 0;
+}
+
+/* LEFT CONTENT */
+
+.textContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.textContent h1 {
+  margin: 0;
+  color: #343a35;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.2vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+.textContent h1 em {
+  color: #7ca900;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.description {
+  max-width: 650px;
+  margin: 10px 0 0;
+  color: #707570;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* RIGHT BUTTONS */
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.primaryButton,
+.secondaryButton {
+  height: 44px;
+  padding: 0 22px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 100px;
+  text-decoration: none;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.primaryButton {
+  background: #424b42;
+  color: #ffffff;
+}
+
+.primaryButton:hover {
+  background: #7ca900;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.secondaryButton {
+  background: transparent;
+  border: 1px solid #bfc5bd;
+  color: #424b42;
+}
+
+.secondaryButton:hover {
+  background: #e4e6e1;
+  color: #343a35;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1000px) {
+  .heroVisual {
+    height: 520px;
+  }
+
+  .container {
+    gap: 25px;
+  }
+
+  .textContent h1 {
+    font-size: clamp(30px, 4vw, 42px);
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+  .heroVisual {
+    height: 420px;
+  }
+
+  .container {
+    width: 88%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 28px 0;
+  }
+
+  .textContent h1 {
+    font-size: clamp(28px, 7vw, 38px);
+  }
+
+  .description {
+    font-size: 12px;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    height: 42px;
+    font-size: 10px;
+  }
+
+  .progress {
+    right: 6%;
+    bottom: 18px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 430px) {
+  .heroVisual {
+    height: 350px;
+  }
+
+  .container {
+    padding: 25px 0;
+  }
+
+  .textContent h1 {
+    font-size: 28px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .progress button,
+  .primaryButton,
+  .secondaryButton {
+    transition: none;
+  }
+}
+

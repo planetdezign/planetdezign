@@ -1,0 +1,73 @@
+:root {
+  --green: #8bc500;
+  --green-light: #a6db22;
+
+  --black: #111111;
+  --dark: #191919;
+
+  --grey: #737373;
+  --light-grey: #e9e9e5;
+
+  --white: #ffffff;
+  --off-white: #f6f6f2;
+
+  --font-body: "Manrope", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+/* ================================
+   RESET
+================================ */
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--white);
+  color: var(--black);
+
+  font-family: var(--font-body);
+
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ================================
+   COMMON
+================================ */
+
+.container {
+  width: min(92%, 1400px);
+  margin: 0 auto;
+}
+
+::selection {
+  background: var(--green);
+  color: var(--black);
+}

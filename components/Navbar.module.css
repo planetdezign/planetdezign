@@ -1,0 +1,718 @@
+/* ========================================
+   HEADER
+======================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+
+  z-index: 1000;
+
+  width: 100%;
+
+  background: rgba(250, 251, 248, 0.94);
+
+  border-bottom: 1px solid #e1e4df;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+
+/* ========================================
+   NAVBAR
+======================================== */
+
+.navbar {
+  width: min(94%, 1440px);
+  height: 86px;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+
+  gap: 36px;
+}
+
+
+/* ========================================
+   LOGO
+======================================== */
+
+.logo {
+  margin-right: auto;
+
+  display: flex;
+  align-items: center;
+}
+
+
+.logo img {
+  width: 185px;
+  height: auto;
+}
+
+
+/* ========================================
+   DESKTOP NAV
+======================================== */
+
+.desktopNav {
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 32px;
+}
+
+
+.navLink,
+.dropdownButton {
+  position: relative;
+
+  padding: 10px 0;
+
+  border: 0;
+
+  background: transparent;
+  color: #484b48;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 0.01em;
+
+  cursor: pointer;
+
+  transition: color 0.25s ease;
+}
+
+
+.navLink:hover,
+.dropdownButton:hover {
+  color: #719f00;
+}
+
+
+/* ========================================
+   NAV HOVER LINE
+======================================== */
+
+.navLink::after,
+.dropdownButton::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 2px;
+
+  width: 0;
+  height: 2px;
+
+  border-radius: 20px;
+
+  background: var(--green);
+
+  transition: width 0.3s ease;
+}
+
+
+.navLink:hover::after,
+.dropdown:hover .dropdownButton::after {
+  width: 100%;
+}
+
+
+/* ========================================
+   DROPDOWN
+======================================== */
+
+.dropdown {
+  position: relative;
+
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+}
+
+
+.dropdownButton {
+  display: flex;
+  align-items: center;
+}
+
+
+/* ========================================
+   DROPDOWN MENU
+======================================== */
+
+.dropdownMenu {
+  position: absolute;
+
+  top: calc(100% - 4px);
+  left: 50%;
+
+  width: 285px;
+
+  padding: 10px;
+
+  background: #f3f4f1;
+  color: #484b48;
+
+  border: 1px solid #dde0da;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 18px 50px rgba(76, 82, 74, 0.1),
+    0 4px 15px rgba(76, 82, 74, 0.05);
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transform: translate(-50%, -7px) scale(0.98);
+
+  transform-origin: top center;
+
+  transition:
+    opacity 0.22s ease,
+    visibility 0.22s ease,
+    transform 0.25s ease;
+}
+
+
+/* DROPDOWN POINTER */
+
+.dropdownMenu::before {
+  content: "";
+
+  position: absolute;
+
+  top: -6px;
+  left: 50%;
+
+  width: 11px;
+  height: 11px;
+
+  background: #f3f4f1;
+
+  border-left: 1px solid #dde0da;
+  border-top: 1px solid #dde0da;
+
+  transform: translateX(-50%) rotate(45deg);
+}
+
+
+/* DROPDOWN OPEN */
+
+.dropdown:hover .dropdownMenu,
+.dropdown:focus-within .dropdownMenu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0) scale(1);
+}
+
+
+/* ========================================
+   DROPDOWN LINKS
+======================================== */
+
+.dropdownLinks {
+  position: relative;
+
+  z-index: 2;
+
+  padding-top: 5px;
+}
+
+
+.dropdownLinks a {
+  min-height: 46px;
+
+  padding: 0 11px;
+
+  display: flex;
+  align-items: center;
+
+  border-bottom: 1px solid #e1e3df;
+  border-radius: 7px;
+
+  color: #484b48;
+
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    padding 0.25s ease;
+}
+
+
+.dropdownLinks a:last-child {
+  border-bottom: 0;
+}
+
+
+.dropdownLinks a > span {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+
+.dropdownLinks a:hover {
+  padding-left: 15px;
+
+  background: #e5efce;
+
+  color: #4a4d49;
+}
+
+
+/* ========================================
+   LET'S TALK
+======================================== */
+
+.contactButton {
+  min-width: 0;
+
+  padding: 12px 19px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #d7dbd4;
+
+  border-radius: 100px;
+
+  background: #e9ebe7;
+  color: #4b4e4a;
+
+  font-size: 12px;
+  font-weight: 750;
+
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+.contactButton:hover {
+  background: #dfe9c8;
+
+  border-color: #cbd9aa;
+
+  transform: translateY(-2px);
+}
+
+
+/* ========================================
+   MOBILE BUTTON
+======================================== */
+
+.menuButton {
+  display: none;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 8px 0;
+
+  border: 0;
+
+  background: transparent;
+  color: #4b4e4a;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+.menuDot {
+  width: 9px;
+  height: 9px;
+
+  display: block;
+
+  border-radius: 50%;
+
+  background: var(--green);
+
+  transition:
+    transform 0.3s ease,
+    border-radius 0.3s ease;
+}
+
+
+.menuDotActive {
+  transform: rotate(45deg) scale(1.4);
+
+  border-radius: 2px;
+}
+
+
+/* ========================================
+   MOBILE MENU
+======================================== */
+
+.mobileMenu {
+  position: fixed;
+
+  top: 80px;
+  left: 0;
+
+  width: 100%;
+  height: calc(100dvh - 80px);
+
+  padding: 25px 5% 40px;
+
+  display: none;
+
+  overflow-y: auto;
+
+  background:
+    radial-gradient(
+      circle at 92% 8%,
+      rgba(139, 197, 0, 0.16),
+      transparent 28%
+    ),
+    #f1f3ef;
+
+  color: #4a4d49;
+
+  border-top: 1px solid #dfe2dc;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateY(-12px);
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+.mobileMenuOpen {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translateY(0);
+}
+
+
+.mobileMenu nav {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ========================================
+   MOBILE MAIN LINKS
+======================================== */
+
+.mobileMainLink,
+.mobileServicesButton {
+  width: 100%;
+  min-height: 68px;
+
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+
+  border: 0;
+  border-bottom: 1px solid #d7dad5;
+
+  background: transparent;
+  color: #4a4d49;
+
+  text-align: left;
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+
+/*
+   Numbers have been removed.
+   No extra left spacing is needed.
+*/
+
+.mobileMainLink strong,
+.mobileServicesButton strong {
+  font-family: var(--font-display);
+
+  font-size: clamp(23px, 6vw, 32px);
+  font-weight: 550;
+
+  letter-spacing: -0.035em;
+}
+
+
+.mobileServicesButton > span {
+  margin-left: auto;
+
+  color: #81b700;
+
+  font-size: 24px;
+  font-weight: 400;
+
+  line-height: 1;
+}
+
+
+/* ========================================
+   MOBILE SERVICES
+======================================== */
+
+.mobileServices {
+  max-height: 0;
+
+  margin: 0;
+
+  padding: 0 14px;
+
+  overflow: hidden;
+
+  background: #e8ebe5;
+
+  border-radius: 0 0 14px 14px;
+
+  opacity: 0;
+
+  transition:
+    max-height 0.4s ease,
+    opacity 0.3s ease,
+    padding 0.4s ease,
+    margin 0.4s ease;
+}
+
+
+.mobileServicesOpen {
+  max-height: 400px;
+
+  margin-bottom: 8px;
+
+  padding-top: 8px;
+  padding-bottom: 8px;
+
+  opacity: 1;
+}
+
+
+.mobileServices a {
+  min-height: 43px;
+
+  padding: 0 13px;
+
+  display: flex;
+  align-items: center;
+
+  border-bottom: 1px solid #d9ddd6;
+
+  color: #6e726d;
+
+  font-size: 12px;
+
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    padding 0.25s ease;
+}
+
+
+.mobileServices a:last-child {
+  border-bottom: 0;
+}
+
+
+.mobileServices a span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+.mobileServices a:hover {
+  padding-left: 18px;
+
+  background: #dfe9c9;
+
+  color: #4a4d49;
+}
+
+
+/* ========================================
+   MOBILE CONTACT
+======================================== */
+
+.mobileContact {
+  min-height: 62px;
+
+  margin-top: 25px;
+  padding: 0 18px;
+
+  display: flex;
+  align-items: center;
+
+  background: #dfe8ca;
+  color: #4a4d49;
+
+  border: 1px solid #cfdbb5;
+
+  border-radius: 12px;
+
+  text-decoration: none;
+}
+
+
+.mobileContact strong {
+  font-family: var(--font-display);
+
+  font-size: 19px;
+  font-weight: 600;
+}
+
+
+.mobileContact span {
+  margin-left: auto;
+
+  width: 37px;
+  height: 37px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: var(--green);
+  color: #4a4d49;
+
+  font-size: 16px;
+
+  transition: transform 0.3s ease;
+}
+
+
+.mobileContact:hover span {
+  transform: rotate(45deg);
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1050px) {
+  .desktopNav {
+    gap: 22px;
+  }
+
+  .navbar {
+    gap: 22px;
+  }
+
+  .logo img {
+    width: 170px;
+  }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 900px) {
+  .navbar {
+    height: 80px;
+  }
+
+
+  .logo img {
+    width: 165px;
+  }
+
+
+  .desktopNav,
+  .contactButton {
+    display: none;
+  }
+
+
+  .menuButton {
+    display: flex;
+  }
+
+
+  .mobileMenu {
+    display: block;
+  }
+}
+
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+  .navbar {
+    width: 92%;
+  }
+
+
+  .logo img {
+    width: 150px;
+  }
+
+
+  .mobileMenu {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+
+  .mobileMainLink,
+  .mobileServicesButton {
+    min-height: 64px;
+  }
+
+
+  .mobileMainLink strong,
+  .mobileServicesButton strong {
+    font-size: clamp(23px, 7vw, 29px);
+  }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdownMenu,
+  .dropdownLinks a,
+  .contactButton,
+  .menuDot,
+  .mobileMenu,
+  .mobileServices,
+  .mobileServices a,
+  .mobileContact span {
+    transition: none;
+  }
+}

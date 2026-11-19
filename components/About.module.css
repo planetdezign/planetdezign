@@ -1,0 +1,481 @@
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.about {
+  position: relative;
+  overflow: hidden;
+
+  padding: 38px 0 40px;
+
+  background: #fafbf8;
+  color: #111111;
+
+  isolation: isolate;
+}
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.container {
+  position: relative;
+  z-index: 2;
+
+  width: min(92%, 1400px);
+  margin: 0 auto;
+}
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.content {
+  position: relative;
+
+  padding: 24px 0 32px;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.3fr)
+    minmax(300px, 0.55fr);
+
+  align-items: center;
+
+  gap: clamp(32px, 4vw, 56px);
+}
+
+/* =========================================================
+   LEFT HEADING
+========================================================= */
+
+.headingWrap {
+  position: relative;
+}
+
+.content h2 {
+  position: relative;
+  z-index: 2;
+
+  margin: 0;
+
+  color: #444a43;
+
+  font-family: var(--font-display);
+
+  font-size: clamp(50px, 5.3vw, 80px);
+  font-weight: 550;
+
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+}
+
+.content h2 > span {
+  position: relative;
+  display: inline-block;
+
+  color: #8bc500;
+}
+
+.content h2 > span::after {
+  content: "";
+
+  position: absolute;
+
+  left: 3px;
+  right: 3px;
+  bottom: -10px;
+
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    #8bc500 0%,
+    rgba(139, 197, 0, 0.18) 70%,
+    transparent 100%
+  );
+}
+
+/* =========================================================
+   RIGHT CONTENT
+========================================================= */
+
+.right {
+  position: relative;
+
+  padding: 5px 0 5px 30px;
+
+  border-left: 1px solid #dfe3dc;
+}
+
+.copy {
+  position: relative;
+}
+
+.right p {
+  margin: 0;
+
+  color: #858b83;
+
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: 1.65;
+}
+
+.right .lead {
+  margin-bottom: 14px;
+
+  color: #555c54;
+
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.55;
+}
+
+/* =========================================================
+   ABOUT LINK
+========================================================= */
+
+.aboutLink {
+  position: relative;
+
+  margin-top: 20px;
+  padding-bottom: 7px;
+
+  display: inline-flex;
+  align-items: center;
+
+  color: #40463f;
+
+  text-decoration: none;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.aboutLink::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background: #cfd4cc;
+}
+
+/* =========================================================
+   PROCESS
+========================================================= */
+
+.process {
+  display: grid;
+
+  grid-template-columns: 190px 1fr;
+
+  align-items: stretch;
+
+  border-top: 1px solid #dfe3dc;
+  border-bottom: 1px solid #dfe3dc;
+}
+
+/* =========================================================
+   PROCESS INTRO
+========================================================= */
+
+.processIntro {
+  padding: 16px 25px 16px 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  border-right: 1px solid #dfe3dc;
+}
+
+.processIntro > span {
+  color: #8bc500;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.processIntro p {
+  margin: 18px 0 0;
+
+  color: #7b8179;
+
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* =========================================================
+   PROCESS WORDS
+========================================================= */
+
+.words {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.word {
+  position: relative;
+
+  min-height: 85px;
+  padding: 14px 18px;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center; /* Center vertically */
+  align-items: flex-start; /* Keep text in original horizontal position */
+
+  border-right: 1px solid #dfe3dc;
+
+  transition:
+    background 0.35s ease,
+    transform 0.35s ease;
+}
+
+.word:last-child {
+  border-right: 0;
+}
+
+.word small {
+  color: #a3a8a1;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.1em;
+}
+
+.word > span {
+  color: #5d635c;
+
+  font-family: var(--font-display);
+
+  font-size: clamp(23px, 2.2vw, 33px);
+  font-weight: 500;
+
+  letter-spacing: -0.045em;
+
+  transition: transform 0.35s ease;
+}
+
+.word:hover {
+  background: #f1f4ed;
+}
+
+.word:hover > span {
+  transform: translateY(-3px);
+}
+
+
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+  .about {
+    padding: 34px 0 36px;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+
+    gap: 24px;
+    padding: 22px 0 30px;
+  }
+
+  .right {
+    width: min(100%, 620px);
+    margin-left: auto;
+  }
+
+  .process {
+    grid-template-columns: 1fr;
+  }
+
+  .processIntro {
+    padding: 15px 0;
+
+    flex-direction: row;
+    align-items: center;
+
+    border-right: 0;
+    border-bottom: 1px solid #dfe3dc;
+  }
+
+  .processIntro p {
+    margin: 0;
+    text-align: right;
+  }
+
+  .word {
+    min-height: 90px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .about {
+    padding: 32px 0 34px;
+  }
+
+  .content {
+    padding: 20px 0 28px;
+    gap: 24px;
+  }
+
+  .content h2 {
+    font-size: clamp(45px, 12vw, 66px);
+    line-height: 0.91;
+  }
+
+  .content h2 > span::after {
+    bottom: -8px;
+  }
+
+  .right {
+    width: 100%;
+
+    margin-left: 0;
+    padding: 4px 0 4px 20px;
+  }
+
+  .right .lead {
+    margin-bottom: 12px;
+
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .right p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .aboutLink {
+    margin-top: 18px;
+    font-size: 11px;
+  }
+
+  .processIntro {
+    padding: 14px 0;
+
+    flex-direction: row;
+    align-items: center;
+
+    border-right: 0;
+  }
+
+  .processIntro p {
+    margin: 0;
+
+    font-size: 11px;
+    text-align: right;
+  }
+
+  .words {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .word {
+    min-height: 80px;
+    padding: 13px 15px;
+
+    border-bottom: 1px solid #dfe3dc;
+  }
+
+  .word:nth-child(2) {
+    border-right: 0;
+  }
+
+  .word:nth-child(3),
+  .word:nth-child(4) {
+    border-bottom: 0;
+  }
+
+  .word > span {
+    font-size: 25px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 450px) {
+  .container {
+    width: 89%;
+  }
+
+  .about {
+    padding: 28px 0 30px;
+  }
+
+  .content {
+    padding: 16px 0 22px;
+    gap: 20px;
+  }
+
+  .content h2 {
+    font-size: 11.8vw;
+  }
+
+  .right .lead {
+    font-size: 16px;
+  }
+
+  .right p {
+    font-size: 15px;
+  }
+
+  .processIntro {
+    padding: 12px 0;
+  }
+
+  .processIntro p {
+    font-size: 11px;
+  }
+
+  .word {
+    min-height: 75px;
+    padding: 12px 14px;
+  }
+
+  .word > span {
+    font-size: 23px;
+  }
+
+  .activeWord > i {
+    left: 14px;
+    bottom: 9px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .word > span,
+  .activeWord > i {
+    transition: none;
+  }
+}
