@@ -12,6 +12,10 @@ const services = [
     href: "/retail-projects",
   },
   {
+    title: "Signage & Facade",
+    href: "/signage-facade",
+  },
+  {
     title: "Retail Displays",
     href: "/retail-displays",
   },
@@ -27,10 +31,7 @@ const services = [
     title: "Factory Spaces",
     href: "/factory-spaces",
   },
-  {
-    title: "Signage & Facade",
-    href: "/signage-facade",
-  },
+  
 ];
 
 export default function Navbar() {

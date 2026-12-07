@@ -31,7 +31,7 @@ const awards = [
  "/awards/image24.jpg",
  "/awards/image25.JPG",
  "/awards/image26.JPG",
- "/awards/image27.jpg",
+
  "/awards/image28.jpg",
 
 ];

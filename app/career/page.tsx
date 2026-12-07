@@ -32,7 +32,7 @@ const vacancies = [
   },
   {
     id: 4,
-    slug: "graphics-designer",
+    slug: "graphic-designer",
     title: "Graphics Designer",
     department: "Design",
     location: "Mumbai",
