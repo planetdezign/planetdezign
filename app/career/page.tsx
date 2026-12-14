@@ -33,7 +33,7 @@ const vacancies = [
   {
     id: 4,
     slug: "graphic-designer",
-    title: "Graphics Designer",
+    title: "Graphic Designer",
     department: "Design",
     location: "Mumbai",
     type: "Full Time",

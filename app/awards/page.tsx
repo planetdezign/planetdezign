@@ -219,7 +219,10 @@ export default function AwardsPage() {
 
           <div className={styles.galleryGrid}>
             {awardStories.map((story) => (
-              <article className={styles.galleryRow} key={story.title}>
+              <article
+                className={styles.galleryRow}
+                key={`award-story-${story.imageIndexes[0]}`}
+              >
                 {story.imageIndexes.map((imageIndex) => (
                   <button
                     type="button"

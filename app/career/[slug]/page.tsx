@@ -114,8 +114,8 @@ const jobs = {
     ],
   },
 
-  "graphics-designer": {
-    title: "Graphics Designer",
+  "graphic-designer": {
+    title: "Graphic Designer",
     department: "Design",
     location: "Mumbai",
     type: "Full Time",
