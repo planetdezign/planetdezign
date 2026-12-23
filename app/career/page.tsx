@@ -90,7 +90,7 @@ export default function CareerPage() {
                   key={job.id}
                 >
                   <span className={styles.jobNumber}>
-                    {String(job.id).padStart(2, "0")}
+                    
                   </span>
 
                   <div className={styles.jobTitle}>

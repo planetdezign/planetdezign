@@ -522,7 +522,7 @@ export default function AboutPage() {
     key={value.number}
   >
     <span className={styles.valueNumber}>
-      {value.number}
+  
     </span>
 
     <h3>{value.title}</h3>
